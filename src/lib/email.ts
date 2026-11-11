@@ -11,7 +11,7 @@ const FONT = "'Inter Tight',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetic
 const INK = "#0b0b0b", MUTED = "#6b6b6b", LINE = "#ececec", SOFT = "#f4f4f4", ACCENT = "#2b6bff";
 const AVATAR = `${site.url}/img/yatharth.png`;
 
-function shell(preheader: string, body: string) {
+function shell(preheader: string, body: string, note = "") {
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title></title></head>
 <body style="margin:0;padding:0;background:#efefef;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>
@@ -21,12 +21,38 @@ function shell(preheader: string, body: string) {
 ${body}
 </table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
-<tr><td style="padding:20px 8px;font-size:12px;line-height:1.6;color:${MUTED};text-align:center">
-<a href="${site.url}" style="color:${MUTED};text-decoration:none">yatharthchauhan.me</a> · Bengaluru, India<br>
-<a href="${site.links.linkedin}" style="color:${MUTED}">LinkedIn</a> · <a href="${site.links.youtube}" style="color:${MUTED}">YouTube</a> · <a href="${site.links.github}" style="color:${MUTED}">GitHub</a>
+<tr><td align="center" style="padding:26px 8px 0">${socials()}</td></tr>
+<tr><td style="padding:14px 8px 0;font-size:12px;line-height:1.7;color:${MUTED};text-align:center">
+<b style="color:${INK}">Yatharth Chauhan</b> · AI engineer at Ascendion · Founder of
+<a href="${site.links.yatricloud}" style="color:${MUTED}">Yatri Cloud</a>, <a href="${site.links.uimitra}" style="color:${MUTED}">UImitra</a> and <a href="${site.links.webxela}" style="color:${MUTED}">Webxela</a><br>
+<a href="${site.url}" style="color:${MUTED}">yatharthchauhan.me</a> · Bengaluru, India${note ? `<br><span style="color:#9a9a9a">${note}</span>` : ""}
 </td></tr></table>
 </td></tr></table></body></html>`;
 }
+
+const SOCIALS: [string, string, string][] = [
+  ["linkedin", "LinkedIn", site.links.linkedin],
+  ["youtube", "YouTube", site.links.youtube],
+  ["instagram", "Instagram", site.links.instagram],
+  ["x", "X", site.links.x],
+  ["github", "GitHub", site.links.github],
+  ["whatsapp", "WhatsApp channel", site.links.whatsapp],
+];
+/* PNG icons in /public/email: Gmail and Outlook don't render SVG */
+const socials = () =>
+  `<table role="presentation" cellpadding="0" cellspacing="0"><tr>${SOCIALS.map(([k, label, href]) =>
+    `<td style="padding:0 4px"><a href="${href}" title="${label}"><img src="${site.url}/email/${k}.png" width="32" height="32" alt="${label}" style="display:block;border:0"></a></td>`).join("")}</tr></table>`;
+
+/* Sign-off: photo, name, what he does, where to find him */
+const signature = () => `
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="padding-right:14px;vertical-align:top"><img src="${AVATAR}" width="52" height="52" alt="Yatharth Chauhan" style="display:block;border-radius:50%;background:#dce8ff"></td>
+<td style="font-size:13px;line-height:1.55;color:${MUTED}">
+<b style="font-size:15px;color:${INK}">Yatharth Chauhan</b><br>
+AI engineer at Ascendion · Founder, <a href="${site.links.yatricloud}" style="color:${MUTED}">Yatri Cloud</a><br>
+AWS Community Builder · Claude Certified Architect<br>
+<a href="${site.url}" style="color:${INK};font-weight:600">yatharthchauhan.me</a>
+</td></tr></table>`;
 
 const header = (title: string, sub: string) => `
 <tr><td style="padding:28px 32px 0">
@@ -83,8 +109,9 @@ ${button(site.links.whatsappChat, "WhatsApp me", false)}
 <tr><td style="padding:28px 32px 32px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${LINE}"><tr><td style="padding-top:20px;font-size:14px;line-height:1.7;color:${MUTED}">
 While you wait: free certification vouchers and AI updates on my <a href="${site.links.whatsapp}" style="color:${INK}">WhatsApp channel</a> and <a href="${site.links.youtube}" style="color:${INK}">YouTube</a>.<br><br>
-Yatharth</td></tr></table>
-</td></tr>`);
-  const text = `Thanks, ${m.name.split(" ")[0] || m.name}. I got your message about ${m.topic}.\n\nI read every message myself and usually reply within two working days, from ${site.email}.\n\n${brand ? `Book a free 30 minute call: ${site.links.brandCall}` : `Book a call: ${site.links.book}`}\nWhatsApp: ${site.links.whatsappChat}\n\nYatharth\n${site.url}`;
+Talk soon,</td></tr>
+<tr><td style="padding-top:16px">${signature()}</td></tr></table>
+</td></tr>`, "You're getting this because you sent a message on yatharthchauhan.me.");
+  const text = `Thanks, ${m.name.split(" ")[0] || m.name}. I got your message about ${m.topic}.\n\nI read every message myself and usually reply within two working days, from ${site.email}.\n\n${brand ? `Book a free 30 minute call: ${site.links.brandCall}` : `Book a call: ${site.links.book}`}\nWhatsApp: ${site.links.whatsappChat}\n\nTalk soon,\nYatharth Chauhan\nAI engineer at Ascendion · Founder, Yatri Cloud\n${site.url} · ${site.links.linkedin}`;
   return { subject: "Thanks, I got your message", html, text };
 }
