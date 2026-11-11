@@ -6,6 +6,8 @@ import { getYouTube } from "@/lib/yt";
 import { YTProvider } from "@/components/YTProvider";
 import { JsonLd } from "@/components/JsonLd";
 import { personGraph } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "./iphone.css";
 
@@ -32,6 +34,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={personGraph()} />
         <SmoothScroll />
         <YTProvider value={yt}>{children}</YTProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
