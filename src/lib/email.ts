@@ -23,7 +23,7 @@ ${body}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
 <tr><td align="center" style="padding:26px 8px 0">${socials()}</td></tr>
 <tr><td style="padding:14px 8px 0;font-size:12px;line-height:1.7;color:${MUTED};text-align:center">
-<b style="color:${INK}">Yatharth Chauhan</b> · AI engineer at Ascendion · Founder of
+<b style="color:${INK}">Yatharth Chauhan</b> · AI engineer · Founder of
 <a href="${site.links.yatricloud}" style="color:${MUTED}">Yatri Cloud</a>, <a href="${site.links.uimitra}" style="color:${MUTED}">UImitra</a> and <a href="${site.links.webxela}" style="color:${MUTED}">Webxela</a><br>
 <a href="${site.url}" style="color:${MUTED}">yatharthchauhan.me</a> · Bengaluru, India${note ? `<br><span style="color:#9a9a9a">${note}</span>` : ""}
 </td></tr></table>
@@ -42,17 +42,6 @@ const SOCIALS: [string, string, string][] = [
 const socials = () =>
   `<table role="presentation" cellpadding="0" cellspacing="0"><tr>${SOCIALS.map(([k, label, href]) =>
     `<td style="padding:0 4px"><a href="${href}" title="${label}"><img src="${site.url}/email/${k}.png" width="32" height="32" alt="${label}" style="display:block;border:0"></a></td>`).join("")}</tr></table>`;
-
-/* Sign-off: photo, name, what he does, where to find him */
-const signature = () => `
-<table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="padding-right:14px;vertical-align:top"><img src="${AVATAR}" width="52" height="52" alt="Yatharth Chauhan" style="display:block;border-radius:50%;background:#dce8ff"></td>
-<td style="font-size:13px;line-height:1.55;color:${MUTED}">
-<b style="font-size:15px;color:${INK}">Yatharth Chauhan</b><br>
-AI engineer at Ascendion · Founder, <a href="${site.links.yatricloud}" style="color:${MUTED}">Yatri Cloud</a><br>
-AWS Community Builder · Claude Certified Architect<br>
-<a href="${site.url}" style="color:${INK};font-weight:600">yatharthchauhan.me</a>
-</td></tr></table>`;
 
 const header = (title: string, sub: string) => `
 <tr><td style="padding:28px 32px 0">
@@ -93,25 +82,31 @@ ${header("New message from your website", `${esc(m.name)} wrote to you about <b 
   return { subject: `${m.topic}: ${m.name}`, html, text };
 }
 
+/*
+  Thank-you to the visitor. Written like a personal reply so Gmail files it in Primary, not
+  Promotions: plain layout, no header banner, no icon row, no images, one link to book.
+  (Promotions is triggered by marketing signals: many links, buttons, images, social rows.)
+*/
 export function visitorEmail(m: Pick<Msg, "name" | "topic">) {
-  const first = esc(m.name.split(" ")[0] || m.name);
+  const firstRaw = m.name.split(" ")[0] || m.name;
+  const first = esc(firstRaw);
   const brand = m.topic === "Personal brand";
-  const next = brand
-    ? `If you'd like to talk sooner, book a free 30 minute call. I'll look at your profiles before we speak.`
-    : `If it's urgent, book a call or message me on WhatsApp.`;
-  const html = shell(`Thanks, I got your message about ${m.topic}.`, `
-${header(`Thanks, ${first}. I got your message.`, `It's about <b style="color:${INK}">${esc(m.topic)}</b>. I read every message myself and usually reply within two working days, from <a href="mailto:${site.email}" style="color:${INK}">${site.email}</a>.`)}
-<tr><td style="padding:22px 32px 0;font-size:15px;line-height:1.6;color:${MUTED}">${next}</td></tr>
-<tr><td style="padding:20px 32px 0">
-${button(brand ? site.links.brandCall : site.links.book, brand ? "Book a free call" : "Book a call")}&nbsp;
-${button(site.links.whatsappChat, "WhatsApp me", false)}
-</td></tr>
-<tr><td style="padding:28px 32px 32px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${LINE}"><tr><td style="padding-top:20px;font-size:14px;line-height:1.7;color:${MUTED}">
-While you wait: free certification vouchers and AI updates on my <a href="${site.links.whatsapp}" style="color:${INK}">WhatsApp channel</a> and <a href="${site.links.youtube}" style="color:${INK}">YouTube</a>.<br><br>
-Talk soon,</td></tr>
-<tr><td style="padding-top:16px">${signature()}</td></tr></table>
-</td></tr>`, "You're getting this because you sent a message on yatharthchauhan.me.");
-  const text = `Thanks, ${m.name.split(" ")[0] || m.name}. I got your message about ${m.topic}.\n\nI read every message myself and usually reply within two working days, from ${site.email}.\n\n${brand ? `Book a free 30 minute call: ${site.links.brandCall}` : `Book a call: ${site.links.book}`}\nWhatsApp: ${site.links.whatsappChat}\n\nTalk soon,\nYatharth Chauhan\nAI engineer at Ascendion · Founder, Yatri Cloud\n${site.url} · ${site.links.linkedin}`;
-  return { subject: "Thanks, I got your message", html, text };
+  const book = brand ? site.links.brandCall : site.links.book;
+  const p = (t: string) => `<p style="margin:0 0 16px">${t}</p>`;
+  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title></title></head>
+<body style="margin:0;padding:24px 16px;background:#ffffff">
+<div style="max-width:520px;font-family:${FONT};font-size:15px;line-height:1.65;color:${INK}">
+${p(`Hi ${first},`)}
+${p(`Thanks for writing to me about ${esc(m.topic.toLowerCase())}. I got your message and I'll reply myself within two working days.`)}
+${p(brand
+    ? `If you'd like to talk sooner, you can <a href="${book}" style="color:${INK}">book a free 30 minute call</a>. I'll look at your profiles before we speak.`
+    : `If it's urgent, you can <a href="${book}" style="color:${INK}">book a call</a> or just reply to this email.`)}
+${p("Talk soon,")}
+<p style="margin:24px 0 0;font-size:14px;line-height:1.55;color:${MUTED}">
+<b style="color:${INK}">Yatharth Chauhan</b><br>
+AI engineer · Founder, Yatri Cloud<br>
+<a href="${site.url}" style="color:${MUTED}">yatharthchauhan.me</a></p>
+</div></body></html>`;
+  const text = `Hi ${firstRaw},\n\nThanks for writing to me about ${m.topic.toLowerCase()}. I got your message and I'll reply myself within two working days.\n\n${brand ? `If you'd like to talk sooner, book a free 30 minute call: ${book}` : `If it's urgent, book a call: ${book} or just reply to this email.`}\n\nTalk soon,\n\nYatharth Chauhan\nAI engineer · Founder, Yatri Cloud\n${site.url}`;
+  return { subject: `Thanks for your message, ${firstRaw}`, html, text };
 }
