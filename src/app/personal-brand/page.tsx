@@ -23,7 +23,7 @@ export default function PersonalBrand() {
       <Faq />
       <Plans />
       <Offers />
-      <Connect bookHref={site.links.brandCall} />
+      <Connect bookHref={site.links.brandCall} topic="Personal brand" />
       <BrandClosing />
       <StickyCta />
     </Shell>

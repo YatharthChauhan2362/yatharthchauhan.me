@@ -13,12 +13,13 @@ import { Mark } from "./Logo";
 import { In, Num } from "./sections";
 import { site } from "@/lib/site";
 import { useYT, fmt } from "./YTProvider";
+import { ContactForm } from "./ContactForm";
 
 const BRAND: Record<string, string> = {
   LinkedIn: "#0a66c2", YouTube: "#ff0033", Udemy: "#a435f0", WhatsApp: "#25d366", GitHub: "#0b0b0b", X: "#0b0b0b", Instagram: "#e1306c",
 };
 
-export function Connect({ bookHref = site.links.book }: { bookHref?: string } = {}) {
+export function Connect({ bookHref = site.links.book, topic }: { bookHref?: string; topic?: string } = {}) {
   const yt = useYT();
   const stat = (label: string, fallback: string) =>
     label === "YouTube" ? `${fmt(yt.subs)} subscribers` : label === "LinkedIn" ? "26K+ followers" : fallback;
@@ -67,6 +68,7 @@ export function Connect({ bookHref = site.links.book }: { bookHref?: string } = 
           ))}
         </ul>
       </div>
+      <In className="mt-4"><ContactForm topic={topic} /></In>
     </section>
   );
 }

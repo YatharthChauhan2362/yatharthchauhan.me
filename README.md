@@ -20,6 +20,9 @@ npm run build      # production build
 | Key | Where | What |
 | --- | --- | --- |
 | `YT_API_KEY` | `.env.local`, Vercel project settings | YouTube Data API key for live subscriber and view counts. Never commit it. |
+| `RESEND_API_KEY` | `.env.local`, Vercel project settings | Resend key for the contact form (`/api/contact`). Never commit it. |
+| `CONTACT_FROM` | optional | Sender, default `Yatharth Chauhan website <hello@yatharthchauhan.me>`. The domain must be verified in Resend. |
+| `CONTACT_TO` | optional | Inbox for form messages, default `contact@yatharthchauhan.me`. |
 
 `npm run sync:youtube` refreshes the YouTube analytics snapshot in `src/lib/youtube.ts` (needs a local Google OAuth token, kept outside this repo).
 
