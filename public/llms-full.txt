@@ -1,0 +1,52 @@
+# Yatharth Chauhan: full profile
+
+Last updated: 12 November 2026. Source: https://www.yatharthchauhan.me
+
+## Summary
+
+Yatharth Chauhan is an AI engineer at Ascendion in Bengaluru, India, and the founder of three companies: Yatri Cloud, UImitra and Webxela. He builds agentic AI systems and cloud infrastructure, runs corporate training on cloud and AI, and teaches 26K+ followers on LinkedIn and 12.8K+ subscribers on YouTube. He studied Computer Engineering (B.Tech) at CHARUSAT.
+
+## Work
+
+- Software engineer, AI, at Ascendion (2025 to now). Works on AAVA, a multi-agent pipeline that cut ticket triage from about 45 minutes to under 3 minutes.
+- Founder of Yatri Cloud, a cloud certification platform: discounted exam vouchers, practice tests, training and 17 learner communities. 10,000+ engineers certified. Accepted into Anthropic's Claude for Startups in 2026.
+- Founder of UImitra, a design and growth studio: brand, UI/UX, websites, SaaS and AI integration for small teams.
+- Founder and principal architect of Webxela, an engineering company for AI, web, SaaS, mobile and cloud.
+
+## Skills
+
+- AI: Claude, OpenAI, Gemini, Grok, LangGraph, CrewAI, RAG, MCP, agentic workflows
+- Coding agents he uses: Claude Code, Codex, Cursor, GitHub Copilot, Antigravity, Windsurf
+- Cloud: AWS, Azure, Google Cloud, Oracle, Cloudflare, Vercel
+- DevOps: Kubernetes, Helm, Docker, Terraform, Argo CD, GitHub Actions, Prometheus, Grafana
+- Data: PostgreSQL, Redis, Neo4j, Supabase, MongoDB, Qdrant, Kafka
+- Web and mobile: Next.js, React, TypeScript, React Native, Expo, Flutter, Swift, Kotlin; iOS and Android apps
+- Design: Figma, Framer, Canva, Adobe Photoshop, Illustrator, XD, After Effects, Premiere Pro; Google UX Design certified
+- Creative AI: Higgsfield, Google Flow, Midjourney, Nano Banana, Kling, Runway, Sora
+
+## Credentials (70 in total)
+
+AWS Community Builder; Claude Certified Architect (Professional); Claude Developer (Foundations); AWS Generative AI Developer (Professional); Microsoft AZ-305, AZ-400, SC-100, AZ-500, AZ-700, AI-102, DP-100, DP-203 (21 Microsoft certifications); GitHub Agentic AI Developer; Redis Cloud Operator; Neo4j Certified Professional; Google UX Design; former Gold Microsoft Learn Student Ambassador.
+
+## Numbers (with dates)
+
+- LinkedIn: 2.13M+ impressions and 562,764 members reached in the 365 days to 17 Oct 2026; 26K+ followers; best post 164,118 impressions.
+- YouTube (Yatri Cloud channel): 12.8K+ subscribers, 936,014 views, 194 videos; 565,984 views and 6,386 new subscribers in the last 12 months.
+
+## Services
+
+- Personal brand: a free 30 minute call (https://topmate.io/yatharthchauhan/2402412). Monthly plans where he runs LinkedIn, YouTube, Instagram and X for you. Prices are shared on the call.
+- Corporate training and workshops on AWS, Azure and AI engineering; talks; 1:1 mentoring; certification coaching.
+- MVPs, SaaS and AI products for startups through Webxela and UImitra.
+- YouTube sponsorships: dedicated videos, integrated segments and Shorts.
+
+## Talks
+
+- Microsoft Azure AI & Copilot, Microsoft Luxor Tower, Bengaluru, 25 Jan 2025 (400+ people)
+- Azure AI Day, SMVEC, Puducherry, 28 Apr 2025 (500+ students)
+- From Zero to Wow, MVP Community Event, Microsoft Bengaluru, 12 Jul 2025
+- All About Azure, Microsoft Luxor, Bengaluru (Q&A with students)
+
+## Contact
+
+Email contact@yatharthchauhan.me · WhatsApp +91 97248 23602 · Book a call https://topmate.io/yatharthchauhan · LinkedIn https://linkedin.com/in/yatharth-chauhan

@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/*
+  Light, minimal system. One canvas gray, white sheets, near-black ink.
+  Each page ("world") only swaps --accent (speaking and mentoring share the yellow one).
+*/
+:root {
+  --bg: #efefef;
+  --sheet: #ffffff;
+  --ink: #0b0b0b;
+  --muted: #8b8b8b;
+  --soft: #f6f6f6;
+  --line: rgba(0, 0, 0, 0.07);
+  --accent: #0b0b0b;
+  --accent-ink: #ffffff;
+  /* viewport units that ignore the desktop zoom below. Use calc(N*var(--vh)) instead of Nvh. */
+  --vw: 1vw;
+  --vh: 1vh;
+  --svh: 1svh;
+}
+/* Desktop renders at 80%, so 100% browser zoom looks like the 80% view Yatharth approved. */
+@media (min-width: 1024px) {
+  html { zoom: 0.8; }
+  :root {
+    --vw: calc(1vw / 0.8);
+    --vh: calc(1vh / 0.8);
+    --svh: calc(1svh / 0.8);
+  }
+}
+[data-world="youtube"] { --accent: #ff0033; }
+[data-world="business"] { --accent: #1f4bff; }
+[data-world="brand"] { --accent: #e0428f; }
+[data-world="developer"] { --accent: #0f9d63; }
+[data-world="design"] { --accent: #ff5a1f; }
+[data-world="speaking"] { --accent: #e6a100; }
+[data-world="art"] { --accent: #b4532a; } /* sienna, pencil and wood */
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+html { background: var(--bg); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--ink); color: #fff; }
+
+@layer components {
+  .display {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+  .label {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+  .sheet {
+    background: var(--sheet);
+    border-radius: 40px;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 30px 80px -40px rgba(0, 0, 0, 0.18);
+  }
+  .bubble {
+    background: #fff;
+    border-radius: 9999px;
+    box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+  .dots {
+    background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+}
+
+/* Mono logos show their real colour on hover (see Mark in Logo.tsx) */
+.mark-mono path { transition: fill 0.25s ease; }
+:is(a, button, .group, .mark-host):hover .mark-mono path,
+.mark-mono:hover path { fill: var(--brand, currentColor); }
+.mark-mono-img { filter: grayscale(1); transition: filter 0.25s ease; }
+:is(a, button, .group, .mark-host):hover .mark-mono-img,
+.mark-mono-img:hover { filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* /art: a slow light that travels around the frame */
+@property --sweep { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes frame-sweep { to { --sweep: 360deg; } }
+.frame-glow::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(from var(--sweep), transparent 0deg, transparent 250deg, rgba(255, 236, 205, 0.9) 300deg, #ffffff 320deg, rgba(180, 83, 42, 0.6) 340deg, transparent 360deg);
+  animation: frame-sweep 6s linear infinite;
+}
+.frame-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 60px -10px rgba(255, 230, 190, 0.55);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .frame-glow::before { animation: none; } }

@@ -1,0 +1,175 @@
+"use client";
+
+/*
+  Shared motion primitives. Every page builds its sections from these,
+  so the motion language stays consistent across worlds.
+*/
+
+import Lenis from "lenis";
+import {
+  cancelFrame,
+  frame,
+  motion,
+  useAnimationFrame,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "motion/react";
+import { wrap } from "motion-utils";
+import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+
+/* ---------- Smooth scroll ---------- */
+/* Called by Lenis in the same frame it moves the page (see useScrollProgress). */
+const scrollListeners = new Set<() => void>();
+
+export function SmoothScroll() {
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (reduce) return;
+    /* Lenis runs inside motion's frame loop, so a scroll step and every motion value it
+       moves are drawn in the same frame. Two separate rAF loops let scroll-linked parts
+       trail the page by a frame, which reads as shaking. */
+    const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
+    lenis.on("scroll", () => scrollListeners.forEach((f) => f()));
+    const step = ({ timestamp }: { timestamp: number }) => lenis.raf(timestamp);
+    frame.update(step, true);
+    return () => {
+      cancelFrame(step);
+      lenis.destroy();
+    };
+  }, [reduce]);
+  return null;
+}
+
+/* ---------- Velocity marquee: speeds up and skews with scroll ---------- */
+export function Marquee({
+  children,
+  speed = 2,
+  className = "",
+}: {
+  children: ReactNode;
+  speed?: number;
+  className?: string;
+}) {
+  const base = useMotionValue(0);
+  const { scrollY } = useScroll();
+  const vel = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
+  const factor = useTransform(vel, [-1000, 0, 1000], [-4, 0, 4], { clamp: false });
+  const skew = useTransform(vel, [-2000, 0, 2000], [8, 0, -8]);
+  const x = useTransform(base, (v) => `${wrap(-50, 0, v)}%`);
+  const dir = useRef(1);
+  const reduce = useReducedMotion();
+
+  useAnimationFrame((_, delta) => {
+    if (reduce) return;
+    let move = dir.current * speed * (delta / 1000);
+    const f = factor.get();
+    if (f < 0) dir.current = -1;
+    else if (f > 0) dir.current = 1;
+    move += dir.current * move * Math.abs(f);
+    base.set(base.get() - move);
+  });
+
+  return (
+    <div className={`overflow-hidden whitespace-nowrap ${className}`}>
+      <motion.div className="flex w-max flex-nowrap" style={{ x, skewX: skew }}>
+        <div className="flex shrink-0 items-center">{children}</div>
+        <div className="flex shrink-0 items-center" aria-hidden>
+          {children}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+/* ---------- Count-up number (writes textContent directly, no React state per frame) ---------- */
+export function Counter({ to, suffix = "", prefix = "", decimals = 0 }: { to: number; suffix?: string; prefix?: string; decimals?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const fmt = (v: number) => `${prefix}${v.toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${suffix}`;
+  useEffect(() => {
+    if (!inView || !ref.current) return;
+    let raf = 0;
+    const start = performance.now();
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - start) / 1600);
+      if (ref.current) ref.current.textContent = fmt(to * (1 - Math.pow(1 - p, 4)));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView, to]);
+  return (
+    <span ref={ref} className="tabular-nums">
+      {fmt(0)}
+    </span>
+  );
+}
+
+export { EASE };
+
+/* Pointer position inside an element, in its own CSS px. Desktop runs at html { zoom: 0.8 },
+   so client coordinates are divided by the element's zoom before they drive transforms. */
+export function localPoint(e: { clientX: number; clientY: number }, el: Element): [number, number] {
+  const r = el.getBoundingClientRect();
+  const z = (el as Element & { currentCSSZoom?: number }).currentCSSZoom || 1;
+  return [(e.clientX - r.left) / z, (e.clientY - r.top) / z];
+}
+
+/* Scroll progress (0 to 1) of an element through the viewport, like motion's
+   useScroll({ target, offset }). motion measures with offsetTop, which ignores the
+   desktop html { zoom: 0.8 }, so its progress ran about 25% late and sticky scenes
+   scrolled away half finished. This measures with getBoundingClientRect, which is in
+   the same screen px as innerHeight. Offsets: "<element edge> <viewport edge>", where
+   an edge is start, center, end or a percentage. Always use this, never useScroll({ target }). */
+const edge = (x: string) => (x === "start" ? 0 : x === "center" ? 0.5 : x === "end" ? 1 : parseFloat(x) / 100);
+export function useScrollProgress(ref: RefObject<HTMLElement | null>, offset: readonly [string, string] = ["start end", "end start"]) {
+  const p = useMotionValue(0);
+  const key = offset.join("|");
+  useEffect(() => {
+    const [[ea, va], [eb, vb]] = key.split("|").map((o) => o.split(" ").map(edge));
+    /* Layout is measured only when something resizes. Each scroll step is plain maths
+       on scrollY, so scrolling never forces a layout read. */
+    let top = 0, h = 0, H = 1;
+    const update = () => {
+      if (!h) return;
+      const y = top - window.scrollY;
+      const a = y + ea * h - va * H;
+      const b = y + eb * h - vb * H;
+      /* a and b both fall as the page scrolls: 0 at a is the start, 0 at b is the end */
+      const span = b - a;
+      p.set(span <= 0 ? (a <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -a / span)));
+    };
+    const measure = () => {
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      top = r.top + window.scrollY;
+      h = r.height;
+      H = window.innerHeight;
+      update();
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    if (ref.current) ro.observe(ref.current);
+    scrollListeners.add(update);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      scrollListeners.delete(update);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", measure);
+    };
+  }, [ref, p, key]);
+  return p;
+}
