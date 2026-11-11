@@ -148,7 +148,7 @@ export function Hero() {
             </span>
           ))}
           {/* invisible copy of line 2, so the notes can sit on the exact words without being clipped by the reveal */}
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 hidden pb-[0.04em] text-transparent xl:block">
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 hidden pb-[0.04em] text-transparent min-[1500px]:block [@media(min-width:1280px)_and_(pointer:fine)]:block">
             <span className="relative">AI<HeroNote side="left" logo="/img/logo-ascendion.webp" name="Ascendion" /></span> engineer &amp;{" "}
             <span className="relative">founder<HeroNote side="right" logo="/img/logo-yatricloud.png" name="Yatri Cloud" /></span>
           </span>

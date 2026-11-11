@@ -18,8 +18,10 @@
   --vh: 1vh;
   --svh: 1svh;
 }
-/* Desktop renders at 80%, so 100% browser zoom looks like the 80% view Yatharth approved. */
-@media (min-width: 1024px) {
+/* Laptops and desktops (mouse or trackpad) render at 80%, so 100% browser zoom looks like
+   the 80% view Yatharth approved. Touch devices (iPad, tablets, phones) stay at 100%: on a
+   touch screen the 80% view makes text and tap targets too small. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   html { zoom: 0.8; }
   :root {
     --vw: calc(1vw / 0.8);

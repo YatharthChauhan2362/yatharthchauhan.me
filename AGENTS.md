@@ -52,7 +52,7 @@ Read this before changing anything. It records decisions Yatharth made over many
 - `/art`: artwork from YCART (`src/lib/art.ts`, images in `public/art`). Best pieces lead (`featured` order). Source repo cloned at `/Volumes/Yatri Cloud/Personal/ycart.github.io`.
 
 ## Sizing (decided 2026-11-10)
-- Desktop (>=1024px) renders at `html { zoom: 0.8 }` so 100% browser zoom looks like the 80% view Yatharth approved.
+- Desktop (>=1024px with a mouse or trackpad: `(hover: hover) and (pointer: fine)`) renders at `html { zoom: 0.8 }` so 100% browser zoom looks like the 80% view Yatharth approved. iPads and other touch screens stay at 100%.
 - Never write raw `vw`/`vh`/`svh` or `h-screen`. Use `calc(N*var(--vw))`, `calc(N*var(--vh))`, `calc(N*var(--svh))`, which undo the zoom. `sizes=""` on next/image keeps real `vw`.
 - Fluid headings cap by height too: `text-[clamp(2.2rem,min(calc(4.4*var(--vw)),calc(7.04*var(--vh))),3.8rem)]`.
 - Pointer-follow effects use `localPoint(e, el)` from `src/components/motion.tsx`, never `e.clientX - rect.left`.
