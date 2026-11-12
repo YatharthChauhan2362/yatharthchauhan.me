@@ -23,7 +23,8 @@ const line = (v: string) => v.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\
 const json = (body: object, status = 200) => Response.json(body, { status });
 
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  // x-real-ip is set by Vercel's edge to the connecting client and can't be supplied by the caller
+  const ip = req.headers.get("x-real-ip")?.trim() || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const now = Date.now();
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60_000);
   if (recent.length >= 5) return json({ error: "Too many messages. Please try again in a few minutes." }, 429);
@@ -77,7 +78,7 @@ export async function POST(req: Request) {
   if (now - (thanked.get(email) ?? 0) > 86_400_000 && thanksHour.n < 20) {
     thanked.set(email, now);
     thanksHour.n++;
-    const thanks = visitorEmail({ name, topic });
+    const thanks = visitorEmail({ topic });
     const r2 = await send({ from, to: [email], reply_to: site.email, subject: thanks.subject, html: thanks.html, text: thanks.text });
     if (!r2.ok) console.error("resend thank-you failed", r2.status, (await r2.text()).slice(0, 300));
   }
