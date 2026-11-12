@@ -25,11 +25,12 @@ export const kodekloudSale: { name: string; offer: string; ends: string; href: s
 };
 
 export type PrepStep = { title: string; body: string; cta: string; href: string; free?: boolean };
-export type PrepGoal = { id: string; label: string; mark: string; intro: string; steps: PrepStep[] };
+export type PrepGoal = { id: string; label: string; q: string; mark: string; intro: string; steps: PrepStep[] }; // q: the question for FAQ schema
 
 export const prepGoals: PrepGoal[] = [
   {
     id: "start",
+    q: "Where should I start with Kubernetes?",
     label: "New to Kubernetes",
     mark: "kubernetes",
     intro: "Don't start with a certification. Get comfortable with Linux and containers first, then Kubernetes makes sense.",
@@ -41,6 +42,7 @@ export const prepGoals: PrepGoal[] = [
   },
   {
     id: "cka",
+    q: "How should I prepare for the CKA exam?",
     label: "CKA",
     mark: "kubernetes",
     intro: "The CKA is hands-on: you fix live clusters in a terminal against the clock. Practice speed matters as much as theory.",
@@ -52,6 +54,7 @@ export const prepGoals: PrepGoal[] = [
   },
   {
     id: "ckad",
+    q: "How should I prepare for the CKAD exam?",
     label: "CKAD",
     mark: "kubernetes",
     intro: "CKAD is for people who ship apps on Kubernetes. Same terminal format as CKA, with more on pods, config and probes.",
@@ -63,6 +66,7 @@ export const prepGoals: PrepGoal[] = [
   },
   {
     id: "cks",
+    q: "How should I prepare for the CKS exam?",
     label: "CKS",
     mark: "kubernetes",
     intro: "You need an active CKA before you can book CKS. Do CKA first, then come back here.",
@@ -73,6 +77,7 @@ export const prepGoals: PrepGoal[] = [
   },
   {
     id: "kcsa",
+    q: "How should I prepare for the KCSA exam?",
     label: "KCSA",
     mark: "kubernetes",
     intro: "KCSA is multiple choice, so it's a good first security exam before the hands-on CKS.",
@@ -83,6 +88,7 @@ export const prepGoals: PrepGoal[] = [
   },
   {
     id: "devops",
+    q: "How should I start learning DevOps?",
     label: "DevOps",
     mark: "docker",
     intro: "Learn DevOps by doing small real tasks every day. Start free and see if the habit sticks.",

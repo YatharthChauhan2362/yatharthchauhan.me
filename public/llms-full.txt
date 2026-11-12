@@ -39,6 +39,7 @@ AWS Community Builder; Claude Certified Architect (Professional); Claude Develop
 - Corporate training and workshops on AWS, Azure and AI engineering; talks; 1:1 mentoring; certification coaching.
 - MVPs, SaaS and AI products for startups through Webxela and UImitra.
 - YouTube sponsorships: dedicated videos, integrated segments and Shorts.
+- Kubernetes and DevOps prep guide (https://www.yatharthchauhan.me/tools): his order for Linux basics, Kubernetes, CKA, CKAD, CKS, KCSA and DevOps, each step linked to a KodeKloud course, path or free playground. Links are affiliate links.
 
 ## Talks
 

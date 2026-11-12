@@ -29,8 +29,11 @@ const H2 = "display text-[clamp(2.2rem,min(calc(4.4*var(--vw)),calc(7.04*var(--v
 const WALL = "radial-gradient(120% 75% at 50% -12%, #ffffff 0%, #f5f4f0 55%, #ecebe6 100%)";
 const bySlug = (s: string) => artworks.find((a) => a.slug === s)!;
 const pad = (n: number) => String(n).padStart(2, "0");
+/* "22 Mar 2020" -> "22 Mar": the page never shows years */
+const dayMonth = (d: string) => d.replace(/\s\d{4}$/, "");
 
 /* ---------- frame: black wood, white mat ---------- */
+
 function Frame({ a, sizes, className = "", style, priority = false, glow = false }: { a: Artwork; sizes: string; className?: string; style?: React.CSSProperties; priority?: boolean; glow?: boolean }) {
   return (
     <span className={`relative block bg-[#141414] p-[5px] ${glow ? "frame-glow" : ""} shadow-[0_40px_60px_-28px_rgba(0,0,0,0.55),0_10px_20px_-10px_rgba(0,0,0,0.25)] ${className}`} style={style}>
@@ -123,7 +126,7 @@ function Lightbox({ i, setI, onClose }: { i: number; setI: (i: number) => void; 
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={a.slug} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }}>
             <p className="text-[clamp(1.2rem,min(calc(2*var(--vw)),calc(3.2*var(--vh))),1.6rem)] font-medium tracking-tight text-[#0b0b0b]">{a.title}</p>
-            <p className="mt-1 text-[13px] text-black/50">{a.medium} · {a.date}</p>
+            <p className="mt-1 text-[13px] text-black/50">{a.medium} · {dayMonth(a.date)}</p>
           </motion.div>
         </AnimatePresence>
         <div className="flex gap-2 md:hidden">
@@ -201,7 +204,7 @@ export function ArtHero() {
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
               className="mx-auto mt-[clamp(1.75rem,calc(4.6*var(--vw)),4.6rem)] max-w-[30ch] text-[clamp(15px,min(calc(1.4*var(--vw)),calc(2.24*var(--vh))),18px)] leading-snug text-black/55">
-              Pencil, colour pencil and digital sketches I drew between 2020 and 2021.
+              Pencil, colour pencil and digital sketches I drew.
             </motion.p>
           </div>
         </motion.div>
@@ -261,7 +264,7 @@ export function Spotlight() {
             <motion.div key={a.slug} initial={{ opacity: 0, y: 14, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -10, filter: "blur(6px)" }} transition={{ duration: 0.45, ease: EASE }}
               className="mt-4 md:mt-8">
               <p className="text-[clamp(1.1rem,min(calc(1.8*var(--vw)),calc(2.88*var(--vh))),1.5rem)] font-medium tracking-tight text-[#0b0b0b]">{a.title}</p>
-              <p className="mt-1 text-[13px] text-black/50">{a.medium} · {a.date}</p>
+              <p className="mt-1 text-[13px] text-black/50">{a.medium} · {dayMonth(a.date)}</p>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -331,7 +334,7 @@ export function ProcessScrub() {
         <div className="md:pl-6">
           <h2 className={H2}>One portrait, three saves</h2>
           <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-[var(--muted)]">
-            My first digital sketch, of my mother. Drawn on a tablet on 11 Apr 2020.
+            My first digital sketch, of my mother. Drawn on a tablet.
           </p>
           <ol className="mt-8 flex gap-6 md:mt-12 md:block md:space-y-4">
             {process.map((s, i) => (
@@ -391,7 +394,7 @@ function TiltCard({ a, n }: { a: Artwork; n: number }) {
           <motion.span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: sheen }} />
           <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/70 to-transparent px-4 pb-4 pt-12 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
             <span className="block text-[14px] font-medium text-white">{a.title}</span>
-            <span className="block text-[12px] text-white/70">{a.medium} · {a.date}</span>
+            <span className="block text-[12px] text-white/70">{a.medium} · {dayMonth(a.date)}</span>
           </span>
         </span>
       </motion.button>

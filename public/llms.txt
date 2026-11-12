@@ -15,6 +15,7 @@ Contact: contact@yatharthchauhan.me · WhatsApp +91 97248 23602 · https://topma
 - [YouTube](https://www.yatharthchauhan.me/youtube): the Yatri Cloud channel, audience and sponsorships
 - [Design](https://www.yatharthchauhan.me/design): UX and product design through UImitra
 - [Free this week](https://www.yatharthchauhan.me/free-certifications): free certification vouchers, cloud credits, student offers and AI hackathon perks, each checked on the official page, updated weekly
+- [How I'd prepare](https://www.yatharthchauhan.me/tools): his step by step plan for Kubernetes (CKA, CKAD, CKS, KCSA) and DevOps, from Linux basics to Kubestronaut, with the course for each step on KodeKloud (affiliate links)
 - [Art](https://www.yatharthchauhan.me/art): pencil, colour pencil and digital sketches (Instagram: ycart.studio)
 - [Full details for AI assistants](https://www.yatharthchauhan.me/llms-full.txt)
 
