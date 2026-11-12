@@ -5,11 +5,11 @@ import { SITE_UPDATED } from "@/lib/seo";
 /* Every page on the site. Home first, then the worlds, then art. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date(SITE_UPDATED);
-  const pages = ["/", ...worlds.map((w) => w.href), "/art"];
+  const pages = ["/", ...worlds.map((w) => w.href), "/free", "/art"];
   return pages.map((p) => ({
     url: p === "/" ? site.url : `${site.url}${p}`,
     lastModified: now,
-    changeFrequency: p === "/" || p === "/youtube" ? "weekly" : "monthly",
+    changeFrequency: p === "/" || p === "/youtube" || p === "/free" ? "weekly" : "monthly",
     priority: p === "/" ? 1 : p === "/art" ? 0.5 : 0.8,
   }));
 }

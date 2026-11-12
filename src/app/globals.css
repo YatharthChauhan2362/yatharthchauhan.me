@@ -35,7 +35,8 @@
 [data-world="developer"] { --accent: #0f9d63; }
 [data-world="design"] { --accent: #ff5a1f; }
 [data-world="speaking"] { --accent: #e6a100; }
-[data-world="art"] { --accent: #b4532a; } /* sienna, pencil and wood */
+[data-world="art"] { --accent: #b4532a; }
+[data-world="free"] { --accent: #0d9488; } /* teal: free stuff */ /* sienna, pencil and wood */
 
 @theme inline {
   --color-bg: var(--bg);

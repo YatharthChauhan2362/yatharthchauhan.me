@@ -135,6 +135,7 @@ export function Footer() {
                   <Link href={w.href} className="text-black/70 transition-colors hover:text-black">{w.label}</Link>
                 </li>
               ))}
+              <li><Link href="/free" className="text-black/70 transition-colors hover:text-black">Free this week</Link></li>
               <li><Link href="/art" className="text-black/70 transition-colors hover:text-black">Art</Link></li>
             </ul>
           </div>
