@@ -4,34 +4,47 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useSpring } from "motion/react";
 import { useRef, useState } from "react";
-import { Mark } from "./Logo";
+import { Mark, LABELS } from "./Logo";
 import { localPoint } from "./motion";
 import { Arrow, In } from "./sections";
 import { worlds } from "@/lib/site";
 import { useYT, fmt } from "./YTProvider";
+import { Thumb } from "./YTThumb";
 
-/* Tech stack bubbles inside a card, Aigenix style */
+/* Tech stack bubbles inside a card: three centred rows (AI and cloud, DevOps, platforms and
+   design) that float gently out of step. Bubbles size with the card, so the cluster stays
+   tight on a phone and on a wide screen. */
+const STACK_ROWS = [
+  ["claude", "aws", "azure", "gcp", "oracle"],
+  ["kubernetes", "docker", "terraform", "github", "python"],
+  ["microsoft", "nvidia", "salesforce", "langgraph", "figma"],
+];
 export function StackCloud() {
-  const items = [
-    { n: "claude", x: "18%", y: "14%", s: 92 },
-    { n: "aws", x: "58%", y: "8%", s: 104 },
-    { n: "azure", x: "40%", y: "34%", s: 70 },
-    { n: "kubernetes", x: "8%", y: "44%", s: 84 },
-    { n: "figma", x: "66%", y: "40%", s: 78 },
-    { n: "github", x: "30%", y: "60%", s: 96 },
-    { n: "nextjs", x: "60%", y: "68%", s: 72 },
-    { n: "terraform", x: "82%", y: "22%", s: 60 },
-  ];
+  let n = 0;
   return (
-    <div className="relative h-[420px]">
-      {items.map((b, i) => (
-        <motion.div key={b.n} className="bubble absolute grid place-items-center" style={{ left: b.x, top: b.y, width: b.s, height: b.s }}
-          initial={{ opacity: 0, scale: 0.5 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ type: "spring", stiffness: 160, damping: 16, delay: i * 0.07 }}
-          whileHover={{ scale: 1.08 }}>
-          <motion.span animate={{ y: [0, -6, 0] }} transition={{ duration: 3.5 + (i % 3), repeat: Infinity, ease: "easeInOut" }}>
-            <Mark name={b.n} size={Math.round(b.s * 0.42)} />
-          </motion.span>
-        </motion.div>
+    <div className="flex flex-col items-center gap-3 py-10 md:gap-4 md:py-12">
+      {STACK_ROWS.map((row, r) => (
+        <div key={r} className="flex justify-center gap-3 md:gap-4">
+          {row.map((name) => {
+            const i = n++;
+            return (
+              <motion.div key={name} tabIndex={0} aria-label={LABELS[name] ?? name}
+                className="group/stack relative outline-none"
+                initial={{ opacity: 0, scale: 0.5 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
+                transition={{ type: "spring", stiffness: 180, damping: 16, delay: i * 0.05 }}>
+                {/* name tag: slides up over the bubble on hover or keyboard focus */}
+                <span aria-hidden className="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 z-20 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-full bg-[#0b0b0b] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg transition duration-200 group-hover/stack:translate-y-0 group-hover/stack:opacity-100 group-focus-visible/stack:translate-y-0 group-focus-visible/stack:opacity-100">
+                  {LABELS[name] ?? name}
+                </span>
+                <div className="bubble grid aspect-square w-[clamp(52px,calc(15*var(--vw)),84px)] place-items-center transition-transform duration-300 group-hover/stack:scale-110 group-focus-visible/stack:scale-110 md:w-[clamp(64px,calc(6*var(--vw)),88px)]">
+                  <motion.span className="grid place-items-center" animate={{ y: [0, -5, 0] }} transition={{ duration: 3.2 + (i % 4) * 0.5, repeat: Infinity, ease: "easeInOut", delay: (i % 5) * 0.3 }}>
+                    <Mark name={name} size={name === "oracle" ? 52 : 34} />
+                  </motion.span>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       ))}
     </div>
   );
@@ -124,7 +137,7 @@ export function ThumbGrid({ count = 6 }: { count?: number }) {
         <In key={v.id} delay={(i % 3) * 0.05}>
           <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer" className="group block rounded-[22px] bg-white p-2 ring-1 ring-black/[0.05]">
             <div className="relative aspect-video overflow-hidden rounded-[16px]">
-              <Image src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt={v.title} fill sizes="400px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Thumb id={v.id} alt={v.title} hd sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div className="flex items-start justify-between gap-3 px-2 pb-1 pt-3">
               <p className="line-clamp-2 text-[13px] font-medium leading-snug">{v.title}</p>

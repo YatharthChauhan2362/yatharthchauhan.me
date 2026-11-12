@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta, breadcrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { Shell } from "@/components/sections";
-import { BizHero, Ventures, Services, CaseStudy, WorkIndex, ProjectRun, Engagement, FounderNote, Booking } from "@/components/pages/business";
+import { BizHero, Ventures, Services, CaseStudy, WorkIndex, ProjectRun, YatriPath, Engagement, FounderNote, Booking } from "@/components/pages/business";
 
 export const metadata: Metadata = pageMeta("For founders", "MVPs, SaaS and AI products for startups, built by Yatharth Chauhan's companies Webxela and UImitra. Book a strategy call.", "/business");
 
@@ -14,6 +14,7 @@ export default function Business() {
       <Ventures />
       <Services />
       <CaseStudy />
+      <YatriPath />
       <WorkIndex />
       <ProjectRun />
       <Engagement />

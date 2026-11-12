@@ -11,11 +11,11 @@ export default function Developer() {
     <Shell world="developer">
       <JsonLd data={breadcrumb("Developer", "/developer")} />
       <DevHero />
+      <MobileApps />
       <Aava />
+      <GitLog />
       <Stack />
       <AiStack />
-      <MobileApps />
-      <GitLog />
       <Certs />
       <Tests />
       <Hire />

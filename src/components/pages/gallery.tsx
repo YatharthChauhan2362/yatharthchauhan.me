@@ -10,7 +10,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { EASE } from "../motion";
+import { EASE, lockScroll } from "../motion";
 import { In } from "../sections";
 import { photos, ordered, FEATURED, GALLERY_CATS, src, type GalleryCat, type Photo } from "@/lib/gallery";
 
@@ -48,11 +48,9 @@ function Lightbox({ list, i, setI }: { list: Photo[]; i: number | null; setI: (i
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
     };
-    const html = document.documentElement;
-    const prev = html.style.overflow;
-    html.style.overflow = "hidden";
+    const unlock = lockScroll();
     window.addEventListener("keydown", onKey);
-    return () => { html.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+    return () => { unlock(); window.removeEventListener("keydown", onKey); };
   }, [i, step, setI]);
   if (typeof document === "undefined") return null;
   /* portal: <main> is its own stacking layer (z-10), so the overlay must live on <body> to sit above the nav and the sticky bar */

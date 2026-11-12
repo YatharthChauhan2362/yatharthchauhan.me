@@ -28,6 +28,30 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /* ---------- Smooth scroll ---------- */
 /* Called by Lenis in the same frame it moves the page (see useScrollProgress). */
 const scrollListeners = new Set<() => void>();
+let lenisInst: Lenis | null = null;
+
+/* Freeze the page behind a pop-up. Stops Lenis (it would keep scrolling the page under the
+   overlay), hides overflow, and on touch screens pins <body> so iOS can't scroll it under
+   the keyboard either. Desktop skips the pin: html { zoom: 0.8 } would shift the page.
+   Returns the undo; the overlay's own scroll area needs data-lenis-prevent. */
+export function lockScroll() {
+  const html = document.documentElement;
+  const body = document.body.style;
+  const touch = window.matchMedia("(pointer: coarse)").matches;
+  const y = window.scrollY;
+  const prev = { overflow: html.style.overflow, position: body.position, top: body.top, width: body.width };
+  lenisInst?.stop();
+  html.style.overflow = "hidden";
+  if (touch) Object.assign(body, { position: "fixed", top: `-${y}px`, width: "100%" });
+  return () => {
+    html.style.overflow = prev.overflow;
+    if (touch) {
+      Object.assign(body, { position: prev.position, top: prev.top, width: prev.width });
+      window.scrollTo(0, y);
+    }
+    lenisInst?.start();
+  };
+}
 
 export function SmoothScroll() {
   const reduce = useReducedMotion();
@@ -37,12 +61,14 @@ export function SmoothScroll() {
        moves are drawn in the same frame. Two separate rAF loops let scroll-linked parts
        trail the page by a frame, which reads as shaking. */
     const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
+    lenisInst = lenis;
     lenis.on("scroll", () => scrollListeners.forEach((f) => f()));
     const step = ({ timestamp }: { timestamp: number }) => lenis.raf(timestamp);
     frame.update(step, true);
     return () => {
       cancelFrame(step);
       lenis.destroy();
+      lenisInst = null;
     };
   }, [reduce]);
   return null;

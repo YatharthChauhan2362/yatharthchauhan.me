@@ -6,13 +6,14 @@
   Facts come from the brief, src/lib/site.ts and the home experience list.
 */
 
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { EASE, useScrollProgress } from "../motion";
 import { Mark, LABELS } from "../Logo";
 import Image from "next/image";
 import { In } from "../sections";
 import { site } from "@/lib/site";
+import { AppFilms } from "./design-work";
 
 const MONO = "font-[ui-monospace,SFMono-Regular,Menlo,monospace]";
 const r2 = (n: number) => Math.round(n * 100) / 100;
@@ -497,7 +498,7 @@ export function DevHero() {
   }
 
   return (
-    <section id="top" ref={ref} className="relative h-[calc(320*var(--svh))]">
+    <section id="top" ref={ref} className="relative h-[calc(200*var(--svh))]">
       <div className="sheet sticky top-2 mx-2 mt-2 h-[calc(100*var(--svh)-16px)] overflow-hidden md:mx-3">
         <div className="dots pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(70%_70%_at_50%_50%,black,transparent)]" />
         <motion.div style={{ opacity: headO, y: headY }} className="relative z-10 mx-auto max-w-[1240px] px-10 pt-28">
@@ -554,16 +555,31 @@ const edge = (a: (typeof NODES)[number], b: (typeof NODES)[number]) => {
 };
 
 export function Aava() {
+  /* plays itself once it is on screen (about 1.6s a step), then holds on the result;
+     no scroll pinning, so nobody has to scroll through it. The step bar is clickable. */
   const ref = useRef<HTMLElement>(null);
-  const scrollYProgress = useScrollProgress(ref, ["start start", "end end"]);
   const [step, setStep] = useState(0);
-  useMotionValueEvent(scrollYProgress, "change", (v) => setStep(Math.min(STEPS.length - 1, Math.max(0, Math.floor(v * STEPS.length * 0.999)))));
+  const [seen, setSeen] = useState(false);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!seen || step >= STEPS.length - 1) return;
+    /* reduced motion: jump straight to the result */
+    const id = setTimeout(() => setStep((v) => (reduce ? STEPS.length - 1 : v + 1)), reduce ? 0 : 1600);
+    return () => clearTimeout(id);
+  }, [seen, step, reduce]);
   const s = STEPS[step];
   const done = step === STEPS.length - 1;
 
   return (
-    <section id="aava" ref={ref} className="relative h-[calc(560*var(--vh))]">
-      <div className="sticky top-0 flex h-[calc(100*var(--svh))] items-center">
+    <section id="aava" ref={ref} className="relative py-20 md:py-28">
+      <div className="flex items-center">
         <div className="mx-auto grid w-full max-w-[1240px] items-center gap-6 px-4 md:grid-cols-[320px_1fr] md:gap-12 md:px-10">
           <div className="order-2 md:order-1">
             <h2 className="display text-[clamp(1.7rem,min(calc(3*var(--vw)),calc(4.8*var(--vh))),2.6rem)]">AAVA, the agent pipeline I work on at Ascendion</h2>
@@ -637,9 +653,13 @@ export function Aava() {
               </div>
             </div>
             <div className="mx-auto mt-4 flex max-w-[780px] gap-1.5">
-              {STEPS.map((_, i) => (
-                <span key={i} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= step ? "bg-[var(--accent)]" : "bg-black/10"}`} />
+              {STEPS.map((x, i) => (
+                <button key={i} type="button" onClick={() => setStep(i)} aria-label={`Step ${i}: ${x.t}`}
+                  className="group/step flex h-4 flex-1 items-center">
+                  <span className={`h-1 w-full rounded-full transition-colors duration-500 group-hover/step:h-1.5 ${i <= step ? "bg-[var(--accent)]" : "bg-black/10"}`} />
+                </button>
               ))}
+              <button type="button" onClick={() => setStep(0)} className={`ml-2 shrink-0 text-[11px] text-[var(--muted)] underline underline-offset-4 ${MONO}`}>replay</button>
             </div>
           </div>
         </div>
@@ -832,6 +852,11 @@ export function MobileApps() {
               </In>
             );
           })}
+        </div>
+        {/* app films from UImitra: Saarthi walkthrough and the SSV launch film */}
+        <div className="mt-14">
+          <p className="mb-4 text-[14px] text-[var(--muted)]">Apps on film</p>
+          <AppFilms />
         </div>
       </div>
     </section>

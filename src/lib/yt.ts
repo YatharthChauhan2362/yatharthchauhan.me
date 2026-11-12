@@ -58,14 +58,26 @@ export async function getYouTube(): Promise<YTData> {
       `channels?part=statistics&id=${CHANNEL_ID}`, key);
     const st = ch.items[0].statistics;
 
-    const pl = await get<{ items: { contentDetails: { videoId: string } }[] }>(
-      `playlistItems?part=contentDetails&maxResults=50&playlistId=${UPLOADS}`, key);
-    const ids = pl.items.map((i) => i.contentDetails.videoId).join(",");
+    /* every upload, not only the newest 50, so "top" is the channel's real top.
+       Pages of 50 ids; capped at 10 pages (500 videos) to bound the quota. */
+    const ids: string[] = [];
+    let page = "";
+    for (let n = 0; n < 10; n++) {
+      const pl = await get<{ items: { contentDetails: { videoId: string } }[]; nextPageToken?: string }>(
+        `playlistItems?part=contentDetails&maxResults=50&playlistId=${UPLOADS}${page ? `&pageToken=${page}` : ""}`, key);
+      ids.push(...pl.items.map((i) => i.contentDetails.videoId));
+      if (!pl.nextPageToken) break;
+      page = pl.nextPageToken;
+    }
 
-    const vs = await get<{ items: { id: string; snippet: { title: string; publishedAt: string }; statistics: { viewCount?: string; likeCount?: string }; contentDetails: { duration: string } }[] }>(
-      `videos?part=snippet,statistics,contentDetails&id=${ids}`, key);
+    type V = { id: string; snippet: { title: string; publishedAt: string }; statistics: { viewCount?: string; likeCount?: string }; contentDetails: { duration: string } };
+    const items: V[] = [];
+    for (let i = 0; i < ids.length; i += 50) {
+      const vs = await get<{ items: V[] }>(`videos?part=snippet,statistics,contentDetails&id=${ids.slice(i, i + 50).join(",")}`, key);
+      items.push(...vs.items);
+    }
 
-    const all: YTVideo[] = vs.items.map((v) => ({
+    const all: YTVideo[] = items.map((v) => ({
       id: v.id,
       title: clean(v.snippet.title),
       views: +(v.statistics.viewCount ?? 0),

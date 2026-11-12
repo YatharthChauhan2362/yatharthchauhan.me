@@ -7,12 +7,13 @@
 */
 
 import Image from "next/image";
-import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Counter, EASE, localPoint, useScrollProgress } from "@/components/motion";
 import { Mark, LABELS } from "@/components/Logo";
 import { Arrow, Button, In } from "@/components/sections";
 import { site, ventures, work } from "@/lib/site";
+import { FlowStory } from "../FlowStory";
 
 const H2 = "display text-[clamp(2.2rem,min(calc(4.4*var(--vw)),calc(7.04*var(--vh))),3.8rem)]";
 
@@ -657,39 +658,24 @@ function Deliverable({ phase }: { phase: number }) {
   );
 }
 
+/* Yatri Cloud, the learner's path. Steps restate what site.ts already says about the platform
+   (communities, free practice tests, training, discounted vouchers, 10,000+ certified). */
+const YATRI_PATH = [
+  { t: "Join", b: "One of Yatri Cloud's 17 learner communities, free.", mark: "whatsapp" },
+  { t: "Practice", b: "Free practice tests and study guides for the exam.", mark: "aws" },
+  { t: "Train", b: "Training sessions on the exam topics.", mark: "googlemeet" },
+  { t: "Book", b: "A discounted exam voucher, booked through Yatri Cloud.", mark: "microsoft" },
+  { t: "Certified", b: "Where 10,000+ engineers have ended up so far." },
+];
+export function YatriPath() {
+  return <FlowStory title="How a learner gets certified on Yatri Cloud" steps={YATRI_PATH} label="Yatri Cloud" />;
+}
+
+/* How a project runs: the pipeline plays by itself when on screen (no scroll pinning, it used
+   to take 2.6 screens of scrolling); the "What you get" card follows the step. */
 export function ProjectRun() {
-  const ref = useRef<HTMLElement>(null);
-  const scrollYProgress = useScrollProgress(ref, ["start start", "end end"]);
-  const [phase, setPhase] = useState(0);
-  const fill = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    const s = Math.max(0, Math.min(PHASES.length - 1, Math.floor(v * PHASES.length)));
-    setPhase((p) => (p === s ? p : s));
-  });
-  return (
-    <section ref={ref} className="relative h-[calc(260*var(--vh))]">
-      <div className="sticky top-0 flex h-[calc(100*var(--svh))] items-center overflow-hidden">
-        <div className="mx-auto grid w-full max-w-[1240px] items-center gap-10 px-4 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:px-6">
-          <div>
-            <h2 className={H2}>How a project runs</h2>
-            <ol className="relative mt-10 pl-8">
-              <span className="absolute bottom-2 left-[5px] top-2 w-px bg-black/10" />
-              <motion.span className="absolute left-[5px] top-2 w-px origin-top bg-[var(--accent)]" style={{ scaleY: fill, height: "calc(100% - 16px)" }} />
-              {PHASES.map((p, i) => (
-                <li key={p.t} className="relative py-4">
-                  <span className={`absolute -left-8 top-[1.45rem] h-[11px] w-[11px] rounded-full border-2 transition-colors duration-500 ${i <= phase ? "border-[var(--accent)] bg-[var(--accent)]" : "border-black/15 bg-white"}`} />
-                  <p className={`text-[26px] font-medium tracking-tight transition-colors duration-500 ${i === phase ? "text-[var(--ink)]" : "text-black/25"}`}>{p.t}</p>
-                  <motion.p initial={false} animate={{ height: i === phase ? "auto" : 0, opacity: i === phase ? 1 : 0 }} transition={{ duration: 0.35, ease: EASE }}
-                    className="overflow-hidden text-[14px] text-[var(--muted)]"><span className="block pt-1">{p.b}</span></motion.p>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <Deliverable phase={phase} />
-        </div>
-      </div>
-    </section>
-  );
+  const steps = PHASES.map((p, i) => ({ ...p, mark: ["googlemeet", "figma", "github", "vercel"][i] }));
+  return <FlowStory title="How a project runs" steps={steps} ms={2200} aside={(step) => <div className="[&>div]:aspect-auto [&>div]:min-h-[340px] [&>div]:pt-10"><Deliverable phase={step} /></div>} />;
 }
 
 /* ================= FOUNDER NOTE + FAQ ================= */

@@ -31,7 +31,7 @@ export function StickyCta({ world }: { world: string }) {
       <a href={c.href} target={c.href.startsWith("#") ? undefined : "_blank"} rel={c.sponsored ? "sponsored noopener" : "noreferrer"}
         className="group flex flex-1 items-center justify-between gap-3 rounded-full bg-[#0b0b0b] py-2 pl-5 pr-2 text-[13px] font-medium text-white sm:flex-none">
         {c.cta}
-        <span className={`grid h-7 w-7 place-items-center rounded-full ${world === "home" ? "bg-[linear-gradient(135deg,#2b6bff,#7c5cff)]" : "bg-[var(--accent)]"} transition-transform duration-300 group-hover:-rotate-45`}>
+        <span className={`grid h-7 w-7 place-items-center rounded-full ${world === "home" ? "bg-[linear-gradient(135deg,#2b6bff,#7c5cff)]" : world === "youtube" ? "bg-[#ff0033]" : "bg-[var(--accent)]"} transition-transform duration-300 group-hover:-rotate-45`}>
           <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden><path d="M3 8h10M9 4l4 4-4 4" /></svg>
         </span>
       </a>

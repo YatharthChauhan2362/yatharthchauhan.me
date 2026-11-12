@@ -69,7 +69,7 @@ export function ContactForm({ topic, topics = DEFAULT_TOPICS, title = "Send me a
         ) : (
           <motion.form key="form" onSubmit={submit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
             <div>
-              <h3 className="display text-[clamp(1.8rem,min(calc(3*var(--vw)),calc(4.8*var(--vh))),2.6rem)] leading-[1.02]">{copy.title}</h3>
+              <h3 className="pr-12 md:pr-0 display text-[clamp(1.8rem,min(calc(3*var(--vw)),calc(4.8*var(--vh))),2.6rem)] leading-[1.02]">{copy.title}</h3>
               <p className="mt-3 max-w-xs text-[14px] leading-relaxed text-[var(--muted)]">{copy.line}</p>
               <p className="mt-6 text-[13px] text-[var(--muted)]">Or email <a href={`mailto:${site.email}`} className="font-medium text-[#0b0b0b] underline decoration-black/20 underline-offset-4">{site.email}</a></p>
               <p className="mt-2 text-[13px] text-[var(--muted)]">Or call <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="font-medium text-[#0b0b0b] underline decoration-black/20 underline-offset-4">{site.phone}</a> · <a href={`https://wa.me/${site.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="font-medium text-[#0b0b0b] underline decoration-black/20 underline-offset-4">WhatsApp</a></p>

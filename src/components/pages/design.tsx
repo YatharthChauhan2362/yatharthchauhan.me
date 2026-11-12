@@ -10,9 +10,9 @@ import Image from "next/image";
 import { motion, useInView, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { EASE, localPoint, useScrollProgress } from "@/components/motion";
-import { Mark } from "@/components/Logo";
+import { Mark, LABELS } from "@/components/Logo";
 import { Arrow, Button, FAQ, In } from "@/components/sections";
-import { site, work } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const H2 = "display text-[clamp(2.2rem,min(calc(4.4*var(--vw)),calc(7.04*var(--vh))),3.8rem)]";
 
@@ -502,49 +502,6 @@ export function Statement() {
   );
 }
 
-/* ================= WORK: drag gallery ================= */
-export function DragGallery() {
-  const outer = useRef<HTMLDivElement>(null);
-  const tints = ["#ffe6da", "#f1f1f1", "#fff1e8", "#ececec"];
-  return (
-    <section className="sheet relative mx-2 overflow-hidden py-20 md:mx-3 md:py-24">
-      <div className="mx-auto mb-12 flex max-w-[1240px] items-end justify-between gap-6 px-5 md:px-10">
-        <In><h2 className={H2}>Work, side by side</h2></In>
-        <span className="flex shrink-0 items-center gap-2 rounded-full bg-[var(--soft)] px-4 py-2 text-[12px] font-medium">
-          <svg viewBox="0 0 20 12" className="h-3 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 2 1 6l4 4M15 2l4 4-4 4M1 6h18" /></svg>
-          Drag
-        </span>
-      </div>
-      <div ref={outer} className="overflow-hidden pr-5" style={{ paddingLeft: "max(20px, calc((100% - 1240px) / 2 + 40px))" }}>
-        <motion.div drag="x" dragConstraints={outer} dragElastic={0.06} className="flex w-max cursor-grab gap-3 active:cursor-grabbing">
-          {work.map((w, i) => (
-            <motion.article key={w.name} whileHover={{ y: -6 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}
-              className={`group relative shrink-0 overflow-hidden rounded-[28px] ${w.img ? "w-[calc(82*var(--vw))] md:w-[620px]" : "w-[calc(70*var(--vw))] md:w-[340px]"}`}>
-              <div className="relative h-[380px] md:h-[440px]" style={{ background: w.img ? "#f1f1f1" : tints[i % tints.length] }}>
-                {w.img ? (
-                  <Image src={w.img} alt={w.name} fill sizes="(min-width: 768px) 620px, 82vw" className="object-cover object-top" draggable={false} />
-                ) : (
-                  <div className="flex h-full flex-col justify-between p-7">
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[13px] font-semibold">{w.name.slice(0, 1)}</span>
-                    <p className="display text-[clamp(2.2rem,min(calc(3.4*var(--vw)),calc(5.44*var(--vh))),3rem)]">{w.name}</p>
-                  </div>
-                )}
-                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-[20px] bg-white/90 px-4 py-3 backdrop-blur">
-                  <div className="min-w-0">
-                    <p className="truncate text-[14px] font-medium">{w.name}</p>
-                    <p className="truncate text-[12px] text-[var(--muted)]">{w.kind} · {w.client}</p>
-                  </div>
-                  <a href={w.href} target="_blank" rel="noreferrer" aria-label={`Open ${w.name}`} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-white transition-transform group-hover:-rotate-45"><Arrow /></a>
-                </div>
-              </div>
-            </motion.article>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
 /* ================= SERVICES: sticky stacked cards ================= */
 /* logo construction: golden-ratio guides draw first, the mark traces the guides, then a lockup lands */
 const PHI = 1.618;
@@ -754,25 +711,12 @@ export function Prototype() {
 }
 
 /* ================= TOOLS: draggable bubbles + certificate ================= */
+/* design tools only, one row per kind: interface, Adobe, web and boards, AI image and video */
 const TOOLS = [
-  { n: "figma", x: "4%", y: "17%", s: 96 },
-  { n: "framer", x: "20%", y: "21%", s: 78 },
-  { n: "canva", x: "36%", y: "14%", s: 84 },
-  { n: "photoshop", x: "52%", y: "22%", s: 74 },
-  { n: "illustrator", x: "68%", y: "15%", s: 80 },
-  { n: "xd", x: "83%", y: "20%", s: 70 },
-  { n: "aftereffects", x: "6%", y: "42%", s: 72 },
-  { n: "premierepro", x: "22%", y: "46%", s: 76 },
-  { n: "webflow", x: "38%", y: "39%", s: 68 },
-  { n: "miro", x: "54%", y: "47%", s: 70 },
-  { n: "notion", x: "70%", y: "40%", s: 64 },
-  { n: "sketch", x: "85%", y: "45%", s: 66 },
-  { n: "midjourney", x: "4%", y: "66%", s: 74 },
-  { n: "higgsfield", x: "20%", y: "70%", s: 78 },
-  { n: "flow", x: "36%", y: "63%", s: 72 },
-  { n: "nanobanana", x: "52%", y: "71%", s: 70 },
-  { n: "krea", x: "68%", y: "64%", s: 64 },
-  { n: "nextjs", x: "83%", y: "69%", s: 66 },
+  "figma", "framer", "sketch", "xd",
+  "photoshop", "illustrator", "aftereffects", "premierepro",
+  "webflow", "canva", "miro", "midjourney",
+  "krea", "higgsfield", "flow", "nanobanana",
 ];
 export function ToolBox() {
   const box = useRef<HTMLDivElement>(null);
@@ -781,13 +725,18 @@ export function ToolBox() {
       <div ref={box} className="sheet dots relative h-[520px] overflow-hidden">
         <p className="absolute left-7 top-7 text-[20px] font-medium tracking-tight">Tools I design with</p>
         <p className="absolute bottom-7 left-7 text-[12px] text-[var(--muted)]">Go on, move them around.</p>
-        {TOOLS.map((t, i) => (
-          <motion.div key={t.n} drag dragConstraints={box} dragElastic={0.2} whileDrag={{ scale: 1.1 }} whileHover={{ scale: 1.05 }}
-            className="bubble absolute grid cursor-grab place-items-center active:cursor-grabbing" style={{ left: t.x, top: t.y, width: t.s, height: t.s }}
-            initial={{ opacity: 0, scale: 0.5 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ type: "spring", stiffness: 160, damping: 16, delay: i * 0.07 }}>
-            <Mark name={t.n} size={Math.round(t.s * 0.42)} />
-          </motion.div>
-        ))}
+        <div className="absolute inset-x-6 bottom-16 top-20 grid grid-cols-4 place-items-center gap-y-3 md:inset-x-10">
+          {TOOLS.map((n, i) => (
+            <motion.div key={n} drag dragConstraints={box} dragElastic={0.2} whileDrag={{ scale: 1.1, zIndex: 10 }} whileHover={{ scale: 1.06 }}
+              className="group/tool relative grid cursor-grab place-items-center active:cursor-grabbing"
+              initial={{ opacity: 0, scale: 0.5 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ type: "spring", stiffness: 160, damping: 16, delay: i * 0.04 }}>
+              <span aria-hidden className="pointer-events-none absolute bottom-[calc(100%+6px)] left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0b0b0b] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 transition duration-200 group-hover/tool:opacity-100">{LABELS[n] ?? n}</span>
+              <span className="bubble grid h-[clamp(52px,calc(14*var(--vw)),76px)] w-[clamp(52px,calc(14*var(--vw)),76px)] place-items-center md:h-[76px] md:w-[76px]">
+                <Mark name={n} size={32} />
+              </span>
+            </motion.div>
+          ))}
+        </div>
       </div>
       <In className="h-full">
         <div className="relative flex h-full min-h-[520px] flex-col justify-between overflow-hidden rounded-[40px] bg-[var(--accent)] p-8 text-white">

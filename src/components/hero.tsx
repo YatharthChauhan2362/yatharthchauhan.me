@@ -418,7 +418,7 @@ function YouTubeBars() {
         {monthly.map((x, i) => (
           <motion.span key={x.m} onPointerEnter={() => setHover(i)}
             className="flex-1 origin-bottom cursor-default rounded-[4px] transition-colors duration-200"
-            style={{ height: `${((x.views / max) * 100).toFixed(2)}%`, background: i === shown ? "#ff0033" : "rgba(255,0,51,0.18)" }}
+            style={{ height: `${((x.views / max) * 100).toFixed(2)}%`, background: i === shown ? "linear-gradient(180deg,#2b6bff,#7c5cff)" : "rgba(43,107,255,0.16)" }}
             initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE, delay: i * 0.035 }} />
         ))}
       </div>
@@ -481,7 +481,7 @@ export function IntroBento() {
         <p className="max-w-sm text-[15px] leading-snug">Look around, then tell me what you are building. I read every message.</p>
       </In>
 
-      <div className="mt-12 grid gap-3 md:grid-cols-6">
+      <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-6">
         <Card label="Experience" className="md:col-span-3 md:row-span-2">
           <ExperienceList />
           <a href={site.links.linkedin} target="_blank" rel="noreferrer" className="mark-host group/li mt-auto flex items-center justify-between border-t border-black/[0.06] pt-4 text-[13px] text-[var(--muted)] transition-colors hover:text-[#0b0b0b]">
@@ -494,7 +494,7 @@ export function IntroBento() {
           <a href={site.links.youtube} target="_blank" rel="noreferrer" className="mt-3 flex items-baseline gap-2">
             <span className="text-[34px] font-semibold leading-none tracking-tight">566K+</span>
             <span className="text-[13px] text-[var(--muted)]">views</span>
-            <span className="ml-auto flex items-center gap-1 text-[12px] text-[#ff0033]"><Mark name="youtube" size={12} /> +6,386 subs</span>
+            <span className="ml-auto flex items-center gap-1 text-[12px] text-[#2b6bff]"><Mark name="youtube" size={12} /> +6,386 subs</span>
           </a>
           <YouTubeBars />
         </Card>

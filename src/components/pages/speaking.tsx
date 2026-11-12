@@ -33,7 +33,7 @@ const PHOTOS = [
   { src: "/img/mentor/luxor-copilot.jpg", where: "Microsoft Luxor Tower", what: "400+ people" },
   { src: "/img/mentor/zero-to-wow.jpg", where: "Microsoft Bengaluru", what: "From Zero to Wow" },
   { src: "/img/mentor/all-about-azure.jpg", where: "Microsoft Luxor", what: "All About Azure" },
-  { src: "/img/mentor/innovation-hub.jpg", where: "Microsoft Innovation Hub", what: "MVP Summit 2025" },
+  { src: "/img/gallery/sql-meetup.jpg", where: "With TiDB, AWS and Mydbops", what: "Distributed SQL Meetup" },
   { src: "/img/gallery/student-session.jpg", where: "Student session", what: "Talks for students" },
 ];
 const AUDIENCE = ["your team at work", "a full auditorium", "one person at a time", "people new to cloud"];
@@ -502,6 +502,19 @@ const FORMATS = [
 
 export function Formats() {
   const [f, setF] = useState(0);
+  /* hover picks a format only when the mouse itself moves. While the page scrolls, rows slide
+     under a still cursor and fire pointerenter, which used to flip the selection mid-scroll. */
+  const scrolling = useRef(false);
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout>;
+    const on = () => { scrolling.current = true; clearTimeout(t); t = setTimeout(() => { scrolling.current = false; }, 400); };
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("wheel", on, { passive: true });
+    return () => { clearTimeout(t); window.removeEventListener("scroll", on); window.removeEventListener("wheel", on); };
+  }, []);
+  const hoverPick = (e: React.PointerEvent, i: number) => {
+    if (e.pointerType === "mouse" && !scrolling.current) setF(i);
+  };
   const { V } = FORMATS[f];
   return (
     <section className="sheet mx-2 mt-2 px-4 py-20 md:mx-3 md:px-10 md:py-28">
@@ -512,7 +525,7 @@ export function Formats() {
             {FORMATS.map((x, i) => (
               <li key={x.k} className="relative border-b border-black/10">
                 <span aria-hidden className={`absolute -top-px left-0 h-[2px] bg-[var(--accent)] transition-[width] duration-500 ${f === i ? "w-full" : "w-0"}`} />
-                <button onClick={() => setF(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setF(i)} className="flex w-full items-baseline gap-5 py-5 text-left md:py-6">
+                <button onClick={() => setF(i)} onPointerMove={(e) => f !== i && hoverPick(e, i)} className="flex w-full items-baseline gap-5 py-5 text-left md:py-6">
                   <span className={`text-[12px] tabular-nums transition-colors ${f === i ? "text-[#0b0b0b]" : "text-black/45"}`}>0{i + 1}</span>
                   <span className="flex-1">
                     <span className={`block text-[clamp(1.5rem,min(calc(2.8*var(--vw)),calc(4.48*var(--vh))),2.4rem)] font-medium leading-none tracking-[-0.04em] transition-colors duration-300 ${f === i ? "text-[#0b0b0b]" : "text-black/45 hover:text-black/70"}`}>{x.k}</span>

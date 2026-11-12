@@ -31,7 +31,6 @@ export const site = {
     whatsapp: "https://whatsapp.com/channel/0029VakdAHIFHWq60yHA1Q0s",
     /* 1:1 WhatsApp chat with Yatharth (+91 97248 23602), opens with a short message filled in */
     whatsappChat: "https://wa.me/919724823602?text=" + encodeURIComponent("Hi Yatharth, I saw your personal brand page and want to know more."),
-    telegram: "https://t.me/yatricloud",
     certified: "https://certification.yatricloud.com",
     /* Yatri Cloud offers (Diwali AWS offer script, output/video-scripts/diwali-aws-exam-offer.md) */
     awsExamCall: "https://www.yatricloud.com/schedule/40min",

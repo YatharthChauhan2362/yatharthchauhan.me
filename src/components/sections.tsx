@@ -433,7 +433,6 @@ export function Newsletter() {
     return (
       <div className="flex flex-wrap gap-2">
         <a href={site.links.whatsapp} target="_blank" rel="noreferrer" className="label rounded-full bg-black px-4 py-3 text-white">Join on WhatsApp</a>
-        <a href={site.links.telegram} target="_blank" rel="noreferrer" className="label rounded-full px-4 py-3 ring-1 ring-black/15">Join on Telegram</a>
       </div>
     );
   }

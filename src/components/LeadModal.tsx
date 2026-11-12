@@ -4,12 +4,13 @@
   Lead pop-up, mounted once by Shell. Any link to "#contact" or "#contact-<key>" (keys in
   src/lib/contact.ts) opens the contact form on top of the page with that topic picked, so
   visitors never lose their place. Opening a page with that hash opens it too, so the links
-  can be shared. A centred dialog on desktop, a bottom sheet on phones. Esc, the backdrop or
-  the close button shut it and clear the hash.
+  can be shared. A centred dialog on desktop; on phones a full screen that opens from the top,
+  so the keyboard never covers the fields and the page behind stays frozen (lockScroll). Esc,
+  the backdrop or the close button shut it and clear the hash.
 */
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { EASE } from "./motion";
+import { EASE, lockScroll } from "./motion";
 import { ContactForm } from "./ContactForm";
 import { TOPIC_KEYS, WORLD_TOPICS, type Topic } from "@/lib/contact";
 
@@ -57,12 +58,10 @@ export function LeadModal({ world }: { world: string }) {
   useEffect(() => {
     if (!topic) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
-    const html = document.documentElement;
-    const prev = html.style.overflow;
-    html.style.overflow = "hidden";
+    const unlock = lockScroll();
     window.addEventListener("keydown", onKey);
     return () => {
-      html.style.overflow = prev;
+      unlock();
       window.removeEventListener("keydown", onKey);
     };
   }, [topic, close]);
@@ -72,12 +71,13 @@ export function LeadModal({ world }: { world: string }) {
   return (
     <AnimatePresence>
       {topic && (
-        <motion.div key="lead" className="fixed inset-0 z-[80] flex items-end justify-center md:items-center md:p-6"
+        <motion.div key="lead" className="fixed inset-0 z-[80] flex items-start justify-center md:items-center md:p-6"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
           <button type="button" aria-label="Close" onClick={close} className="absolute inset-0 cursor-default bg-black/40 backdrop-blur-[2px]" />
           <motion.div role="dialog" aria-modal="true" aria-label="Contact form"
-            initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={{ duration: 0.45, ease: EASE }}
-            className="relative max-h-[calc(92*var(--svh))] w-full max-w-[960px] overflow-y-auto rounded-t-[28px] md:rounded-[28px]">
+            initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -30, opacity: 0 }} transition={{ duration: 0.45, ease: EASE }}
+            data-lenis-prevent
+            className="relative h-[100dvh] w-full max-w-[960px] overflow-y-auto overscroll-contain bg-white md:h-auto md:max-h-[calc(92*var(--svh))] md:rounded-[28px] md:bg-transparent">
             <ContactForm key={n} topic={topic} topics={topics} topicCopy autoFocus />
             <button type="button" onClick={close} aria-label="Close the form"
               className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-[var(--soft)] text-[18px] leading-none transition-colors hover:bg-black/[0.08]">×</button>

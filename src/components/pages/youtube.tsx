@@ -17,13 +17,12 @@ import { useYT, fmt } from "@/components/YTProvider";
 import type { YTVideo } from "@/lib/yt";
 import { site, stats } from "@/lib/site";
 import { monthly, countries, ageGroups, devices, traffic } from "@/lib/youtube";
+import { Thumb } from "../YTThumb";
 
 const ACCENT = "#2b6bff";
 const sub = site.links.subscribe;
 const sponsor = "mailto:contact@yatharthchauhan.me?subject=YouTube%20sponsorship";
 const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
-const hq = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-const maxres = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 const pct = (n: number) => Math.round(n * 100) / 100;
 
 const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -49,11 +48,6 @@ function PlayIcon({ className = "h-4 w-4" }: { className?: string }) {
   return <svg viewBox="0 0 16 16" className={className} aria-hidden><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5Z" fill="currentColor" /></svg>;
 }
 
-/* Thumbnail that asks for the HD frame and falls back to hqdefault if a video has none. */
-function Thumb({ id, alt = "", sizes, className = "", hd = false, priority = false }: { id: string; alt?: string; sizes: string; className?: string; hd?: boolean; priority?: boolean }) {
-  const [src, setSrc] = useState(hd ? maxres(id) : hq(id));
-  return <Image src={src} alt={alt} fill sizes={sizes} priority={priority} onError={() => setSrc(hq(id))} className={className} />;
-}
 
 /* Count-up that formats every frame with the site's number style. */
 function Count({ to, format = fmt }: { to: number; format?: (n: number) => string }) {
@@ -145,8 +139,8 @@ export function Premiere() {
           <In delay={0.1} className="flex flex-col gap-4 lg:items-end lg:pb-2 lg:text-right">
             <p className="max-w-[30ch] text-[15px] leading-relaxed text-[var(--muted)]">Step by step videos on free exam vouchers, AI credits and cloud certifications.</p>
             <div className="flex gap-2">
-              <a href={sub} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-[13px] font-semibold text-white transition-transform hover:scale-[1.03]">
-                <Mark name="youtube" size={16} mono /> Subscribe
+              <a href={sub} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#ff0033] px-5 py-3 text-[13px] font-semibold text-white transition-[transform,background-color] hover:scale-[1.03] hover:bg-[#e6002e]">
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" /></svg> Subscribe
               </a>
               <a href="#sponsor" className="rounded-full bg-[var(--soft)] px-5 py-3 text-[13px] font-medium ring-1 ring-black/[0.06] transition-colors hover:bg-black/[0.06]">Sponsor a video</a>
             </div>
@@ -178,7 +172,7 @@ export function Premiere() {
             </motion.span>
             <span className="relative mt-auto flex items-center justify-between rounded-full bg-[var(--ink)] py-1.5 pl-5 pr-1.5 text-[13px] font-medium text-white shadow-xl">
               Subscribe on YouTube
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--accent)] text-white transition-transform duration-300 group-hover:-rotate-45">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-[#ff0033] text-white transition-transform duration-300 group-hover:-rotate-45">
                 <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden><path d="M3 8h10M9 4l4 4-4 4" /></svg>
               </span>
             </span>
@@ -424,8 +418,8 @@ export function Sponsor() {
             </a>
             <div className="mt-8 flex flex-wrap gap-2">
               <a href="#contact-youtube" className="rounded-full bg-[var(--ink)] px-5 py-3 text-[13px] font-medium text-white transition-transform hover:scale-[1.03]">Request the media kit</a>
-              <a href={sub} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[13px] font-medium ring-1 ring-black/10 transition-colors hover:bg-[var(--soft)]">
-                <Mark name="youtube" size={16} /> Subscribe
+              <a href={sub} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#ff0033] px-5 py-3 text-[13px] font-semibold text-white transition-[transform,background-color] hover:scale-[1.03] hover:bg-[#e6002e]">
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" /></svg> Subscribe
               </a>
             </div>
           </div>
@@ -545,8 +539,8 @@ export function Scrubber() {
         </div>
 
         <span className="shrink-0 text-[11px] tabular-nums text-white/50">{cur + 1}/{CHAPTERS.length}</span>
-        <a href={sub} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-medium text-black transition-transform hover:scale-[1.03]">
-          <Mark name="youtube" size={14} /> Subscribe
+        <a href={sub} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#ff0033] px-3 py-1.5 text-[12px] font-semibold text-white transition-transform hover:scale-[1.03]">
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" /></svg> Subscribe
         </a>
       </div>
     </motion.div>
