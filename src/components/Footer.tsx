@@ -154,7 +154,7 @@ export function Footer() {
                   <a href={v.href} target="_blank" rel="noreferrer" className="group flex items-center gap-3">
                     <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-[var(--soft)] p-2 ring-1 ring-black/[0.06] transition-colors group-hover:bg-white group-hover:ring-black/15">
                       <Image src={v.icon} alt="" width={22} height={22}
-                        className={`h-[22px] w-[22px] rounded-[5px] object-contain transition duration-300 ${v.name === "Webxela" ? "invert" : ""}`} />
+                        className="h-[22px] w-[22px] rounded-[5px] object-contain transition duration-300" />
                     </span>
                     <span>
                       <span className="block text-[14px] text-black/85 transition-colors group-hover:text-black">{v.name}</span>

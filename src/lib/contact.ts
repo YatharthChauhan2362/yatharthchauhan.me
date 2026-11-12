@@ -64,6 +64,6 @@ export const TOPIC_COPY: Record<Topic, { title: string; line: string; placeholde
   "Interview prep": { title: "Prepare for an interview", line: "Cloud, DevOps and AI roles.", placeholder: "The role, the company and your interview date" },
   "Certification prep": { title: "Plan your certification", line: "Tell me the exam and how much time you have. I'll tell you what to skip.", placeholder: "The exam, your experience and your exam date" },
   "Personal brand": { title: "Grow your personal brand", line: "LinkedIn, YouTube, Instagram and X.", placeholder: "Your profiles and where you want to be in six months" },
-  "YouTube sponsorship": { title: "Sponsor a video", line: "Dedicated videos, integrated segments and Shorts. I'll send the media kit.", placeholder: "Your product, the format and your timeline" },
+  "YouTube sponsorship": { title: "Get the media kit", line: "Tell me about your product. I'll send rates, formats and recent channel numbers within two working days.", placeholder: "Your product, the format and your timeline" },
   "Something else": { title: "Send me a message", line: "It goes straight to my inbox.", placeholder: "What do you have in mind?" },
 };

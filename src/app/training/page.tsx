@@ -17,7 +17,7 @@ export default function Training() {
       <Deck />
       <SessionStack />
       <Formats />
-      <Reviews title="What learners say about my sessions" />
+      <Reviews title="What people say about my sessions" />
       <InviteForm />
       <QandA />
       <Doors />

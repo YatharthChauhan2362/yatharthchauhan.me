@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 import { getYouTube } from "@/lib/yt";
 import { fmt } from "@/lib/format";
 import { Reviews } from "@/components/Reviews";
+import { Countries } from "@/components/Countries";
 
 export default async function Home() {
   const yt = await getYouTube();
@@ -112,6 +113,7 @@ export default async function Home() {
       </Sheet>
 
       <Reviews />
+      <Countries />
       <PassionBanner />
       <Connect socials={false} />
 

@@ -16,7 +16,7 @@ import { site } from "@/lib/site";
 const FLAG: Record<string, string> = { India: "🇮🇳", Canada: "🇨🇦", "South Africa": "🇿🇦", "United Kingdom": "🇬🇧", "United States": "🇺🇸" };
 const initials = (n: string) => n.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
-export function Reviews({ title = "What learners say" }: { title?: string }) {
+export function Reviews({ title = "Testimonials" }: { title?: string }) {
   const reduce = useReducedMotion();
   const [order, setOrder] = useState<number[]>(() => reviews.map((_, i) => i));
   const [k, setK] = useState(0);
@@ -44,12 +44,12 @@ export function Reviews({ title = "What learners say" }: { title?: string }) {
       <In className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <h2 className="display text-[clamp(2.2rem,min(calc(4.4*var(--vw)),calc(7.04*var(--vh))),3.8rem)] leading-[1]">{title}</h2>
         <p className="max-w-sm text-[15px] text-[var(--muted)]">
-          {five} five-star reviews on <a href={site.links.reviews} target="_blank" rel="noreferrer" className="underline underline-offset-4">Yatri Cloud</a>, from learners I helped get certified.
+          <span className="mr-1 tracking-[0.1em] text-[#f5b301]" aria-hidden>★★★★★</span>{five} five-star reviews from people I worked with, posted on <a href={site.links.reviews} target="_blank" rel="noreferrer" className="underline underline-offset-4">Yatri Cloud</a>.
         </p>
       </In>
       <div className="grid gap-3 md:grid-cols-[1.6fr_1fr]">
         <div className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[32px] bg-white p-7 ring-1 ring-black/[0.06] md:p-10">
-          <span aria-hidden className="absolute -right-4 -top-10 select-none text-[220px] leading-none text-black/[0.04]">&ldquo;</span>
+          <span aria-hidden className="absolute -right-4 -top-10 select-none text-[220px] leading-none text-[#f5b301]/20">&ldquo;</span>
           <AnimatePresence mode="wait">
             <motion.figure key={r.name + r.date} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.5, ease: EASE }} className="relative flex h-full flex-col justify-between gap-8">
               <blockquote className="text-[clamp(1.2rem,min(calc(2*var(--vw)),calc(3.2*var(--vh))),1.6rem)] font-medium leading-snug tracking-tight">{r.text}</blockquote>
@@ -57,7 +57,7 @@ export function Reviews({ title = "What learners say" }: { title?: string }) {
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-[#0b0b0b] text-[13px] font-semibold text-white">{initials(r.name)}</span>
                 <span>
                   <span className="block text-[15px] font-semibold">{r.name}</span>
-                  <span className="block text-[13px] text-[var(--muted)]">{FLAG[r.country] ?? ""} {r.country} · {"★".repeat(r.rating)}</span>
+                  <span className="flex items-center gap-2 text-[13px] text-[var(--muted)]">{FLAG[r.country] ?? ""} {r.country} <span className="tracking-[0.1em] text-[#f5b301]" aria-label={`${r.rating} out of 5`}>{"★".repeat(r.rating)}</span></span>
                 </span>
               </figcaption>
             </motion.figure>
@@ -79,7 +79,7 @@ export function Reviews({ title = "What learners say" }: { title?: string }) {
                 initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.45, ease: EASE }}
                 className="rounded-[22px] bg-[var(--soft)] p-5 text-left ring-1 ring-black/[0.04] transition-colors hover:bg-white">
                 <span className="line-clamp-2 block text-[14px] leading-relaxed">{x.text}</span>
-                <span className="mt-2 block text-[12px] text-[var(--muted)]">{x.name} · {FLAG[x.country] ?? ""} {x.country}</span>
+                <span className="mt-2 flex items-center gap-1.5 text-[12px] text-[var(--muted)]"><span className="text-[#f5b301]" aria-hidden>{"★".repeat(x.rating)}</span>{x.name} · {FLAG[x.country] ?? ""} {x.country}</span>
               </motion.button>
             ))}
           </AnimatePresence>

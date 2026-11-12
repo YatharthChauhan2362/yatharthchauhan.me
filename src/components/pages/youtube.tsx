@@ -412,12 +412,12 @@ export function Sponsor() {
         {/* media kit line */}
         <In className="mt-20 md:mt-28">
           <div className="border-t border-black/[0.08] pt-10 md:pt-14">
-            <p className="text-[15px] text-[var(--muted)]">Media kit, rates and recent numbers</p>
+            <p className="max-w-xl text-[15px] leading-relaxed text-[var(--muted)]">Put your product in front of engineers preparing for cloud and AI exams. Write to me for rates, formats and the latest channel numbers.</p>
             <a href={sponsor} className="group mt-3 inline-flex max-w-full items-baseline gap-4">
               <span className="display break-words text-[clamp(1.3rem,min(calc(5.4*var(--vw)),calc(8.64*var(--vh))),4.8rem)] underline decoration-black/15 decoration-2 underline-offset-[0.18em] transition-colors group-hover:decoration-[var(--accent)]">contact@yatharthchauhan.me</span>
             </a>
             <div className="mt-8 flex flex-wrap gap-2">
-              <a href="#contact-youtube" className="rounded-full bg-[var(--ink)] px-5 py-3 text-[13px] font-medium text-white transition-transform hover:scale-[1.03]">Request the media kit</a>
+              <a href="#contact-youtube" className="rounded-full bg-[var(--ink)] px-5 py-3 text-[13px] font-medium text-white transition-transform hover:scale-[1.03]">Get the media kit</a>
               <a href={sub} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#ff0033] px-5 py-3 text-[13px] font-semibold text-white transition-[transform,background-color] hover:scale-[1.03] hover:bg-[#e6002e]">
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" /></svg> Subscribe
               </a>

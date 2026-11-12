@@ -207,7 +207,7 @@ export function Ventures() {
                 className={`relative flex h-11 shrink-0 items-center gap-2 rounded-full pl-1.5 text-[14px] font-medium ${on ? "pr-4" : "pr-1.5"}`}>
                 {on && <motion.span layoutId="venture-pill" className="absolute inset-0 rounded-full bg-[var(--soft)] ring-1 ring-black/[0.06]" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
                 <span className={`relative grid h-8 w-8 place-items-center overflow-hidden rounded-full transition-[filter,opacity] duration-300 ${x.name === "Webxela" ? "bg-[#0b0b0b]" : "bg-white ring-1 ring-black/[0.06]"} ${on ? "" : "opacity-80 hover:opacity-100"}`}>
-                  <Image src={x.icon} alt="" width={22} height={22} className={`object-contain ${x.name === "Webxela" ? "h-4 w-4" : x.name === "UImitra" ? "h-full w-full" : "h-5 w-5"}`} />
+                  <Image src={x.icon} alt="" width={22} height={22} className={`object-contain ${x.name === "Webxela" || x.name === "UImitra" ? "h-full w-full" : "h-5 w-5"}`} />
                 </span>
                 <AnimatePresence initial={false}>
                   {on && (

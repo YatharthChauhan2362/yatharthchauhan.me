@@ -104,7 +104,7 @@ export const ventures = [
     name: "Webxela",
     href: "https://www.webxela.com",
     logo: "/img/logo-webxela-white.svg",
-    icon: "/img/logo-webxela-white.svg",
+    icon: "/img/webxela-icon.svg", // Webxela's own site icon: mint mark on black
     role: "Founder & principal architect",
     line: "Engineering company for AI, web, SaaS, mobile and cloud. Makers of XelaCore, an autonomous workflow engine.",
     tags: ["AI", "SaaS", "Cloud"],
