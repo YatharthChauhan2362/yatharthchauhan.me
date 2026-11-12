@@ -54,11 +54,11 @@ export function StageHero() {
 
   return (
     <section className="sheet relative mx-2 mt-2 overflow-hidden px-4 pb-4 pt-28 md:mx-3 md:px-6 md:pb-6 md:pt-36">
-      <div className="mx-auto mb-10 max-w-[1240px] px-2 md:mb-14">
+      <div className="mx-auto mb-8 max-w-[1240px] px-2 md:mb-14">
         <h1 className="display text-[clamp(2.8rem,min(calc(7*var(--vw)),calc(11.2*var(--vh))),6.4rem)] font-semibold leading-[0.92] tracking-[-0.055em]">
           <span className="block">I train people</span>
           <span className="block">in cloud and AI</span>
-          <span className="block h-[2.04em] overflow-hidden text-black/35 sm:h-[1.02em]">
+          <span className="block h-[2.04em] overflow-hidden text-black/35 min-[420px]:h-[1.02em]">
             <AnimatePresence mode="wait" initial={false}>
               <motion.span key={w} className="block" initial={{ y: "100%" }} animate={{ y: "0%" }} exit={{ y: "-100%" }} transition={{ duration: 0.55, ease: EASE }}>
                 to {AUDIENCE[w]}.
@@ -66,7 +66,7 @@ export function StageHero() {
             </AnimatePresence>
           </span>
         </h1>
-        <div className="mt-8 flex flex-wrap gap-2">
+        <div className="mt-6 flex flex-wrap gap-2 md:mt-8">
           <a href={TEAM_MAIL} className="group inline-flex items-center gap-3 rounded-full bg-[#0b0b0b] py-3 pl-5 pr-3 text-[14px] font-medium text-white">
             Plan a training
             <span className="grid h-7 w-7 place-items-center rounded-full bg-[var(--accent)] text-[#0b0b0b] transition-transform duration-300 group-hover:-rotate-45"><Arrow className="h-3 w-3" /></span>
@@ -75,7 +75,38 @@ export function StageHero() {
         </div>
       </div>
 
-      <div className="flex h-[min(calc(64*var(--svh)),560px)] gap-2 md:gap-3" onPointerLeave={() => setHold(false)}>
+      {/* phones: one big story-style photo; tap the left or right half to step, swipe also works */}
+      <div className="md:hidden">
+        <motion.div className="relative aspect-[4/5] overflow-hidden rounded-[26px] bg-black"
+          drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25}
+          onDragEnd={(_, info) => { if (info.offset.x < -50) setOn((v) => (v + 1) % PHOTOS.length); else if (info.offset.x > 50) setOn((v) => (v - 1 + PHOTOS.length) % PHOTOS.length); }}>
+          <AnimatePresence initial={false}>
+            <motion.div key={PHOTOS[on].src} className="absolute inset-0" initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7, ease: EASE }}>
+              <Image src={PHOTOS[on].src} alt={`${PHOTOS[on].what}, ${PHOTOS[on].where}`} fill priority sizes="100vw" className="object-cover" draggable={false} />
+            </motion.div>
+          </AnimatePresence>
+          <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30" />
+          {/* story bars */}
+          <div className="absolute inset-x-4 top-4 flex gap-1">
+            {PHOTOS.map((p, i) => (
+              <span key={p.src} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/30">
+                {i < on && <span className="block h-full w-full bg-white" />}
+                {i === on && <motion.span key={`m-${on}`} className="block h-full origin-left bg-white" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 3.2, ease: "linear" }} />}
+              </span>
+            ))}
+          </div>
+          <button type="button" aria-label="Previous photo" className="absolute inset-y-0 left-0 w-1/3" onClick={() => setOn((v) => (v - 1 + PHOTOS.length) % PHOTOS.length)} />
+          <button type="button" aria-label="Next photo" className="absolute inset-y-0 right-0 w-2/3" onClick={() => setOn((v) => (v + 1) % PHOTOS.length)} />
+          <AnimatePresence mode="wait">
+            <motion.div key={`c-${on}`} className="pointer-events-none absolute inset-x-5 bottom-5 text-white" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease: EASE }}>
+              <p className="text-[26px] font-medium leading-tight tracking-[-0.03em]">{PHOTOS[on].what}</p>
+              <p className="mt-1 text-[13px] text-white/75">{PHOTOS[on].where}</p>
+            </motion.div>
+          </AnimatePresence>
+        </motion.div>
+      </div>
+
+      <div className="hidden h-[min(calc(64*var(--svh)),560px)] gap-2 md:flex md:gap-3" onPointerLeave={() => setHold(false)}>
         {PHOTOS.map((p, i) => {
           const active = on === i;
           return (
