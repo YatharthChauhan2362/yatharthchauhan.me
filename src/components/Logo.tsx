@@ -170,9 +170,11 @@ const FILES: Record<string, string> = {
   androidstudio: "androidstudio",
   reactnative: "reactnative",
   firebase: "firebase",
+  kodekloud: "kodekloud.png",
 };
 
 export const LABELS: Record<string, string> = {
+  kodekloud: "KodeKloud",
   aws: "AWS", azure: "Azure", gcp: "Google Cloud", oracle: "Oracle", kubernetes: "Kubernetes", docker: "Docker",
   terraform: "Terraform", githubactions: "GitHub Actions", python: "Python", react: "React", nextjs: "Next.js",
   figma: "Figma", linux: "Linux", grafana: "Grafana", prometheus: "Prometheus", jenkins: "Jenkins", ansible: "Ansible",

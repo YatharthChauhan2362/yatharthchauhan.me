@@ -13,15 +13,17 @@ import { Counter, Marquee, EASE, useScrollProgress } from "./motion";
 import { Mark } from "./Logo";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
+import { StickyCta } from "./StickyCta";
 import { site, testimonials } from "@/lib/site";
 
 /* ---------- shell ---------- */
 export function Shell({ world = "home", children }: { world?: string; children: ReactNode }) {
   return (
-    <div data-world={world} className="relative min-h-[calc(100*var(--vh))] overflow-x-clip bg-[var(--bg)] text-[var(--ink)]">
+    <div data-world={world} className="relative min-h-[calc(100*var(--vh))] overflow-x-clip pb-20 md:pb-24 bg-[var(--bg)] text-[var(--ink)]">
       <Nav />
       <main className="relative z-10">{children}</main>
       <Footer />
+      <StickyCta world={world} />
     </div>
   );
 }

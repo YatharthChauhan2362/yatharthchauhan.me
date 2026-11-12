@@ -8,6 +8,7 @@
   Session facts come from yatricloud.com past-event records and Yatharth's own training files.
 */
 
+import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -448,7 +449,7 @@ function CallsVisual() {
           <span className="shrink-0 text-[13px] text-black/50">{c.d}</span>
         </motion.div>
       ))}
-      <p className="pt-3 text-[14px] text-black/60">AWS, Azure, DevOps, Kubernetes and cloud careers. Booked on Topmate.</p>
+      <p className="pt-3 text-[14px] text-black/60">AWS, Azure, DevOps, Kubernetes and cloud careers. Booked on Topmate. Studying for a Kubernetes exam? <Link href="/tools" className="text-black underline underline-offset-4">Here&apos;s how I&apos;d prepare</Link>.</p>
     </div>
   );
 }

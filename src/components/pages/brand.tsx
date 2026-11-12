@@ -925,27 +925,3 @@ export function BrandClosing() {
     </section>
   );
 }
-
-/* ---------------- STICKY CTA: free call + WhatsApp, pinned to the bottom ----------------
-   Always on screen, so a visitor can book or message from anywhere on the page. */
-export function StickyCta() {
-  return (
-        <motion.div initial={{ y: 90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, ease: EASE, delay: 0.8 }}
-          className="fixed inset-x-3 bottom-3 z-[60] mx-auto flex max-w-[520px] items-center gap-2 rounded-full bg-white/95 p-1.5 pl-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.35)] ring-1 ring-black/[0.08] backdrop-blur md:bottom-5">
-          <p className="hidden flex-1 text-[13px] leading-tight sm:block">
-            <span className="font-semibold">Free 30 min call</span> <span className="text-[var(--muted)]">on your personal brand</span>
-          </p>
-          <a href={site.links.whatsappChat} target="_blank" rel="noreferrer" aria-label={`Chat on WhatsApp, ${site.phone}`}
-            className="mark-host grid h-11 w-11 shrink-0 place-items-center rounded-full ring-1 ring-black/10 transition-colors hover:bg-[var(--soft)]">
-            <Mark name="whatsapp" size={20} />
-          </a>
-          <a href={site.links.brandCall} target="_blank" rel="noreferrer"
-            className="group flex flex-1 items-center justify-between gap-3 rounded-full bg-[#0b0b0b] py-2 pl-5 pr-2 text-[13px] font-medium text-white sm:flex-none">
-            Book a free call
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-[var(--accent)] transition-transform duration-300 group-hover:-rotate-45">
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden><path d="M3 8h10M9 4l4 4-4 4" /></svg>
-            </span>
-          </a>
-        </motion.div>
-  );
-}
