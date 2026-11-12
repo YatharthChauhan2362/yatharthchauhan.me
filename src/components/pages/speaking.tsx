@@ -14,23 +14,27 @@ import { AnimatePresence, motion, useInView, useMotionValueEvent, useTransform, 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { EASE, useScrollProgress } from "@/components/motion";
 import { Mark } from "@/components/Logo";
-import { Arrow, Button, In, Num } from "@/components/sections";
+import { Arrow, In, Num } from "@/components/sections";
 import { site, stats } from "@/lib/site";
 import { SESSIONS } from "@/lib/talks";
+import { TRAINING_TOPICS } from "@/lib/contact";
+import { ContactForm } from "@/components/ContactForm";
 
 const H2 = "display text-[clamp(2.2rem,min(calc(4.4*var(--vw)),calc(7.04*var(--vh))),3.8rem)]";
 const AMBER = "#e6a100";
-const mail = (s: string) => `mailto:${site.email}?subject=${encodeURIComponent(s)}`;
-const INVITE = mail("Speaking invite");
-const TEAM_MAIL = mail("Corporate training");
+/* invite buttons open the lead pop-up with the matching topic (src/components/LeadModal.tsx) */
+const INVITE = "#contact-speak";
+const TEAM_MAIL = "#contact-training";
 
 /* ---------- hero: stage photos as an auto-expanding accordion ---------- */
 const PHOTOS = [
+  { src: "/img/gallery/cd-pune-stage.jpg", where: "AWS Community Day Pune", what: "AI agents for DevSecOps" },
   { src: "/img/mentor/smvec-stage.jpg", where: "SMVEC, Puducherry", what: "500+ students" },
   { src: "/img/mentor/luxor-copilot.jpg", where: "Microsoft Luxor Tower", what: "400+ people" },
   { src: "/img/mentor/zero-to-wow.jpg", where: "Microsoft Bengaluru", what: "From Zero to Wow" },
   { src: "/img/mentor/all-about-azure.jpg", where: "Microsoft Luxor", what: "All About Azure" },
   { src: "/img/mentor/innovation-hub.jpg", where: "Microsoft Innovation Hub", what: "MVP Summit 2025" },
+  { src: "/img/gallery/student-session.jpg", where: "Student session", what: "Talks for students" },
 ];
 const AUDIENCE = ["your team at work", "a full auditorium", "one person at a time", "people new to cloud"];
 
@@ -50,9 +54,10 @@ export function StageHero() {
 
   return (
     <section className="sheet relative mx-2 mt-2 overflow-hidden px-4 pb-4 pt-28 md:mx-3 md:px-6 md:pb-6 md:pt-36">
-      <div className="mx-auto mb-10 max-w-[1240px] px-2 md:mb-14 md:flex md:items-end md:justify-between md:gap-10">
+      <div className="mx-auto mb-10 max-w-[1240px] px-2 md:mb-14">
         <h1 className="display text-[clamp(2.8rem,min(calc(7*var(--vw)),calc(11.2*var(--vh))),6.4rem)] font-semibold leading-[0.92] tracking-[-0.055em]">
-          I train people in cloud and AI
+          <span className="block">I train people</span>
+          <span className="block">in cloud and AI</span>
           <span className="block h-[2.04em] overflow-hidden text-black/35 sm:h-[1.02em]">
             <AnimatePresence mode="wait" initial={false}>
               <motion.span key={w} className="block" initial={{ y: "100%" }} animate={{ y: "0%" }} exit={{ y: "-100%" }} transition={{ duration: 0.55, ease: EASE }}>
@@ -61,7 +66,7 @@ export function StageHero() {
             </AnimatePresence>
           </span>
         </h1>
-        <div className="mt-8 flex flex-wrap gap-2 md:mt-0 md:shrink-0 md:pb-3">
+        <div className="mt-8 flex flex-wrap gap-2">
           <a href={TEAM_MAIL} className="group inline-flex items-center gap-3 rounded-full bg-[#0b0b0b] py-3 pl-5 pr-3 text-[14px] font-medium text-white">
             Plan a training
             <span className="grid h-7 w-7 place-items-center rounded-full bg-[var(--accent)] text-[#0b0b0b] transition-transform duration-300 group-hover:-rotate-45"><Arrow className="h-3 w-3" /></span>
@@ -129,12 +134,14 @@ function Odometer({ value, suffix = "" }: { value: number; suffix?: string }) {
 }
 
 const NUMBERS = [
+  { v: 1, s: "M+", line: "learners in cloud, AI, DevOps and startups" },
+  { v: stats.stages, s: "+", line: "stages: talks, workshops and training sessions" },
   { v: 500, s: "+", line: "students in one auditorium at SMVEC, Puducherry" },
   { v: 400, s: "+", line: "people at Microsoft Luxor Tower, Bengaluru" },
-  { v: stats.microsoftCerts, s: "", line: "Microsoft certifications of my own" },
-  { v: stats.communities, s: "", line: "learner communities run by Yatri Cloud" },
 ];
 const CREDS = [
+  { m: "udemy", t: "Instructor on Udemy" },
+  { m: "microsoft", t: `${stats.microsoftCerts} Microsoft certifications` },
   { m: "aws", t: "AWS Community Builder" },
   { m: "microsoft", t: "Ex-Gold Microsoft Learn Student Ambassador" },
   { m: "claude", t: `${stats.claudeCerts} Claude certifications` },
@@ -156,7 +163,7 @@ export function StageNumbers() {
       <div className="mx-auto mt-16 flex max-w-[1240px] flex-wrap items-center gap-2">
         {CREDS.map((c) => (
           <span key={c.t} className="group inline-flex items-center gap-2.5 rounded-full bg-[var(--soft)] py-2 pl-2.5 pr-4 text-[13px] text-black/70 ring-1 ring-black/[0.05]">
-            <Mark name={c.m} size={16} mono />
+            <Mark name={c.m} size={16} />
             {c.t}
           </span>
         ))}
@@ -284,53 +291,61 @@ function SlideFrame({ s, i, n }: { s: Slide; i: number; n: number }) {
   );
 }
 
-function FlipSlide({ s, i, n, p }: { s: Slide; i: number; n: number; p: MotionValue<number> }) {
-  const seg = 1 / n;
-  const a = i * seg;
-  const last = i === n - 1;
-  const rotateX = useTransform(p, [a + seg * 0.5, a + seg], [0, last ? 0 : 96]);
-  const y = useTransform(p, [a + seg * 0.5, a + seg], [0, last ? 0 : -60]);
-  const opacity = useTransform(p, [a + seg * 0.7, a + seg], [1, last ? 1 : 0]);
-  const scale = useTransform(p, [a - seg, a], [i === 0 ? 1 : 0.92, 1]);
-  const lift = useTransform(p, [a - seg, a], [i === 0 ? 0 : 34, 0]);
-  const ty = useTransform(() => y.get() + lift.get());
-  return (
-    <motion.div className="absolute inset-0" style={{ zIndex: n - i, rotateX, opacity, scale, y: ty, transformOrigin: "50% 0%" }}>
-      <SlideFrame s={s} i={i} n={n} />
-    </motion.div>
-  );
-}
-
+/* Desktop: pinned in a white sheet like the personal brand Feed. Scroll picks the slide
+   (one step per slide) and the deck flips to it, so a slide never stops half turned.
+   The dots jump to a slide. Phones: slides stack. */
 export function Deck() {
-  const ref = useRef<HTMLDivElement>(null);
-  const scrollYProgress = useScrollProgress(ref, ["start start", "end end"]);
+  const ref = useRef<HTMLElement>(null);
+  const p = useScrollProgress(ref, ["start start", "end end"]);
   const [cur, setCur] = useState(0);
+  const [dir, setDir] = useState(1);
   const n = SLIDES.length;
-  useMotionValueEvent(scrollYProgress, "change", (v) => setCur(Math.min(n - 1, Math.floor(v * n))));
+  useMotionValueEvent(p, "change", (v) => {
+    const next = Math.min(n - 1, Math.max(0, Math.floor(v * n * 0.999)));
+    setCur((c) => { if (next !== c) setDir(next > c ? 1 : -1); return next; });
+  });
+  /* scroll to the middle of slide i's step */
+  const go = (i: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const run = el.getBoundingClientRect().height - window.innerHeight;
+    window.scrollTo({ top: top + run * ((i + 0.5) / n), behavior: "smooth" });
+  };
+  const s = SLIDES[cur];
   return (
-    <section className="py-16 md:py-0">
-      {/* desktop: sticky flipping deck */}
-      <div ref={ref} className="relative hidden h-[calc(420*var(--vh))] md:block">
-        <div className="sticky top-0 flex h-[calc(100*var(--vh))] flex-col items-center justify-center gap-8 px-6">
-          <div className="flex w-full max-w-[1040px] items-end justify-between">
-            <h2 className="display text-[clamp(2rem,min(calc(3.6*var(--vw)),calc(5.76*var(--vh))),3.2rem)]">Talks I give</h2>
-            <div className="flex items-center gap-1.5">
-              {SLIDES.map((_, i) => (
-                <span key={i} className={`h-1.5 rounded-full transition-all duration-500 ${i === cur ? "w-8 bg-black" : "w-1.5 bg-black/20"}`} />
-              ))}
-            </div>
+    <section ref={ref} className="relative mx-2 mt-2 md:mx-3 md:h-[calc(380*var(--vh))]">
+      {/* desktop */}
+      <div className="sheet sticky top-2 hidden h-[calc(calc(100*var(--svh))-16px)] flex-col items-center justify-center gap-8 overflow-hidden px-6 md:flex">
+        <div className="flex w-full max-w-[1040px] items-end justify-between">
+          <h2 className="display text-[clamp(2rem,min(calc(3.6*var(--vw)),calc(5.76*var(--vh))),3.2rem)]">Talks I give</h2>
+          <div className="flex items-center gap-1.5">
+            {SLIDES.map((x, i) => (
+              <button key={x.title} type="button" onClick={() => go(i)} aria-label={`Show ${x.title}`} aria-current={i === cur}
+                className={`h-1.5 rounded-full transition-all duration-500 ${i === cur ? "w-8 bg-black" : "w-1.5 bg-black/20 hover:bg-black/40"}`} />
+            ))}
           </div>
-          <div className="relative aspect-[16/9] w-full max-w-[1040px] [perspective:1800px]" style={{ maxHeight: "calc(68 * var(--vh))" }}>
-            {SLIDES.map((s, i) => <FlipSlide key={s.title} s={s} i={i} n={n} p={scrollYProgress} />)}
-          </div>
+        </div>
+        <div className="relative aspect-[16/9] w-full max-w-[1040px] [perspective:1800px]" style={{ maxHeight: "calc(68 * var(--vh))" }}>
+          <AnimatePresence initial={false} custom={dir}>
+            <motion.div key={s.title} className="absolute inset-0" custom={dir}
+              variants={{
+                enter: (d: number) => ({ y: d > 0 ? 70 : -70, opacity: 0, rotateX: d > 0 ? -12 : 12 }),
+                show: { y: 0, opacity: 1, rotateX: 0 },
+                exit: (d: number) => ({ y: d > 0 ? -70 : 70, opacity: 0, rotateX: d > 0 ? 18 : -18 }),
+              }}
+              initial="enter" animate="show" exit="exit" transition={{ duration: 0.6, ease: EASE }} style={{ transformOrigin: "50% 50%" }}>
+              <SlideFrame s={s} i={cur} n={n} />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
-      {/* mobile: stacked slides */}
-      <div className="space-y-3 px-3 md:hidden">
+      {/* phones: stacked slides */}
+      <div className="space-y-3 py-16 md:hidden">
         <h2 className="display mb-6 px-2 text-[2.2rem]">Talks I give</h2>
-        {SLIDES.map((s, i) => (
-          <In key={s.title}><SlideFrame s={s} i={i} n={n} /></In>
+        {SLIDES.map((x, i) => (
+          <In key={x.title}><SlideFrame s={x} i={i} n={n} /></In>
         ))}
       </div>
     </section>
@@ -443,7 +458,7 @@ function CallsVisual() {
         <motion.div key={c.t} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.1, duration: 0.6, ease: EASE }}
           className="flex items-center justify-between gap-4 rounded-2xl bg-white px-5 py-4 ring-1 ring-black/[0.07]">
           <span className="flex items-center gap-3 text-[15px] font-medium">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--soft)]"><Mark name="googlemeet" size={16} mono /></span>
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--soft)]"><Mark name="googlemeet" size={16} /></span>
             {c.t}
           </span>
           <span className="shrink-0 text-[13px] text-black/50">{c.d}</span>
@@ -465,7 +480,7 @@ function BankVisual() {
       {banks.map((b, i) => (
         <div key={b.c}>
           <div className="mb-2 flex items-center justify-between gap-3 text-[14px]">
-            <span className="flex min-w-0 items-center gap-2"><Mark name={b.m} size={15} mono /><span className="truncate">{b.t}</span></span>
+            <span className="flex min-w-0 items-center gap-2"><Mark name={b.m} size={15} /><span className="truncate">{b.t}</span></span>
             <span className="shrink-0 tabular-nums text-black/50">{b.q} questions</span>
           </div>
           <div className="h-2.5 overflow-hidden rounded-full bg-white ring-1 ring-black/[0.06]">
@@ -498,9 +513,9 @@ export function Formats() {
               <li key={x.k} className="relative border-b border-black/10">
                 <span aria-hidden className={`absolute -top-px left-0 h-[2px] bg-[var(--accent)] transition-[width] duration-500 ${f === i ? "w-full" : "w-0"}`} />
                 <button onClick={() => setF(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setF(i)} className="flex w-full items-baseline gap-5 py-5 text-left md:py-6">
-                  <span className={`text-[12px] tabular-nums transition-colors ${f === i ? "text-[#0b0b0b]" : "text-black/30"}`}>0{i + 1}</span>
+                  <span className={`text-[12px] tabular-nums transition-colors ${f === i ? "text-[#0b0b0b]" : "text-black/45"}`}>0{i + 1}</span>
                   <span className="flex-1">
-                    <span className={`block text-[clamp(1.5rem,min(calc(2.8*var(--vw)),calc(4.48*var(--vh))),2.4rem)] font-medium leading-none tracking-[-0.04em] transition-colors duration-300 ${f === i ? "text-[#0b0b0b]" : "text-black/25"}`}>{x.k}</span>
+                    <span className={`block text-[clamp(1.5rem,min(calc(2.8*var(--vw)),calc(4.48*var(--vh))),2.4rem)] font-medium leading-none tracking-[-0.04em] transition-colors duration-300 ${f === i ? "text-[#0b0b0b]" : "text-black/45 hover:text-black/70"}`}>{x.k}</span>
                     <AnimatePresence initial={false}>
                       {f === i && (
                         <motion.span key="l" className="block overflow-hidden" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: EASE }}>
@@ -526,13 +541,9 @@ export function Formats() {
   );
 }
 
-/* ---------- TICKET: booking a talk ---------- */
-const FIELDS = [
-  { k: "Date", v: "You pick" },
-  { k: "Audience", v: "Students, engineers or teams" },
-  { k: "Topic", v: "One of the four talks" },
-  { k: "Format", v: "Online or in person" },
-];
+/* ---------- INVITE: one card for booking a talk, a training, an event or a sponsorship ----------
+   The form on the right, how it goes on the left. Every invite button on the page opens the
+   same form as a pop-up (src/components/LeadModal.tsx). */
 const STEPS = [
   { t: "Invite", b: "Date and audience" },
   { t: "Shape", b: "Talk and format" },
@@ -540,46 +551,29 @@ const STEPS = [
   { t: "Follow up", b: "Slides for attendees" },
 ];
 
-export function Ticket() {
+function InviteSteps() {
   return (
-    <section className="mx-auto max-w-[1040px] px-4 py-24 md:py-32">
-      <In><h2 className="display mb-12 text-center text-[clamp(2rem,min(calc(4*var(--vw)),calc(6.4*var(--vh))),3.4rem)]">Book a talk</h2></In>
+    <ol className="relative mt-8 space-y-4 pl-6">
+      <span aria-hidden className="absolute bottom-2 left-0 top-2 w-px" style={{ background: AMBER }} />
+      {STEPS.map((s) => (
+        <li key={s.t} className="relative">
+          <span aria-hidden className="absolute -left-6 top-[0.7em] h-px w-3" style={{ background: AMBER }} />
+          <p className="text-[15px] font-semibold leading-tight">{s.t}</p>
+          <p className="mt-0.5 text-[13px] text-[var(--muted)]">{s.b}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function InviteForm() {
+  return (
+    <section id="invite" className="mx-auto max-w-[1100px] scroll-mt-24 px-4 py-24 md:py-32">
+      <In><h2 className="display mb-12 text-center text-[clamp(2rem,min(calc(4*var(--vw)),calc(6.4*var(--vh))),3.4rem)]">Book a talk or a training</h2></In>
       <In>
-        <div className="overflow-hidden rounded-[32px] bg-white shadow-[0_50px_100px_-50px_rgba(0,0,0,0.35)] ring-1 ring-black/[0.06]">
-          <div className="grid md:grid-cols-[1.2fr_1fr]">
-            {/* invite fields */}
-            <div className="p-6 md:p-10">
-              <p className="display text-[clamp(1.5rem,min(calc(2.6*var(--vw)),calc(4.16*var(--vh))),2rem)]">Speaking invite</p>
-              <dl className="mt-6 border-t border-black/10">
-                {FIELDS.map((f) => (
-                  <div key={f.k} className="flex items-baseline justify-between gap-6 border-b border-black/10 py-4">
-                    <dt className="text-[13px] text-[var(--muted)]">{f.k}</dt>
-                    <dd className="text-right text-[15px] font-medium">{f.v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            {/* steps timeline */}
-            <div className="border-t border-black/[0.06] bg-[#fffaf0] p-6 md:border-l md:border-t-0 md:p-10 md:pt-[5.25rem]">
-              <ol className="relative space-y-6 pl-6">
-                <span aria-hidden className="absolute bottom-2 left-0 top-2 w-px" style={{ background: AMBER }} />
-                {STEPS.map((s) => (
-                  <li key={s.t} className="relative">
-                    <span aria-hidden className="absolute -left-6 top-[0.7em] h-px w-3" style={{ background: AMBER }} />
-                    <p className="text-[16px] font-semibold leading-tight">{s.t}</p>
-                    <p className="mt-1 text-[13px] text-[var(--muted)]">{s.b}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-
-          <div className="flex flex-col items-start justify-between gap-4 border-t border-black/[0.06] px-6 py-5 sm:flex-row sm:items-center md:px-10">
-            <p className="display text-[22px]">Planning an event?</p>
-            <Button href={INVITE}>Invite me</Button>
-          </div>
-        </div>
+        <ContactForm topics={TRAINING_TOPICS} title="Invite me"
+          line="Online or in person, for students, engineers or teams. Pick a topic and tell me the details."
+          placeholder="Date, place, audience size and what you'd like covered" aside={<InviteSteps />} />
       </In>
     </section>
   );
@@ -626,8 +620,8 @@ export function QandA() {
 /* ---------- close: three doors ---------- */
 export function Doors() {
   const doors = [
-    { t: "For your team", h: "Plan a training", s: "Email me the stack and team size.", href: TEAM_MAIL, ext: false, img: "/img/mentor/luxor-copilot.jpg", pos: "object-center" },
-    { t: "For your event", h: "Invite me to speak", s: "Email me the date and the audience.", href: INVITE, ext: false, img: "/img/mentor/all-about-azure.jpg", pos: "object-center" },
+    { t: "For your team", h: "Plan a training", s: "Tell me the stack and team size.", href: TEAM_MAIL, ext: false, img: "/img/gallery/classroom.jpg", pos: "object-center" },
+    { t: "For your event", h: "Invite me to speak", s: "Tell me the date and the audience.", href: INVITE, ext: false, img: "/img/gallery/cd-pune-audience.jpg", pos: "object-center" },
     { t: "For you", h: "Book a 1:1 call", s: "Pick a slot on Topmate.", href: site.links.book, ext: true, img: "/img/mentor/zero-to-wow.jpg", pos: "object-[50%_25%]" },
   ];
   return (

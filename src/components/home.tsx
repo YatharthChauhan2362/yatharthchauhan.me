@@ -51,7 +51,7 @@ const WORLD_IMG: Record<string, string> = {
   "/personal-brand": "/img/banner-passion.png",
   "/developer": "/img/yatri-draw.jpg",
   "/design": "/img/fetchtails.jpg",
-  "/training": "/img/mentor/smvec-stage.jpg",
+  "/training": "/img/gallery/cd-pune-stage.jpg",
 };
 
 /* Editorial index: one big row per world. Hovering a row slides it, shows its colour,
@@ -137,3 +137,68 @@ export function ThumbGrid({ count = 6 }: { count?: number }) {
   );
 }
 
+
+/* More doors: the pages that are not one of the six worlds. A gallery card whose photos fan
+   out on hover, plus two compact cards for the prep guide and the art. Sits under the worlds. */
+const FAN = ["cd-pune-stage", "aws-summit", "constellation-hi", "yt-500k", "student-session"];
+export function MoreDoors() {
+  return (
+    <div className="mt-3 grid gap-3 md:grid-cols-[1.5fr_1fr]">
+      <In>
+        <Link href="/gallery" className="group relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-[28px] bg-white p-7 ring-1 ring-black/[0.06] md:min-h-[380px] md:p-9">
+          <div className="relative z-10 flex items-start justify-between gap-6">
+            <div>
+              <p className="display text-[clamp(1.8rem,min(calc(3*var(--vw)),calc(4.8*var(--vh))),2.6rem)] leading-none">Gallery</p>
+              <p className="mt-2 max-w-[26ch] text-[14px] text-[var(--muted)]">On stage, at events, at my desk, and the swag.</p>
+            </div>
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#0b0b0b] text-white transition-transform duration-300 group-hover:-rotate-45"><Arrow className="h-4 w-4" /></span>
+          </div>
+          <div className="relative mx-auto mt-6 h-[180px] w-full max-w-[460px] md:h-[210px]" aria-hidden>
+            {FAN.map((s, i) => {
+              const mid = (FAN.length - 1) / 2;
+              const d = i - mid;
+              return (
+                <span key={s}
+                  className="absolute bottom-0 left-1/2 h-[160px] w-[120px] overflow-hidden rounded-[16px] shadow-[0_20px_40px_-20px_rgba(0,0,0,0.45)] ring-4 ring-white transition-transform duration-500 [transition-timing-function:cubic-bezier(.22,1,.36,1)] md:h-[190px] md:w-[142px] [transform:translateX(calc(-50%+var(--x)))_rotate(var(--r))] group-hover:[transform:translateX(calc(-50%+var(--hx)))_translateY(-10px)_rotate(var(--hr))]"
+                  style={{ zIndex: 10 - Math.abs(d), ["--x" as string]: `${d * 34}px`, ["--r" as string]: `${d * 5}deg`, ["--hx" as string]: `${d * 92}px`, ["--hr" as string]: `${d * 7}deg` }}>
+                  <Image src={`/img/gallery/${s}.jpg`} alt="" fill sizes="150px" className="object-cover" />
+                </span>
+              );
+            })}
+          </div>
+        </Link>
+      </In>
+      <div className="grid gap-3">
+        <In delay={0.05}>
+          <Link href="/tools" className="mark-host group flex h-full items-center justify-between gap-4 rounded-[28px] bg-white p-7 ring-1 ring-black/[0.06]">
+            <span>
+              <span className="block text-[22px] font-medium tracking-tight">How I&apos;d prepare</span>
+              <span className="mt-1 block text-[14px] text-[var(--muted)]">Kubernetes, CKA, CKAD, CKS and DevOps, step by step.</span>
+            </span>
+            <span className="flex shrink-0 items-center" aria-hidden>
+              {["kubernetes", "docker", "terraform"].map((m, k) => (
+                <span key={m} className="-ml-2 grid h-11 w-11 place-items-center rounded-full bg-white shadow-[0_6px_14px_-8px_rgba(0,0,0,0.35)] ring-2 ring-white transition-transform duration-300 group-hover:-translate-y-1" style={{ transitionDelay: `${k * 50}ms` }}>
+                  <Mark name={m} size={22} />
+                </span>
+              ))}
+            </span>
+          </Link>
+        </In>
+        <In delay={0.1}>
+          <Link href="/art" className="group flex h-full items-center justify-between gap-4 rounded-[28px] bg-white p-7 ring-1 ring-black/[0.06]">
+            <span>
+              <span className="block text-[22px] font-medium tracking-tight">Art</span>
+              <span className="mt-1 block text-[14px] text-[var(--muted)]">Pencil, colour pencil and digital sketches.</span>
+            </span>
+            <span className="flex shrink-0 items-center" aria-hidden>
+              {["lion", "cat", "mahadev"].map((s, k) => (
+                <span key={s} className="-ml-3 block h-14 w-12 overflow-hidden rounded-[10px] bg-cover bg-center ring-2 ring-white transition-transform duration-300 group-hover:-translate-y-1"
+                  style={{ backgroundImage: `url(/art/thumb/${s}.jpg)`, rotate: `${(k - 1) * 6}deg`, transitionDelay: `${k * 50}ms` }} />
+              ))}
+            </span>
+          </Link>
+        </In>
+      </div>
+    </div>
+  );
+}

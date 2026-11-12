@@ -190,7 +190,7 @@ export function Hero() {
       <div className="relative z-30 order-last py-5 md:absolute md:inset-x-0 md:bottom-0">
         <Marquee speed={1.4} className="[mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
           {["aws", "microsoft", "claude", "openai", "gemini", "grok", "kubernetes", "docker", "terraform", "github", "higgsfield", "flow", "figma", "redis", "neo4j", "gcp"].map((n) => (
-            <span key={n} className="mx-7 flex items-center gap-2 text-[13px] font-medium text-black/45 grayscale">
+            <span key={n} className="mx-7 flex items-center gap-2 text-[13px] font-medium text-black/45">
               <Mark name={n} size={18} /> {LABELS[n]}
             </span>
           ))}
@@ -290,7 +290,7 @@ export function Hello() {
       <ScrollQuote />
       <In delay={0.15} className="mt-14 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 text-black/35">
         {["aws", "azure", "claude", "kubernetes", "figma", "youtube"].map((m) => (
-          <span key={m} className="grid h-10 w-10 place-items-center opacity-45 grayscale transition duration-300 hover:scale-110 hover:opacity-100 hover:grayscale-0">
+          <span key={m} className="grid h-10 w-10 place-items-center transition duration-300 hover:scale-110">
             <Mark name={m} size={22} />
           </span>
         ))}

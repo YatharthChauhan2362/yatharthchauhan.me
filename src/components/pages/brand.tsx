@@ -894,8 +894,7 @@ export function Offers() {
 }
 
 /* ---------------- CLOSING ---------------- */
-/* Closing: pink sheet, large cutout portrait with a soft shadow and a faded bottom edge. */
-const CUT_MASK = "linear-gradient(to bottom, #000 86%, transparent 100%), linear-gradient(to right, transparent 6%, #000 20%, #000 64%, transparent 84%)";
+/* Closing: pink sheet, a real portrait in a tilted white-ringed frame. */
 export function BrandClosing() {
   return (
     <section id="brand-closing" className="relative mx-2 mb-2 overflow-hidden rounded-[40px] bg-[var(--accent)] text-white md:mx-3">
@@ -917,9 +916,8 @@ export function BrandClosing() {
           </a>
         </div>
         <motion.div initial={{ y: 40, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, ease: EASE }}
-          className="relative mx-auto -mb-1 h-[460px] w-full max-w-[680px] self-end md:h-[600px]" style={{ maskImage: CUT_MASK, WebkitMaskImage: CUT_MASK, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}>
-          <Image src="/img/yatharth-cutout.png" alt="Yatharth Chauhan" fill sizes="680px"
-            className="object-contain object-bottom [filter:drop-shadow(0_30px_40px_rgba(70,0,40,0.35))_brightness(1.06)_contrast(1.04)]" />
+          className="relative mx-auto mb-10 h-[420px] w-full max-w-[400px] rotate-2 overflow-hidden rounded-[32px] shadow-[0_40px_80px_-30px_rgba(70,0,40,0.55)] ring-8 ring-white/20 md:mb-16 md:h-[520px]">
+          <Image src="/img/gallery/portrait-smile.jpg" alt="Yatharth Chauhan" fill sizes="400px" className="object-cover object-[50%_30%]" />
         </motion.div>
       </div>
     </section>

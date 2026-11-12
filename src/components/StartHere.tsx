@@ -5,7 +5,6 @@
 import Link from "next/link";
 import { In, Num } from "./sections";
 import { Mark } from "./Logo";
-import { Subscribe } from "./Subscribe";
 import { site } from "@/lib/site";
 import { freeItems } from "@/lib/free";
 
@@ -103,23 +102,6 @@ export function StartHere() {
           );
         })}
       </div>
-    </section>
-  );
-}
-
-/* Home newsletter band */
-export function NewsletterBand() {
-  return (
-    <section className="mx-auto max-w-[1240px] px-4 pb-6">
-      <In>
-        <div className="grid gap-8 rounded-[32px] bg-[#0b0b0b] p-8 text-white md:grid-cols-[1.1fr_1fr] md:items-center md:p-12">
-          <div>
-            <h2 className="display text-[clamp(2rem,min(calc(3.6*var(--vw)),calc(5.76*var(--vh))),3.2rem)] leading-[1]">Free Certs This Week</h2>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/70">Every Sunday: free certification vouchers, cloud credits and the deadlines that matter, each checked on the official page. One email, no spam.</p>
-          </div>
-          <Subscribe tone="dark" />
-        </div>
-      </In>
     </section>
   );
 }

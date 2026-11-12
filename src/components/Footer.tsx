@@ -107,6 +107,7 @@ export function Footer() {
               Book a call
               <span className="grid h-7 w-7 place-items-center rounded-full bg-white text-black transition-transform duration-300 group-hover:-rotate-45"><Arrow className="h-3 w-3" /></span>
             </a>
+            <a href="#contact" className="inline-flex items-center rounded-full px-5 py-3 text-[14px] font-medium ring-1 ring-black/15 transition-colors hover:bg-black/[0.04]">Send a message</a>
             <CopyEmail />
           </div>
         </div>
@@ -139,6 +140,7 @@ export function Footer() {
                 </li>
               ))}
               <li><Link href="/free-certifications" className="text-black/70 transition-colors hover:text-black">Free this week</Link></li>
+              <li><Link href="/gallery" className="text-black/70 transition-colors hover:text-black">Gallery</Link></li>
               <li><Link href="/art" className="text-black/70 transition-colors hover:text-black">Art</Link></li>
               <li><Link href="/tools" className="text-black/70 transition-colors hover:text-black">How I&apos;d prepare</Link></li>
             </ul>
@@ -152,7 +154,7 @@ export function Footer() {
                   <a href={v.href} target="_blank" rel="noreferrer" className="group flex items-center gap-3">
                     <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-[var(--soft)] p-2 ring-1 ring-black/[0.06] transition-colors group-hover:bg-white group-hover:ring-black/15">
                       <Image src={v.icon} alt="" width={22} height={22}
-                        className={`h-[22px] w-[22px] rounded-[5px] object-contain opacity-60 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 ${v.name === "Webxela" ? "invert" : ""}`} />
+                        className={`h-[22px] w-[22px] rounded-[5px] object-contain transition duration-300 ${v.name === "Webxela" ? "invert" : ""}`} />
                     </span>
                     <span>
                       <span className="block text-[14px] text-black/85 transition-colors group-hover:text-black">{v.name}</span>

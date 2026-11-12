@@ -57,7 +57,7 @@ const LAYERS = [
   { t: "Subline", d: 1, kind: "text" },
   { t: "Book button", d: 1, kind: "comp" },
   { t: "Portrait", d: 0, kind: "frame" },
-  { t: "Cutout.png", d: 1, kind: "img" },
+  { t: "Portrait.jpg", d: 1, kind: "img" },
 ];
 
 function LayerIcon({ kind }: { kind: string }) {
@@ -94,7 +94,7 @@ type UNote = { id: string; x: number; y: number; v: string; editing: boolean };
 type UStroke = { id: string; d: string };
 type Pt = [number, number];
 
-const CANVAS_OF: Record<string, string> = { "Cutout.png": "Portrait" };
+const CANVAS_OF: Record<string, string> = { "Portrait.jpg": "Portrait" };
 const CUR_W = 110; // follower cursor + name tag footprint
 const CUR_H = 44;
 const GAP = 12;
@@ -359,9 +359,8 @@ export function CanvasHero() {
             <div className="rotate-2">
               <Selected label="Portrait" dashed on={on("Portrait")} hover={hv("Portrait")}>
                 <div {...pick("Portrait")} className="relative aspect-[4/5] overflow-hidden bg-[#ffe6da]">
-                  <Image src="/img/yatharth-cutout.png" alt="" fill sizes="144px" className="object-cover object-[50%_100%]" draggable={false} />
-                  <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-[#ffe6da] to-transparent" />
-                </div>
+                  <Image src="/img/gallery/portrait-mural.jpg" alt="" fill sizes="144px" className="object-cover object-[50%_35%]" draggable={false} />
+                                  </div>
               </Selected>
             </div>
             <motion.div className="pointer-events-none absolute right-[calc(100%+64px)] top-[45%]" animate={reduce ? undefined : { x: [0, 14, 0], y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
@@ -374,9 +373,8 @@ export function CanvasHero() {
             style={{ transformOrigin: "0% 0%" }} className="relative hidden flex-1 md:block">
             <Selected label="Portrait" dashed on={on("Portrait")} hover={hv("Portrait")}>
               <div ref={portraitRef} {...pick("Portrait")} className="relative aspect-[4/5] overflow-hidden bg-[#ffe6da]">
-                <Image src="/img/yatharth-cutout.png" alt="Yatharth Chauhan" fill priority sizes="340px" className="object-cover object-[50%_100%]" draggable={false} />
-                <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-[#ffe6da] to-transparent" />
-              </div>
+                <Image src="/img/gallery/portrait-mural.jpg" alt="Yatharth Chauhan" fill priority sizes="340px" className="object-cover object-[50%_35%]" draggable={false} />
+                              </div>
             </Selected>
             {/* scripted collaborator cursor: drifts in the empty canvas under the portrait */}
             <motion.div className="pointer-events-none absolute left-[18%] top-[calc(100%+56px)] z-20" animate={reduce ? undefined : { x: [0, 40, 12, 0], y: [0, -10, 14, 0] }} transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}>

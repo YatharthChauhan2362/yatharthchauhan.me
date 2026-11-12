@@ -1,6 +1,6 @@
 # Yatharth Chauhan
 
-> AI engineer at Ascendion in Bengaluru, India, and founder of Yatri Cloud, UImitra and Webxela. He builds AI agents and cloud systems, trains engineering teams, and teaches cloud and AI to 26K+ people on LinkedIn and YouTube. AWS Community Builder, Claude Certified Architect, 70 credentials.
+> AI engineer at Ascendion in Bengaluru, India, and founder of Yatri Cloud, UImitra and Webxela. He builds AI agents and cloud systems, trains engineering teams, and teaches cloud and AI to 26K+ people on LinkedIn and YouTube. 1M+ learners and 250+ stages (talks, workshops and training sessions). Instructor on Udemy. AWS Community Builder, Claude Certified Architect, 70 credentials.
 
 Site: https://www.yatharthchauhan.me
 Contact: contact@yatharthchauhan.me · WhatsApp +91 97248 23602 · https://topmate.io/yatharthchauhan
@@ -11,11 +11,12 @@ Contact: contact@yatharthchauhan.me · WhatsApp +91 97248 23602 · https://topma
 - [Developer](https://www.yatharthchauhan.me/developer): AI engineering, cloud, DevOps, the AI tools he uses, iOS and Android apps, 70 credentials
 - [For founders](https://www.yatharthchauhan.me/business): MVPs, SaaS and AI products built through Webxela and UImitra
 - [Personal brand](https://www.yatharthchauhan.me/personal-brand): LinkedIn, YouTube, Instagram and X growth; free 30 minute call; monthly plans (price shared on the call)
-- [Training and speaking](https://www.yatharthchauhan.me/training): corporate training, workshops, talks, 1:1 mentoring, certification coaching
+- [Training and speaking](https://www.yatharthchauhan.me/training): corporate training, workshops, talks, 1:1 mentoring, certification coaching; invite form for speaking, training, corporate events and sponsorship
 - [YouTube](https://www.yatharthchauhan.me/youtube): the Yatri Cloud channel, audience and sponsorships
 - [Design](https://www.yatharthchauhan.me/design): UX and product design through UImitra
 - [Free this week](https://www.yatharthchauhan.me/free-certifications): free certification vouchers, cloud credits, student offers and AI hackathon perks, each checked on the official page, updated weekly
 - [How I'd prepare](https://www.yatharthchauhan.me/tools): his step by step plan for Kubernetes (CKA, CKAD, CKS, KCSA) and DevOps, from Linux basics to Kubestronaut, with the course for each step on KodeKloud (affiliate links)
+- [Gallery](https://www.yatharthchauhan.me/gallery): photos on stage (AWS Community Day Pune 2026), at AWS Summit Bengaluru, AWS AI Conclave, GitHub Constellation '26, at his YouTube desk, and swag from AWS, Microsoft and LinkedIn
 - [Art](https://www.yatharthchauhan.me/art): pencil, colour pencil and digital sketches (Instagram: ycart.studio)
 - [Full details for AI assistants](https://www.yatharthchauhan.me/llms-full.txt)
 

@@ -139,7 +139,7 @@ export function Nav() {
                       <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${path === "/free-certifications" ? "bg-white text-black" : "bg-[#0d9488] text-white"}`}>Vouchers and credits</span>
                     </Link>
                   </motion.li>
-                  <motion.li className="col-span-full grid gap-1.5 sm:grid-cols-2" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 + MENU.length * 0.03, duration: 0.35 }}>
+                  <motion.li className="col-span-full grid gap-1.5 sm:grid-cols-2 md:grid-cols-3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 + MENU.length * 0.03, duration: 0.35 }}>
                     <Link href="/art" onClick={() => setOpen(false)}
                       className={`group flex items-center justify-between h-full rounded-[14px] py-2.5 pl-4 pr-2.5 transition-colors ${path === "/art" ? "bg-[#0b0b0b] text-white ring-1 ring-inset ring-black" : "bg-white/60 text-[#0b0b0b] ring-1 ring-inset ring-black/[0.06] hover:bg-white"}`}>
                       <span className="text-[16px] font-medium tracking-tight">Art</span>
@@ -150,14 +150,24 @@ export function Nav() {
                         ))}
                       </span>
                     </Link>
+                    <Link href="/gallery" onClick={() => setOpen(false)}
+                      className={`group flex h-full items-center justify-between rounded-[14px] py-2.5 pl-4 pr-2.5 transition-colors ${path === "/gallery" ? "bg-[#0b0b0b] text-white ring-1 ring-inset ring-black" : "bg-white/60 text-[#0b0b0b] ring-1 ring-inset ring-black/[0.06] hover:bg-white"}`}>
+                      <span className="text-[16px] font-medium tracking-tight">Gallery</span>
+                      <span className="flex items-center" aria-hidden>
+                        {["cd-pune-stage", "aws-summit", "constellation-hi", "yt-500k"].map((s, k) => (
+                          <span key={s} className="-ml-2 block h-9 w-9 overflow-hidden rounded-[8px] bg-white bg-cover bg-center ring-2 ring-white transition-transform duration-300 group-hover:-translate-y-0.5 [&:nth-child(n+3)]:hidden md:[&:nth-child(n+4)]:hidden md:[&:nth-child(3)]:block"
+                            style={{ backgroundImage: `url(/img/gallery/thumb/${s}.jpg)`, rotate: `${(k - 1.5) * 5}deg`, transitionDelay: `${k * 40}ms` }} />
+                        ))}
+                      </span>
+                    </Link>
                     <Link href="/tools" onClick={() => setOpen(false)}
                       className={`mark-host group flex h-full items-center justify-between rounded-[14px] py-2.5 pl-4 pr-2.5 transition-colors ${path === "/tools" ? "bg-[#0b0b0b] text-white ring-1 ring-inset ring-black" : "bg-white/60 text-[#0b0b0b] ring-1 ring-inset ring-black/[0.06] hover:bg-white"}`}>
                       <span className="text-[16px] font-medium tracking-tight">How I&apos;d prepare</span>
                       <span className="flex items-center" aria-hidden>
                         {["kubernetes", "docker", "terraform", "linux"].map((m, k) => (
-                          <span key={m} className="-ml-2 grid h-9 w-9 place-items-center rounded-full bg-white ring-2 ring-white shadow-[0_4px_10px_-6px_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover:-translate-y-0.5 [&:nth-child(n+3)]:hidden md:[&:nth-child(n+3)]:grid"
+                          <span key={m} className="-ml-2 grid h-9 w-9 place-items-center rounded-full bg-white ring-2 ring-white shadow-[0_4px_10px_-6px_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover:-translate-y-0.5 [&:nth-child(n+3)]:hidden"
                             style={{ transitionDelay: `${k * 40}ms` }}>
-                            <Mark name={m} size={18} mono />
+                            <Mark name={m} size={18} />
                           </span>
                         ))}
                       </span>

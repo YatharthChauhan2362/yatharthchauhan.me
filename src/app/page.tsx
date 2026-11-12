@@ -1,8 +1,8 @@
 import { Shell, Sheet, Num, ServiceStack, WorkShowcase, StatTrio, LogoCards, FAQ, TextLink, In } from "@/components/sections";
-import { StackCloud, WorldCards, ThumbGrid } from "@/components/home";
+import { StackCloud, WorldCards, MoreDoors, ThumbGrid } from "@/components/home";
 import { Hero, Hello, IntroBento, Flow } from "@/components/hero";
 import { Connect, PassionBanner } from "@/components/connect";
-import { StartHere, NewsletterBand } from "@/components/StartHere";
+import { StartHere } from "@/components/StartHere";
 import type { Metadata } from "next";
 import { site, work } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
@@ -58,6 +58,7 @@ export default async function Home() {
       <section id="worlds" className="mx-auto max-w-[1200px] px-4 py-28">
         <In><h2 className="display mx-auto mb-14 max-w-xl text-center text-[clamp(2rem,min(calc(3.6*var(--vw)),calc(5.76*var(--vh))),3.2rem)]">Six ways to work with me</h2></In>
         <WorldCards />
+        <MoreDoors />
       </section>
 
       {/* youtube */}
@@ -102,9 +103,7 @@ export default async function Home() {
       </Sheet>
 
       <PassionBanner />
-      <Connect />
-
-      <NewsletterBand />
+      <Connect socials={false} />
 
       {/* faq */}
       <section className="px-4 py-28">

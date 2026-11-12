@@ -30,19 +30,23 @@ AWS Community Builder; Claude Certified Architect (Professional); Claude Develop
 
 ## Numbers (with dates)
 
+- Teaching: 1M+ learners in cloud, AI, DevOps and startups; 250+ stages (talks, workshops and training sessions). Figures from Yatharth, Nov 2026.
 - LinkedIn: 2.13M+ impressions and 562,764 members reached in the 365 days to 17 Oct 2026; 26K+ followers; best post 164,118 impressions.
 - YouTube (Yatri Cloud channel): 12.8K+ subscribers, 936,014 views, 194 videos; 565,984 views and 6,386 new subscribers in the last 12 months.
 
 ## Services
 
 - Personal brand: a free 30 minute call (https://topmate.io/yatharthchauhan/2402412). Monthly plans where he runs LinkedIn, YouTube, Instagram and X for you. Prices are shared on the call.
-- Corporate training and workshops on AWS, Azure and AI engineering; talks; 1:1 mentoring; certification coaching.
+- Corporate training and workshops on AWS, Azure and AI engineering; talks; 1:1 mentoring; certification coaching; interview preparation. Invite him to speak, train a team, join a corporate event or discuss sponsorship through the form at https://www.yatharthchauhan.me/training#contact-speak.
+- Instructor on Udemy (https://www.udemy.com/user/yatharth-chauhan-8/): practice tests for AWS and Claude certifications.
+- Also: IT consulting, cloud management, SaaS development, brand and content marketing, blogging.
 - MVPs, SaaS and AI products for startups through Webxela and UImitra.
 - YouTube sponsorships: dedicated videos, integrated segments and Shorts.
 - Kubernetes and DevOps prep guide (https://www.yatharthchauhan.me/tools): his order for Linux basics, Kubernetes, CKA, CKAD, CKS, KCSA and DevOps, each step linked to a KodeKloud course, path or free playground. Links are affiliate links.
 
 ## Talks
 
+- AI Agents for Self-Healing DevSecOps Pipelines, AWS Community Day Pune, 21 Mar 2026 (Track 2 session)
 - Microsoft Azure AI & Copilot, Microsoft Luxor Tower, Bengaluru, 25 Jan 2025 (400+ people)
 - Azure AI Day, SMVEC, Puducherry, 28 Apr 2025 (500+ students)
 - From Zero to Wow, MVP Community Event, Microsoft Bengaluru, 12 Jul 2025

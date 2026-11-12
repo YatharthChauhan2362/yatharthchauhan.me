@@ -41,7 +41,7 @@ export function personGraph() {
         worksFor: { "@type": "Organization", name: "Ascendion", url: "https://ascendion.com" },
         alumniOf: { "@type": "CollegeOrUniversity", name: "CHARUSAT (Charotar University of Science and Technology)" },
         address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
-        knowsAbout: ["Artificial intelligence", "Agentic AI", "Large language models", "Claude", "AWS", "Microsoft Azure", "Google Cloud", "Kubernetes", "DevOps", "Terraform", "Cloud certification", "UX design", "Personal branding", "LinkedIn growth", "YouTube", "iOS and Android app development"],
+        knowsAbout: ["Artificial intelligence", "Agentic AI", "Large language models", "Claude", "AWS", "Microsoft Azure", "Google Cloud", "Kubernetes", "DevOps", "Terraform", "Cloud certification", "UX design", "Personal branding", "LinkedIn growth", "YouTube", "iOS and Android app development", "IT consulting", "Cloud management", "SaaS development", "Technical training", "Public speaking", "Corporate events", "Interview preparation", "Brand marketing", "Content marketing", "Blogging"],
         hasCredential: credentials.map((c) => ({ "@type": "EducationalOccupationalCredential", name: c })),
         sameAs,
       },

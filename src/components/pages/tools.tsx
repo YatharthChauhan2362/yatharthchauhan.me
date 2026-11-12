@@ -54,7 +54,7 @@ function Prep() {
             <button key={g.id} type="button" role="tab" aria-selected={on} onClick={() => setId(g.id)}
               className={`mark-host relative inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-[14px] font-medium transition-colors ${on ? "text-white" : "bg-[var(--soft)] hover:bg-black/[0.06]"}`}>
               {on && <motion.span layoutId="prep-pill" className="absolute inset-0 rounded-full bg-[#0b0b0b]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
-              <span className="relative" aria-hidden><Mark name={g.mark} size={15} mono={!on} /></span>
+              <span className="relative" aria-hidden><Mark name={g.mark} size={15} /></span>
               <span className="relative">{g.label}</span>
             </button>
           );
@@ -120,7 +120,7 @@ export function ToolsPage() {
             </div>
             <div className="flex flex-wrap gap-2 md:justify-end">
               <a href={site.links.book} target="_blank" rel="noreferrer" className="rounded-full bg-white px-5 py-3 text-[14px] font-medium text-black">Book a call</a>
-              <a href={`mailto:${site.email}`} className="rounded-full px-5 py-3 text-[14px] font-medium text-white ring-1 ring-white/30">Email me</a>
+              <a href="#contact-prep" className="rounded-full px-5 py-3 text-[14px] font-medium text-white ring-1 ring-white/30">Message me</a>
             </div>
           </div>
         </In>

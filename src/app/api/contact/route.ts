@@ -7,8 +7,7 @@
 */
 import { site } from "@/lib/site";
 import { ownerEmail, visitorEmail } from "@/lib/email";
-
-const TOPICS = ["A project", "Training for my team", "Personal brand", "YouTube sponsorship", "Something else"] as const;
+import { TOPICS } from "@/lib/contact";
 
 const LIMIT = { name: 100, email: 200, message: 4000 };
 const EMAIL = /^[^\s@<>()]+@[^\s@<>()]+\.[^\s@<>()]{2,}$/;

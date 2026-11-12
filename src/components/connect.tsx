@@ -14,15 +14,24 @@ import { In, Num } from "./sections";
 import { site } from "@/lib/site";
 import { useYT, fmt } from "./YTProvider";
 import { ContactForm } from "./ContactForm";
+import type { Topic } from "@/lib/contact";
 
 const BRAND: Record<string, string> = {
   LinkedIn: "#0a66c2", YouTube: "#ff0033", Udemy: "#a435f0", WhatsApp: "#25d366", GitHub: "#0b0b0b", X: "#0b0b0b", Instagram: "#e1306c",
 };
 
-export function Connect({ bookHref = site.links.book, topic }: { bookHref?: string; topic?: string } = {}) {
+/* socials={false}: just the message form (the home page, whose footer already lists the profiles) */
+export function Connect({ bookHref = site.links.book, topic, socials = true }: { bookHref?: string; topic?: Topic; socials?: boolean } = {}) {
   const yt = useYT();
   const stat = (label: string, fallback: string) =>
     label === "YouTube" ? `${fmt(yt.subs)} subscribers` : label === "LinkedIn" ? "26K+ followers" : fallback;
+  if (!socials) {
+    return (
+      <section className="mx-auto max-w-[1100px] px-4 py-20">
+        <In><ContactForm topic={topic} /></In>
+      </section>
+    );
+  }
   return (
     <section className="mx-auto max-w-[1100px] px-4 py-28">
       <In>
@@ -32,7 +41,7 @@ export function Connect({ bookHref = site.links.book, topic }: { bookHref?: stri
         <In>
           <div className="flex h-full flex-col items-center justify-center rounded-[28px] bg-white px-8 py-10 text-center ring-1 ring-black/[0.05] shadow-[0_30px_60px_-40px_rgba(0,0,0,0.35)]">
             <span className="relative h-28 w-28 overflow-hidden rounded-full bg-gradient-to-b from-[#f4f8ff] to-[#dce8ff] ring-4 ring-white shadow-[0_12px_30px_-12px_rgba(0,0,0,0.35)]">
-              <Image src="/img/yatharth-cutout.png" alt="Yatharth Chauhan" fill sizes="112px" className="scale-110 object-cover object-top [filter:brightness(1.14)_contrast(1.04)_saturate(1.05)]" />
+              <Image src="/img/gallery/portrait-blazer.jpg" alt="Yatharth Chauhan" fill sizes="112px" className="object-cover object-[50%_30%]" />
             </span>
             <p className="mt-5 text-[22px] font-semibold tracking-tight">Yatharth Chauhan</p>
             <p className="mt-1 text-[13px] text-[var(--muted)]">AI engineer · Founder, Yatri Cloud · AWS Community Builder</p>

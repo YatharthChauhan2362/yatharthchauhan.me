@@ -205,7 +205,7 @@ export function Ventures() {
                 transition={{ type: "spring", stiffness: 400, damping: 34 }}
                 className={`relative flex h-11 shrink-0 items-center gap-2 rounded-full pl-1.5 text-[14px] font-medium ${on ? "pr-4" : "pr-1.5"}`}>
                 {on && <motion.span layoutId="venture-pill" className="absolute inset-0 rounded-full bg-[var(--soft)] ring-1 ring-black/[0.06]" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
-                <span className={`relative grid h-8 w-8 place-items-center overflow-hidden rounded-full transition-[filter,opacity] duration-300 ${x.name === "Webxela" ? "bg-[#0b0b0b]" : "bg-white ring-1 ring-black/[0.06]"} ${on ? "" : "opacity-60 grayscale hover:opacity-100 hover:grayscale-0"}`}>
+                <span className={`relative grid h-8 w-8 place-items-center overflow-hidden rounded-full transition-[filter,opacity] duration-300 ${x.name === "Webxela" ? "bg-[#0b0b0b]" : "bg-white ring-1 ring-black/[0.06]"} ${on ? "" : "opacity-80 hover:opacity-100"}`}>
                   <Image src={x.icon} alt="" width={22} height={22} className={`object-contain ${x.name === "Webxela" ? "h-4 w-4" : x.name === "UImitra" ? "h-full w-full" : "h-5 w-5"}`} />
                 </span>
                 <AnimatePresence initial={false}>
@@ -268,7 +268,7 @@ function Tile({ n, title, body, tools, children, className = "", delay = 0 }: { 
           </div>
           <p className="-mt-2 max-w-sm text-[14px] leading-relaxed text-[var(--muted)]">{body}</p>
           <div className="mt-auto flex items-center justify-between border-t border-black/[0.06] pt-4">
-            <span className="flex gap-3 text-black/35">{tools.map((t) => <Mark key={t} name={t} size={16} mono />)}</span>
+            <span className="flex gap-3 text-black/35">{tools.map((t) => <Mark key={t} name={t} size={16} />)}</span>
             <a href={site.links.book} target="_blank" rel="noreferrer" aria-label={`Talk about ${title}`}
               className="grid h-9 w-9 place-items-center rounded-full ring-1 ring-black/10 transition-all duration-300 group-hover:-rotate-45 group-hover:bg-[var(--accent)] group-hover:text-white group-hover:ring-transparent">
               <Arrow />
@@ -473,7 +473,7 @@ export function CaseStudy() {
       </div>
       <div className="relative z-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-black/[0.06] bg-white px-5 py-5">
         {[["supabase", "Supabase with row-level security"], ["razorpay", "Razorpay payments"], ["react", "React and TypeScript"]].map(([m, t]) => (
-          <span key={t} className="mark-host flex items-center gap-2 text-[13px] text-[var(--muted)]"><Mark name={m} size={15} mono /> {t}</span>
+          <span key={t} className="mark-host flex items-center gap-2 text-[13px] text-[var(--muted)]"><Mark name={m} size={15} /> {t}</span>
         ))}
       </div>
 

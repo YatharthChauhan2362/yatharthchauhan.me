@@ -24,8 +24,8 @@ export const stickyCtas: Record<string, StickyCtaConfig> = {
   home: {
     lead: "Talk to me",
     rest: "about AI, cloud or your next project",
-    cta: "Book a call",
-    href: site.links.book,
+    cta: "Send a message",
+    href: "#contact",
     side: { mark: "whatsapp", href: wa("Hi Yatharth, I found you on your website and want to talk."), label: `Chat on WhatsApp, ${site.phone}` },
   },
   youtube: {
@@ -37,9 +37,9 @@ export const stickyCtas: Record<string, StickyCtaConfig> = {
   },
   business: {
     lead: "Building a product?",
-    rest: "Let's scope it together on a call",
-    cta: "Book a call",
-    href: site.links.book,
+    rest: "Tell me what you have in mind",
+    cta: "Tell me about it",
+    href: "#contact-project",
     side: { mark: "whatsapp", href: wa("Hi Yatharth, I want to talk about building a product."), label: `Chat on WhatsApp, ${site.phone}` },
   },
   brand: {
@@ -52,22 +52,22 @@ export const stickyCtas: Record<string, StickyCtaConfig> = {
   developer: {
     lead: "Need an AI engineer?",
     rest: "Agents, cloud and DevOps",
-    cta: "Book a call",
-    href: site.links.book,
+    cta: "Tell me about it",
+    href: "#contact-project",
     side: { mark: "github", href: site.links.github, label: "See my code on GitHub" },
   },
   design: {
     lead: "Need a product designed?",
     rest: "Screens first, then code",
-    cta: "Book a call",
-    href: site.links.book,
+    cta: "Tell me about it",
+    href: "#contact-project",
     side: { mark: "whatsapp", href: wa("Hi Yatharth, I want to talk about a design project."), label: `Chat on WhatsApp, ${site.phone}` },
   },
   speaking: {
-    lead: "Train your team",
-    rest: "on AWS, Azure and AI",
-    cta: "Plan a training",
-    href: site.links.book,
+    lead: "Invite me",
+    rest: "to speak, train your team or join your event",
+    cta: "Invite me",
+    href: "#contact-speak", // opens the lead pop-up
     side: { mark: "whatsapp", href: wa("Hi Yatharth, I want to plan a training for my team."), label: `Chat on WhatsApp, ${site.phone}` },
   },
   free: {
@@ -84,6 +84,13 @@ export const stickyCtas: Record<string, StickyCtaConfig> = {
     href: kk("/playgrounds/playground-kubernetes-multi-cluster", "sticky-playground"),
     sponsored: true,
     side: { mark: "whatsapp", href: wa("Hi Yatharth, can you help me plan my Kubernetes prep?"), label: `Chat on WhatsApp, ${site.phone}` },
+  },
+  gallery: {
+    lead: "Want me at your event?",
+    rest: "Talks, workshops and hands-on sessions",
+    cta: "Invite me",
+    href: "#contact-speak",
+    side: { mark: "whatsapp", href: wa("Hi Yatharth, I saw your gallery and want to invite you to an event."), label: `Chat on WhatsApp, ${site.phone}` },
   },
   art: {
     lead: "More of my art",

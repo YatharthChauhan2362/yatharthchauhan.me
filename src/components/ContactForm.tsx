@@ -1,22 +1,39 @@
 "use client";
 
-/* "Send me a message": posts to /api/contact, which emails Yatharth through Resend. */
-import { useEffect, useRef, useState } from "react";
+/* "Send me a message": posts to /api/contact, which emails Yatharth through Resend.
+   Pages pass their own topics and copy. With `topicCopy`, the heading, line and placeholder
+   follow the picked topic (the lead pop-up uses this). A sent message is tracked as a
+   "Lead" event in Vercel Analytics with its topic and page. */
+import { useEffect, useId, useRef, useState } from "react";
+import { track } from "@vercel/analytics";
 import { AnimatePresence, motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { EASE } from "./motion";
 import { site } from "@/lib/site";
+import { DEFAULT_TOPICS, TOPIC_COPY, type Topic } from "@/lib/contact";
 
-const TOPICS = ["A project", "Training for my team", "Personal brand", "YouTube sponsorship", "Something else"];
 type State = "idle" | "sending" | "sent" | "error";
 
-export function ContactForm({ topic = "A project" }: { topic?: string }) {
+type Props = {
+  topic?: Topic;
+  topics?: Topic[];
+  title?: string;
+  line?: string;
+  placeholder?: string;
+  topicCopy?: boolean;
+  autoFocus?: boolean;
+  aside?: React.ReactNode; // extra content under the contact lines, left column
+};
+
+export function ContactForm({ topic, topics = DEFAULT_TOPICS, title = "Send me a message", line = "It goes straight to my inbox. I usually reply within two working days.", placeholder = "What do you have in mind?", topicCopy = false, autoFocus = false, aside }: Props) {
   const path = usePathname();
+  const id = useId(); // unique field ids, so two forms on one page never clash
   const started = useRef(0);
   useEffect(() => { started.current = Date.now(); }, []);
   const [state, setState] = useState<State>("idle");
   const [err, setErr] = useState("");
-  const [pick, setPick] = useState(topic);
+  const [pick, setPick] = useState<Topic>(topic ?? topics[0]);
+  const copy = topicCopy ? TOPIC_COPY[pick] : { title, line, placeholder };
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -32,6 +49,7 @@ export function ContactForm({ topic = "A project" }: { topic?: string }) {
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.error || "Something went wrong.");
       setState("sent");
+      track("Lead", { topic: pick, page: path });
     } catch (x) {
       setErr(x instanceof Error ? x.message : "Something went wrong.");
       setState("error");
@@ -51,25 +69,27 @@ export function ContactForm({ topic = "A project" }: { topic?: string }) {
         ) : (
           <motion.form key="form" onSubmit={submit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
             <div>
-              <h3 className="display text-[clamp(1.8rem,min(calc(3*var(--vw)),calc(4.8*var(--vh))),2.6rem)] leading-[1.02]">Send me a message</h3>
-              <p className="mt-3 max-w-xs text-[14px] leading-relaxed text-[var(--muted)]">It goes straight to my inbox. I usually reply within two working days.</p>
+              <h3 className="display text-[clamp(1.8rem,min(calc(3*var(--vw)),calc(4.8*var(--vh))),2.6rem)] leading-[1.02]">{copy.title}</h3>
+              <p className="mt-3 max-w-xs text-[14px] leading-relaxed text-[var(--muted)]">{copy.line}</p>
               <p className="mt-6 text-[13px] text-[var(--muted)]">Or email <a href={`mailto:${site.email}`} className="font-medium text-[#0b0b0b] underline decoration-black/20 underline-offset-4">{site.email}</a></p>
+              <p className="mt-2 text-[13px] text-[var(--muted)]">Or call <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="font-medium text-[#0b0b0b] underline decoration-black/20 underline-offset-4">{site.phone}</a> · <a href={`https://wa.me/${site.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="font-medium text-[#0b0b0b] underline decoration-black/20 underline-offset-4">WhatsApp</a></p>
+              {aside}
             </div>
             <div className="grid gap-2.5">
               <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="What is it about?">
-                {TOPICS.map((t) => (
+                {topics.map((t) => (
                   <button key={t} type="button" role="radio" aria-checked={pick === t} onClick={() => setPick(t)}
                     className={`rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors ${pick === t ? "bg-[#0b0b0b] text-white" : "bg-[var(--soft)] text-black/70 hover:bg-black/[0.07]"}`}>{t}</button>
                 ))}
               </div>
               <div className="grid gap-2.5 sm:grid-cols-2">
-                <label className="sr-only" htmlFor="cf-name">Your name</label>
-                <input id="cf-name" name="name" required maxLength={100} autoComplete="name" placeholder="Your name" className={field} />
-                <label className="sr-only" htmlFor="cf-email">Your email</label>
-                <input id="cf-email" name="email" type="email" required maxLength={200} autoComplete="email" placeholder="Your email" className={field} />
+                <label className="sr-only" htmlFor={`${id}-name`}>Your name</label>
+                <input id={`${id}-name`} autoFocus={autoFocus} name="name" required maxLength={100} autoComplete="name" placeholder="Your name" className={field} />
+                <label className="sr-only" htmlFor={`${id}-email`}>Your email</label>
+                <input id={`${id}-email`} name="email" type="email" required maxLength={200} autoComplete="email" placeholder="Your email" className={field} />
               </div>
-              <label className="sr-only" htmlFor="cf-message">Message</label>
-              <textarea id="cf-message" name="message" required minLength={10} maxLength={4000} rows={5} placeholder="What do you have in mind?" className={`${field} resize-none`} />
+              <label className="sr-only" htmlFor={`${id}-message`}>Message</label>
+              <textarea id={`${id}-message`} name="message" required minLength={10} maxLength={4000} rows={5} placeholder={copy.placeholder} className={`${field} resize-none`} />
               {/* honeypot: hidden from people, bots fill it */}
               <input name="company" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">

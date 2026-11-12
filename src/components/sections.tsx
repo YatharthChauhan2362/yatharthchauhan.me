@@ -14,16 +14,18 @@ import { Mark } from "./Logo";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { StickyCta } from "./StickyCta";
+import { LeadModal } from "./LeadModal";
 import { site, testimonials } from "@/lib/site";
 
 /* ---------- shell ---------- */
 export function Shell({ world = "home", children }: { world?: string; children: ReactNode }) {
   return (
-    <div data-world={world} className="relative min-h-[calc(100*var(--vh))] overflow-x-clip pb-20 md:pb-24 bg-[var(--bg)] text-[var(--ink)]">
+    <div data-world={world} className="relative min-h-[calc(100*var(--vh))] overflow-x-clip bg-[var(--bg)] text-[var(--ink)]">
       <Nav />
       <main className="relative z-10">{children}</main>
       <Footer />
       <StickyCta world={world} />
+      <LeadModal world={world} />
     </div>
   );
 }
@@ -146,7 +148,7 @@ export function ServiceStack({ items }: { items: Service[] }) {
       {items.map((s, i) => (
         <div key={s.title} className={i ? "border-t border-black/[0.06]" : ""}>
           <button onClick={() => setOpen(i)} onMouseEnter={() => setOpen(i)} className="flex w-full items-center gap-3 px-6 py-5 text-left">
-            {s.mark ? <Mark name={s.mark} size={18} mono /> : <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />}
+            {s.mark ? <Mark name={s.mark} size={18} /> : <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />}
             <span className="flex-1 text-[19px] font-medium tracking-tight">{s.title}</span>
             <span className="flex gap-1">
               {items.map((_, k) => (

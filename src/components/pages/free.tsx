@@ -196,7 +196,7 @@ export function FreeThisWeek() {
         </In>
         <p className="mx-auto mt-6 max-w-2xl text-center text-[12px] leading-relaxed text-[var(--muted)]">
           I don&apos;t sell or resell vouchers. Offers change quickly, so the official page always wins. Spotted one that ended or a new one?{" "}
-          <a href={`mailto:${site.email}`} className="underline underline-offset-4">Tell me</a>.
+          <a href="#contact-other" className="underline underline-offset-4">Tell me</a>.
         </p>
       </section>
     </>

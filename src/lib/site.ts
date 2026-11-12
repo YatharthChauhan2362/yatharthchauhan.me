@@ -74,6 +74,8 @@ export const stats = {
   claudeCerts: 4,
   yatriCertified: 10000, // Yatri Cloud site claim
   communities: 17,
+  learners: "1M+", // given by Yatharth, 2026-11-12: learners across cloud, AI, DevOps and startup sessions
+  stages: 250, // given by Yatharth, 2026-11-12: talks, workshops and training sessions
 };
 
 export const ventures = [

@@ -173,8 +173,8 @@ export function Premiere() {
               <span className="display block text-[clamp(3.2rem,min(calc(6*var(--vw)),calc(9.6*var(--vh))),4.6rem)]">{fmt(yt.subs)}</span>
               <span className="mt-1 block text-[13px] text-[var(--muted)]">subscribers</span>
             </span>
-            <motion.span className="absolute inset-x-0 bottom-0 h-[66%]" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1.2, ease: EASE, delay: 0.3 }}>
-              <Image src="/img/yatharth-cutout.png" alt="Yatharth Chauhan" fill priority sizes="(min-width: 1024px) 340px, 90vw" className="object-contain object-bottom" />
+            <motion.span className="absolute inset-x-0 bottom-0 h-[66%] [mask-image:linear-gradient(to_bottom,transparent,#000_30%)]" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1.2, ease: EASE, delay: 0.3 }}>
+              <Image src="/img/gallery/yt-500k.jpg" alt="Yatharth at his YouTube desk, Yatri Cloud at 5,00,000 views on screen" fill priority sizes="(min-width: 1024px) 340px, 90vw" className="object-cover object-[70%_50%]" />
             </motion.span>
             <span className="relative mt-auto flex items-center justify-between rounded-full bg-[var(--ink)] py-1.5 pl-5 pr-1.5 text-[13px] font-medium text-white shadow-xl">
               Subscribe on YouTube
@@ -423,7 +423,7 @@ export function Sponsor() {
               <span className="display break-words text-[clamp(1.3rem,min(calc(5.4*var(--vw)),calc(8.64*var(--vh))),4.8rem)] underline decoration-black/15 decoration-2 underline-offset-[0.18em] transition-colors group-hover:decoration-[var(--accent)]">contact@yatharthchauhan.me</span>
             </a>
             <div className="mt-8 flex flex-wrap gap-2">
-              <a href={sponsor} className="rounded-full bg-[var(--ink)] px-5 py-3 text-[13px] font-medium text-white transition-transform hover:scale-[1.03]">Request the media kit</a>
+              <a href="#contact-youtube" className="rounded-full bg-[var(--ink)] px-5 py-3 text-[13px] font-medium text-white transition-transform hover:scale-[1.03]">Request the media kit</a>
               <a href={sub} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[13px] font-medium ring-1 ring-black/10 transition-colors hover:bg-[var(--soft)]">
                 <Mark name="youtube" size={16} /> Subscribe
               </a>
