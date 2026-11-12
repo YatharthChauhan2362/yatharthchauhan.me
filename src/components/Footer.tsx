@@ -142,6 +142,7 @@ export function Footer() {
               <li><Link href="/free-certifications" className="text-black/70 transition-colors hover:text-black">Free this week</Link></li>
               <li><Link href="/gallery" className="text-black/70 transition-colors hover:text-black">Gallery</Link></li>
               <li><Link href="/art" className="text-black/70 transition-colors hover:text-black">Art</Link></li>
+              <li><Link href="/privacy" className="text-black/70 transition-colors hover:text-black">Privacy</Link></li>
               <li><Link href="/tools" className="text-black/70 transition-colors hover:text-black">How I&apos;d prepare</Link></li>
             </ul>
           </div>

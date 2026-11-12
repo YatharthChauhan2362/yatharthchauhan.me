@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
+import { PRIVACY_VERSION } from "@/lib/privacy";
 
 export function Subscribe({ tone = "light", compact = false }: { tone?: "light" | "dark"; compact?: boolean }) {
   const path = usePathname();
@@ -21,7 +22,7 @@ export function Subscribe({ tone = "light", compact = false }: { tone?: "light" 
       const r = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: f.get("email"), company: f.get("company"), page: path, startedAt: started.current }),
+        body: JSON.stringify({ email: f.get("email"), company: f.get("company"), consent: f.get("consent") === "yes", consentVersion: PRIVACY_VERSION, page: path, startedAt: started.current }),
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.error || "Something went wrong.");
@@ -46,7 +47,11 @@ export function Subscribe({ tone = "light", compact = false }: { tone?: "light" 
           {state === "sending" ? "Joining…" : "Join free"}
         </button>
       </div>
-      <p className={`mt-2.5 px-2 text-[12px] ${state === "error" ? "text-[#e5484d]" : dark ? "text-white/60" : "text-[var(--muted)]"}`} role="status">
+      <label className={`mt-2.5 flex items-start gap-2 px-2 text-[12px] leading-snug ${dark ? "text-white/70" : "text-[var(--muted)]"}`}>
+        <input type="checkbox" name="consent" value="yes" required className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-current" />
+        <span>Send me the weekly email. I can unsubscribe anytime. <a href="/privacy" target="_blank" className="underline underline-offset-2">Privacy notice</a></span>
+      </label>
+      <p className={`mt-1.5 px-2 text-[12px] ${state === "error" ? "text-[#e5484d]" : dark ? "text-white/60" : "text-[var(--muted)]"}`} role="status">
         {state === "error" ? msg : <>Every Sunday. Free vouchers, credits and deadlines. Unsubscribe anytime, or use <a href={site.links.whatsapp} target="_blank" rel="noreferrer" className="underline underline-offset-2">WhatsApp</a>.</>}
       </p>
     </form>

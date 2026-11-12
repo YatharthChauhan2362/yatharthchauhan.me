@@ -100,7 +100,12 @@ export function Nav() {
       <div className="pointer-events-none fixed inset-x-0 top-5 z-50 flex justify-center px-4">
         <motion.nav initial={false} animate={{ borderRadius: open ? 28 : 22 }} transition={SPRING} className="pointer-events-auto overflow-hidden bg-white/70 text-[#0b0b0b] shadow-[0_12px_40px_-12px_rgba(0,0,0,0.25)] ring-1 ring-white/80 backdrop-blur-xl backdrop-saturate-150 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.9),0_12px_40px_-12px_rgba(0,0,0,0.25)]">
           <motion.div ref={headRef} initial={false} animate={{ padding: open ? "16px 16px 8px 16px" : "6px 6px 6px 6px" }} transition={SPRING} className="flex items-center justify-between gap-6">
-            <Link href="/" onClick={() => setOpen(false)} className="display flex items-center gap-2 pr-1 text-[17px] tracking-tight" aria-label="Home">
+            <Link href="/" aria-label="Home" className="display flex items-center gap-2 pr-1 text-[17px] tracking-tight"
+              onClick={(e) => {
+                setOpen(false);
+                /* already home: a link to the same page does nothing, so go back to the top */
+                if (path === "/") { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+              }}>
               <BrandMark size={30} ring="dark" />
               <RoleName />
             </Link>

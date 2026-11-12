@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import { EASE } from "./motion";
 import { site } from "@/lib/site";
 import { DEFAULT_TOPICS, TOPIC_COPY, type Topic } from "@/lib/contact";
+import { PRIVACY_VERSION } from "@/lib/privacy";
 
 type State = "idle" | "sending" | "sent" | "error";
 
@@ -44,7 +45,7 @@ export function ContactForm({ topic, topics = DEFAULT_TOPICS, title = "Send me a
       const r = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(f), topic: pick, page: path, startedAt: started.current }),
+        body: JSON.stringify({ ...Object.fromEntries(f), consent: f.get("consent") === "yes", consentVersion: PRIVACY_VERSION, topic: pick, page: path, startedAt: started.current }),
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.error || "Something went wrong.");
@@ -90,6 +91,11 @@ export function ContactForm({ topic, topics = DEFAULT_TOPICS, title = "Send me a
               </div>
               <label className="sr-only" htmlFor={`${id}-message`}>Message</label>
               <textarea id={`${id}-message`} name="message" required minLength={10} maxLength={4000} rows={5} placeholder={copy.placeholder} className={`${field} resize-none`} />
+              {/* DPDP consent: unticked by default, required, says what and why, links the notice */}
+              <label className="flex items-start gap-2.5 text-[12px] leading-snug text-[var(--muted)]">
+                <input type="checkbox" name="consent" value="yes" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#0b0b0b]" />
+                <span>I agree that Yatharth may use my name, email and message to reply to me, as set out in the <a href="/privacy" target="_blank" className="underline underline-offset-2">privacy notice</a>. I can withdraw this anytime.</span>
+              </label>
               {/* honeypot: hidden from people, bots fill it */}
               <input name="company" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">

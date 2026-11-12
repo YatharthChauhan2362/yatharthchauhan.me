@@ -57,7 +57,7 @@ const header = (title: string, sub: string) => `
 const button = (href: string, label: string, dark = true) =>
   `<a href="${href}" style="display:inline-block;padding:13px 22px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;${dark ? `background:${INK};color:#ffffff` : `background:${SOFT};color:${INK}`}">${label}</a>`;
 
-export type Msg = { name: string; email: string; topic: string; message: string; page: string };
+export type Msg = { name: string; email: string; topic: string; message: string; page: string; consent?: string }; // consent: privacy notice version agreed to
 
 export function ownerEmail(m: Msg) {
   const when = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
@@ -78,7 +78,7 @@ ${header("New message from your website", `${esc(m.name)} wrote to you about <b 
 <span style="color:${MUTED}">Sent</span>&nbsp;&nbsp;${esc(when)} IST
 </td></tr></table></td></tr>
 <tr><td style="padding:24px 32px 32px">${button(reply, `Reply to ${first}`)}</td></tr>`);
-  const text = `New message from your website\n\n${m.message}\n\n---\nName: ${m.name}\nEmail: ${m.email}\nTopic: ${m.topic}\nPage: ${m.page || "/"}\nSent: ${when} IST`;
+  const text = `New message from your website\n\n${m.message}\n\n---\nName: ${m.name}\nEmail: ${m.email}\nTopic: ${m.topic}\nPage: ${m.page || "/"}\nSent: ${when} IST\nConsent: given under privacy notice ${m.consent ?? "unknown"}`;
   return { subject: `${m.topic}: ${m.name}`, html, text };
 }
 

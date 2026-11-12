@@ -52,6 +52,9 @@ export async function POST(req: Request) {
   const rawPage = clean(data.page, 100);
   const page = /^\/[a-z0-9\-/]*$/i.test(rawPage) ? rawPage : "/";
   if (!name || !EMAIL.test(email) || message.length < 10) return json({ error: "Please add your name, a valid email and a short message." }, 400);
+  // DPDP Act 2023 s.6: process only with consent given by a clear affirmative action
+  if (data.consent !== true) return json({ error: "Please tick the consent box so I can reply to you." }, 400);
+  const consentVersion = typeof data.consentVersion === "string" ? data.consentVersion.slice(0, 20) : "unknown";
 
   const key = process.env.RESEND_API_KEY;
   if (!key) return json({ error: `Email isn't set up yet. Please write to ${site.email} instead.` }, 503);
@@ -65,7 +68,7 @@ export async function POST(req: Request) {
       body: JSON.stringify(body),
     });
 
-  const own = ownerEmail({ name, email, topic, message, page });
+  const own = ownerEmail({ name, email, topic, message, page, consent: consentVersion });
   const res = await send({ from, to: [to], reply_to: email, subject: own.subject, html: own.html, text: own.text });
   if (!res.ok) {
     console.error("resend failed", res.status, (await res.text()).slice(0, 300));
