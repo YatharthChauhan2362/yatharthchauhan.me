@@ -414,8 +414,9 @@ export function MockupScene() {
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-1.5">
             {brands.map((x, i) => (
-              <button key={x.slug} type="button" onClick={() => setK(i)} aria-label={`Show ${x.name}`} aria-current={i === k}
-                className={`h-2 rounded-full transition-all duration-500 ${i === k ? "w-10" : "w-2 opacity-40"}`} style={{ background: onColor(b.theme.soft === b.theme.bg ? b.theme.accent : b.theme.soft) }} />
+              <button key={x.slug} type="button" onClick={() => setK(i)} aria-label={`Show ${x.name}`} aria-current={i === k} className="grid h-8 place-items-center px-1">
+                <span className={`block h-2 rounded-full transition-all duration-500 ${i === k ? "w-10" : "w-2 opacity-40"}`} style={{ background: onColor(b.theme.soft === b.theme.bg ? b.theme.accent : b.theme.soft) }} />
+              </button>
             ))}
           </div>
           <Arrows label="brand" color={onColor(b.theme.soft === b.theme.bg ? b.theme.accent : b.theme.soft)}

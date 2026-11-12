@@ -322,7 +322,9 @@ export function Deck() {
           <div className="flex items-center gap-1.5">
             {SLIDES.map((x, i) => (
               <button key={x.title} type="button" onClick={() => go(i)} aria-label={`Show ${x.title}`} aria-current={i === cur}
-                className={`h-1.5 rounded-full transition-all duration-500 ${i === cur ? "w-8 bg-black" : "w-1.5 bg-black/20 hover:bg-black/40"}`} />
+                className="group/dot grid h-8 place-items-center px-1">
+                <span className={`block h-1.5 rounded-full transition-all duration-500 ${i === cur ? "w-8 bg-black" : "w-1.5 bg-black/20 group-hover/dot:bg-black/40"}`} />
+              </button>
             ))}
           </div>
         </div>

@@ -88,16 +88,17 @@ export function Nav() {
             { n: "x", h: site.links.x },
             { n: "github", h: site.links.github },
           ].map((s) => (
-            <a key={s.n} href={s.h} target="_blank" rel="noreferrer" aria-label={s.n} className="grid h-7 w-7 place-items-center rounded-full border border-black/15 transition-colors hover:bg-white">
-              <Mark name={s.n} size={12} mono />
+            <a key={s.n} href={s.h} target="_blank" rel="noreferrer" aria-label={s.n} className="mark-host grid h-10 w-10 place-items-center rounded-full border border-black/15 transition-colors hover:bg-white">
+              <Mark name={s.n} size={17} mono />
             </a>
           ))}
         </div>
       </div>
 
       {/* floating dark pill */}
-      <div className="fixed inset-x-0 top-5 z-50 flex justify-center px-4">
-        <motion.nav initial={false} animate={{ borderRadius: open ? 28 : 22 }} transition={SPRING} className="overflow-hidden bg-white/70 text-[#0b0b0b] shadow-[0_12px_40px_-12px_rgba(0,0,0,0.25)] ring-1 ring-white/80 backdrop-blur-xl backdrop-saturate-150 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.9),0_12px_40px_-12px_rgba(0,0,0,0.25)]">
+      {/* full-width strip only centres the pill; it must not block clicks on the page under it */}
+      <div className="pointer-events-none fixed inset-x-0 top-5 z-50 flex justify-center px-4">
+        <motion.nav initial={false} animate={{ borderRadius: open ? 28 : 22 }} transition={SPRING} className="pointer-events-auto overflow-hidden bg-white/70 text-[#0b0b0b] shadow-[0_12px_40px_-12px_rgba(0,0,0,0.25)] ring-1 ring-white/80 backdrop-blur-xl backdrop-saturate-150 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.9),0_12px_40px_-12px_rgba(0,0,0,0.25)]">
           <motion.div ref={headRef} initial={false} animate={{ padding: open ? "16px 16px 8px 16px" : "6px 6px 6px 6px" }} transition={SPRING} className="flex items-center justify-between gap-6">
             <Link href="/" onClick={() => setOpen(false)} className="display flex items-center gap-2 pr-1 text-[17px] tracking-tight" aria-label="Home">
               <BrandMark size={30} ring="dark" />

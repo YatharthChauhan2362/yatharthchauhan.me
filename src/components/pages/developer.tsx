@@ -246,7 +246,7 @@ function Terminal({ reduce }: { reduce: boolean | null }) {
       <div className="flex gap-1.5 overflow-x-auto border-t border-white/[0.07] px-3 py-2.5">
         {Object.keys(JUMPS).map((c) => (
           <button key={c} onClick={(e) => { e.stopPropagation(); stopIntro(); run(c); }}
-            className={`shrink-0 rounded-md px-2.5 py-1 text-[11px] text-white/70 ring-1 ring-white/[0.1] transition-colors hover:bg-[#0f9d63] hover:text-white hover:ring-[#0f9d63] ${MONO}`}>
+            className={`shrink-0 rounded-md px-3 py-1.5 text-[12px] text-white/70 ring-1 ring-white/[0.1] transition-colors hover:bg-[#0f9d63] hover:text-white hover:ring-[#0f9d63] ${MONO}`}>
             {c}
           </button>
         ))}
