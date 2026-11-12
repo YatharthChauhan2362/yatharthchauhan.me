@@ -18,7 +18,7 @@ import type { YTVideo } from "@/lib/yt";
 import { site, stats } from "@/lib/site";
 import { monthly, countries, ageGroups, devices, traffic } from "@/lib/youtube";
 
-const RED = "#ff0033";
+const ACCENT = "#2b6bff";
 const sub = site.links.subscribe;
 const sponsor = "mailto:contact@yatharthchauhan.me?subject=YouTube%20sponsorship";
 const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
@@ -266,7 +266,7 @@ function Ring({ p }: { p: number }) {
   return (
     <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" aria-hidden>
       <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(0,0,0,0.06)" strokeWidth="14" />
-      <motion.circle cx="60" cy="60" r="50" fill="none" stroke={RED} strokeWidth="14" strokeLinecap="round"
+      <motion.circle cx="60" cy="60" r="50" fill="none" stroke={ACCENT} strokeWidth="14" strokeLinecap="round"
         initial={{ pathLength: 0 }} whileInView={{ pathLength: pct(p / 100) }} viewport={{ once: true }} transition={{ duration: 1.6, ease: EASE }} />
     </svg>
   );

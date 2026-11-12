@@ -671,7 +671,7 @@ function YouTubeBars() {
   return (
     <div ref={ref} className="flex h-24 items-end gap-[3px]" aria-label="New YouTube subscribers each month for the last 12 months">
       {ytMonthly.slice(-12).map((m, i) => (
-        <motion.span key={m.m} className="w-full origin-bottom rounded-[3px] bg-[#ff0033]" style={{ height: `${Math.max(6, (m.subs / max) * 100)}%`, opacity: m.subs === max ? 1 : 0.35 }}
+        <motion.span key={m.m} className="w-full origin-bottom rounded-[3px] bg-[#2b6bff]" style={{ height: `${Math.max(6, (m.subs / max) * 100)}%`, opacity: m.subs === max ? 1 : 0.35 }}
           initial={{ scaleY: 0 }} animate={{ scaleY: on ? 1 : 0 }} transition={{ duration: 0.7, delay: i * 0.04, ease: EASE }} />
       ))}
     </div>

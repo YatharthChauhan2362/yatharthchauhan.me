@@ -29,7 +29,7 @@
     --svh: calc(1svh / 0.8);
   }
 }
-[data-world="youtube"] { --accent: #ff0033; }
+[data-world="youtube"] { --accent: #2b6bff; } /* blue charts, decided 2026-11-12 (was YouTube red) */
 [data-world="business"] { --accent: #1f4bff; }
 [data-world="brand"] { --accent: #e0428f; }
 [data-world="developer"] { --accent: #0f9d63; }
