@@ -11,6 +11,7 @@ import { EASE } from "../motion";
 import { Mark } from "../Logo";
 import { In } from "../sections";
 import { site } from "@/lib/site";
+import { Subscribe } from "../Subscribe";
 import { freeItems, FREE_UPDATED, type FreeItem, type FreeKind } from "@/lib/free";
 
 const KINDS: ("All" | FreeKind)[] = ["All", "Voucher", "Credits", "Students", "Hackathon"];
@@ -29,63 +30,103 @@ function useNow() {
   return now;
 }
 
-const Arrow = () => <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
 
-function Deadline({ item, now }: { item: FreeItem; now: number | null }) {
-  if (!item.deadline) return <span className="rounded-full bg-[var(--soft)] px-3 py-1 text-[12px] font-medium">Ongoing</span>;
+function DeadlineText({ item, now }: { item: FreeItem; now: number | null }) {
+  if (!item.deadline) return <span className="text-[var(--muted)]">Ongoing</span>;
   const d = now === null ? null : daysLeft(item.deadline, now);
   const urgent = d !== null && d <= 3;
   return (
-    <span className={`rounded-full px-3 py-1 text-[12px] font-medium tabular-nums ${urgent ? "bg-[var(--accent)] text-white" : "bg-[var(--soft)]"}`}>
+    <span className={`tabular-nums ${urgent ? "font-semibold text-[var(--accent)]" : "text-[#0b0b0b]"}`}>
       {d === null ? `Ends ${fmtDate(item.deadline)}` : d <= 0 ? "Ends today" : d === 1 ? "Ends tomorrow" : `${d} days left`}
     </span>
   );
 }
 
-function Ticket({ item, now, i }: { item: FreeItem; now: number | null; i: number }) {
+/* A coupon: tear-off stub with the value, then the offer. Steps open on demand. */
+function Coupon({ item, now, i }: { item: FreeItem; now: number | null; i: number }) {
+  const [open, setOpen] = useState(false);
   return (
-    <motion.article layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.5, ease: EASE, delay: Math.min(i, 6) * 0.05 }}
-      className="mark-host group relative overflow-hidden rounded-[28px] bg-white ring-1 ring-black/[0.06]">
-      <div className="grid gap-6 p-6 md:grid-cols-[1fr_auto] md:p-8">
-        <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[var(--soft)]"><Mark name={item.mark} size={22} /></span>
-            <span className="text-[13px] text-[var(--muted)]">{item.vendor} · {item.kind}</span>
-            <Deadline item={item} now={now} />
-          </div>
-          <h2 className="display mt-5 text-[clamp(1.6rem,min(calc(2.6*var(--vw)),calc(4.16*var(--vh))),2.2rem)] leading-[1.05]">{item.title}</h2>
-          <p className="mt-2 text-[17px] font-medium text-[var(--accent)]">{item.value}</p>
-          <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-[var(--muted)]">{item.who}</p>
-        </div>
-        <div className="flex flex-row gap-6 text-[12px] text-[var(--muted)] md:flex-col md:items-end md:text-right">
-          <p><span className="block text-[11px]">India</span><span className="font-medium text-[#0b0b0b]">{item.india}</span></p>
-          {item.deadline && <p><span className="block text-[11px]">Deadline</span><span className="font-medium text-[#0b0b0b]">{fmtDate(item.deadline)}</span></p>}
-          <p><span className="block text-[11px]">Checked</span><span className="font-medium text-[#0b0b0b]">{fmtDate(item.checked)}</span></p>
-        </div>
+    <motion.article layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }}
+      transition={{ duration: 0.45, ease: EASE, delay: Math.min(i, 6) * 0.05 }}
+      className="mark-host group relative grid overflow-hidden rounded-[22px] bg-white ring-1 ring-black/[0.06] sm:grid-cols-[190px_1fr]">
+      {/* stub */}
+      <div className="relative flex items-center gap-4 bg-[var(--soft)] px-6 py-5 sm:flex-col sm:items-start sm:justify-center sm:gap-1 sm:py-8">
+        <p className="display text-[44px] leading-none tracking-tight transition-colors duration-500 group-hover:text-[var(--accent)] sm:text-[52px]">{item.stub}</p>
+        <p className="text-[12px] leading-snug text-[var(--muted)]">{item.stubLabel}</p>
+        {/* perforation: notches + dashed edge */}
+        <span aria-hidden className="absolute -bottom-3 -right-3 hidden h-6 w-6 rounded-full bg-[var(--bg)] sm:block" />
+        <span aria-hidden className="absolute -right-3 -top-3 hidden h-6 w-6 rounded-full bg-[var(--bg)] sm:block" />
+        <span aria-hidden className="absolute inset-y-4 right-0 hidden border-r-2 border-dashed border-black/10 sm:block" />
       </div>
-      {/* perforation */}
-      <div className="relative h-0">
-        <span className="absolute -left-3 -top-3 h-6 w-6 rounded-full bg-[var(--bg)]" />
-        <span className="absolute -right-3 -top-3 h-6 w-6 rounded-full bg-[var(--bg)]" />
-        <span className="absolute inset-x-6 top-0 border-t-2 border-dashed border-black/10" />
-      </div>
-      <div className="grid gap-5 p-6 md:grid-cols-[1fr_auto] md:items-end md:p-8">
-        <ol className="space-y-2">
-          {item.steps.map((s, k) => (
-            <li key={k} className="flex gap-3 text-[14px] leading-snug">
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--soft)] text-[11px] font-semibold tabular-nums">{k + 1}</span>{s}
-            </li>
-          ))}
-          {item.note && <li className="pl-9 text-[13px] text-[var(--muted)]">{item.note}</li>}
-        </ol>
-        <a href={item.link} target="_blank" rel="noreferrer"
-          className="inline-flex items-center justify-between gap-4 rounded-full bg-[#0b0b0b] py-3 pl-5 pr-2 text-[13px] font-medium text-white">
-          {item.linkLabel}
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--accent)] transition-transform duration-300 group-hover:-rotate-45"><Arrow /></span>
-        </a>
+      <div className="px-6 py-5 sm:py-6">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
+          <span className="flex items-center gap-2 text-[var(--muted)]"><Mark name={item.mark} size={16} /> {item.vendor}</span>
+          <span className="text-black/15">/</span>
+          <DeadlineText item={item} now={now} />
+          {item.india === "Yes" && <><span className="text-black/15">/</span><span className="text-[var(--muted)]">Open in India</span></>}
+        </div>
+        <h2 className="mt-2 text-[22px] font-semibold leading-tight tracking-tight">{item.title}</h2>
+        <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--muted)]">{item.who}</p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] font-medium">
+          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex items-center gap-2">
+            How to claim
+            <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.25 }} className="text-[18px] leading-none text-[var(--accent)]" aria-hidden>+</motion.span>
+          </button>
+          <a href={item.link} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[var(--accent)]">
+            {item.linkLabel} <span className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden>↗</span>
+          </a>
+          <span className="text-[12px] font-normal text-[var(--muted)]">Checked {fmtDate(item.checked)}</span>
+        </div>
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.ol initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }} className="overflow-hidden">
+              <div className="space-y-2 pt-4">
+                {item.steps.map((st, k) => (
+                  <li key={k} className="flex gap-3 text-[14px] leading-snug"><span className="w-4 shrink-0 tabular-nums text-[var(--accent)]">{k + 1}</span>{st}</li>
+                ))}
+                {item.note && <li className="pl-7 text-[13px] text-[var(--muted)]">{item.note}</li>}
+              </div>
+            </motion.ol>
+          )}
+        </AnimatePresence>
       </div>
     </motion.article>
+  );
+}
+
+/* Next 30 days on one line: today on the left, each deadline as its logo on its day. */
+const SPAN = 30;
+function Timeline({ items, now }: { items: FreeItem[]; now: number | null }) {
+  const dated = items.filter((x) => x.deadline);
+  const ongoing = items.filter((x) => !x.deadline);
+  return (
+    <div className="w-full">
+      <div className="relative h-[120px]">
+        <div className="absolute inset-x-0 top-[78px] h-px bg-black/15" />
+        <motion.div className="absolute left-0 top-[78px] h-px origin-left bg-[var(--accent)]" style={{ width: "100%" }}
+          initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.4, ease: EASE, delay: 0.4 }} />
+        <span className="absolute left-0 top-[72px] h-3 w-3 rounded-full bg-[var(--accent)]" />
+        <span className="absolute left-0 top-[92px] text-[11px] font-medium">Today</span>
+        <span className="absolute right-0 top-[92px] text-[11px] text-[var(--muted)]">+{SPAN} days</span>
+        {now !== null && dated.map((x, i) => {
+          const d = Math.max(0, Math.min(SPAN, daysLeft(x.deadline, now) ?? 0));
+          return (
+            <motion.div key={x.id} className="mark-host absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: `${(d / SPAN) * 100}%` }}
+              initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 + i * 0.12, type: "spring", stiffness: 260, damping: 18 }}>
+              <span className="whitespace-nowrap text-[11px] font-semibold tabular-nums">{d <= 0 ? "today" : `${d}d`}</span>
+              <span className="mt-1.5 grid h-10 w-10 place-items-center rounded-full bg-white shadow-[0_8px_20px_-10px_rgba(0,0,0,0.35)] ring-1 ring-black/[0.06]" title={x.title}><Mark name={x.mark} size={18} /></span>
+              <span className="h-[14px] w-px bg-black/25" />
+            </motion.div>
+          );
+        })}
+      </div>
+      {ongoing.length > 0 && (
+        <p className="mark-host mt-3 flex flex-wrap items-center gap-2 text-[13px] text-[var(--muted)]">
+          Always on:
+          {ongoing.map((x) => <span key={x.id} className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[12px] text-[#0b0b0b] ring-1 ring-black/[0.06]"><Mark name={x.mark} size={13} />{x.vendor}</span>)}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -120,21 +161,11 @@ export function FreeThisWeek() {
             <p className="mt-4 text-[13px] text-[var(--muted)]">Updated {fmtDate(FREE_UPDATED)} · {live.length} offers</p>
           </div>
           <In delay={0.2}>
-            <div className="rounded-[28px] bg-[#0b0b0b] p-7 text-white">
-              <p className="text-[13px] text-white/60">Next deadline</p>
-              {next ? (
-                <>
-                  <p className="display mt-3 text-[clamp(2.4rem,min(calc(4.4*var(--vw)),calc(7*var(--vh))),3.8rem)] leading-none tabular-nums text-[var(--accent)]">
-                    {nextDays === null ? fmtDate(next.deadline!) : nextDays <= 0 ? "Today" : nextDays === 1 ? "1 day" : `${nextDays} days`}
-                  </p>
-                  <p className="mt-3 text-[15px] font-medium">{next.title}</p>
-                  <p className="mt-1 text-[13px] text-white/60">{next.vendor} · ends {fmtDate(next.deadline!)}</p>
-                </>
-              ) : <p className="mt-3 text-[15px]">No deadlines this week. Ongoing offers below.</p>}
-              <a href={site.links.whatsapp} target="_blank" rel="noreferrer" className="mt-6 flex items-center justify-between rounded-full bg-white py-2.5 pl-5 pr-2 text-[13px] font-medium text-black">
-                Get new ones first on WhatsApp
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--accent)] text-white"><Arrow /></span>
-              </a>
+            <div>
+              <p className="mb-2 text-[13px] text-[var(--muted)]">
+                {next && nextDays !== null ? <>Next one closes in <span className="font-semibold text-[#0b0b0b]">{nextDays <= 0 ? "less than a day" : nextDays === 1 ? "1 day" : `${nextDays} days`}</span>: {next.title}</> : "Deadlines in the next 30 days"}
+              </p>
+              <Timeline items={live} now={now} />
             </div>
           </In>
         </div>
@@ -154,9 +185,9 @@ export function FreeThisWeek() {
             );
           })}
         </div>
-        <motion.div layout className="grid gap-3">
+        <motion.div layout className="grid gap-2.5">
           <AnimatePresence mode="popLayout">
-            {shown.map((x, i) => <Ticket key={x.id} item={x} now={now} i={i} />)}
+            {shown.map((x, i) => <Coupon key={x.id} item={x} now={now} i={i} />)}
           </AnimatePresence>
         </motion.div>
       </section>
@@ -165,8 +196,9 @@ export function FreeThisWeek() {
         <In>
           <div className="grid gap-6 rounded-[32px] bg-[var(--accent)] p-8 text-white md:grid-cols-[1.2fr_1fr] md:items-center md:p-12">
             <div>
-              <h2 className="display text-[clamp(2rem,min(calc(3.6*var(--vw)),calc(5.76*var(--vh))),3.2rem)] leading-[1]">Free stuff goes fast</h2>
-              <p className="mt-4 max-w-md text-[15px] text-white/85">New vouchers and credits land on my WhatsApp channel and YouTube first, usually the day they open.</p>
+              <h2 className="display text-[clamp(2rem,min(calc(3.6*var(--vw)),calc(5.76*var(--vh))),3.2rem)] leading-[1]">Get this list every Sunday</h2>
+              <p className="mt-4 max-w-md text-[15px] text-white/85">Free Certs This Week: new vouchers, credits and deadlines in your inbox. Free stuff goes fast, so the WhatsApp channel gets them the day they open.</p>
+              <div className="mt-6 max-w-md"><Subscribe tone="dark" /></div>
             </div>
             <div className="flex flex-wrap gap-2 md:justify-end">
               <a href={site.links.whatsapp} target="_blank" rel="noreferrer" className="mark-host inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-3 text-[14px] font-medium text-black"><Mark name="whatsapp" size={16} />WhatsApp channel</a>

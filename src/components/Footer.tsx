@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useInView, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { site, worlds, ventures } from "@/lib/site";
 import { Newsletter, Arrow } from "./sections";
+import { Subscribe } from "./Subscribe";
 import { BrandMark } from "./Brand";
 import { Mark } from "./Logo";
 import { EASE, useScrollProgress } from "./motion";
@@ -120,8 +121,10 @@ export function Footer() {
                 <p className="text-[12px] text-black/45">Founder · AI engineer · Creator</p>
               </div>
             </div>
-            <p className="mt-10 text-[20px] font-medium leading-snug tracking-tight">Free vouchers and AI drops, once a week.</p>
-            <div className="mt-5 max-w-sm [&_a:first-child]:!bg-[#0b0b0b] [&_a:first-child]:!text-white [&_a]:!text-black [&_a]:!normal-case [&_a]:!text-[13px] [&_a]:!tracking-normal">
+            <p className="mt-10 text-[20px] font-medium leading-snug tracking-tight">Free Certs This Week</p>
+            <p className="mt-1 text-[13px] text-black/50">Free vouchers, credits and deadlines in your inbox every Sunday.</p>
+            <div className="mt-4 max-w-sm"><Subscribe compact /></div>
+            <div className="mt-4 max-w-sm [&_a:first-child]:!bg-[#0b0b0b] [&_a:first-child]:!text-white [&_a]:!text-black [&_a]:!normal-case [&_a]:!text-[13px] [&_a]:!tracking-normal">
               <Newsletter />
             </div>
           </div>
@@ -135,7 +138,7 @@ export function Footer() {
                   <Link href={w.href} className="text-black/70 transition-colors hover:text-black">{w.label}</Link>
                 </li>
               ))}
-              <li><Link href="/free" className="text-black/70 transition-colors hover:text-black">Free this week</Link></li>
+              <li><Link href="/free-certifications" className="text-black/70 transition-colors hover:text-black">Free this week</Link></li>
               <li><Link href="/art" className="text-black/70 transition-colors hover:text-black">Art</Link></li>
             </ul>
           </div>

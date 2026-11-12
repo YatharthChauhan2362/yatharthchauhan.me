@@ -9,14 +9,14 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = pageMeta(
   "Free certification vouchers and cloud credits this week",
   "Free Microsoft, GitHub, Azure and Google Cloud offers, certification vouchers and AI hackathon credits, each checked on the official page by Yatharth Chauhan. Updated weekly.",
-  "/free",
+  "/free-certifications",
 );
 
 const list = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "Free certification vouchers, cloud credits and AI perks",
-  url: `${site.url}/free`,
+  url: `${site.url}/free-certifications`,
   dateModified: FREE_UPDATED,
   author: { "@id": PERSON_ID },
   itemListElement: freeItems.map((x, i) => ({
@@ -38,7 +38,7 @@ const list = {
 export default function Free() {
   return (
     <Shell world="free">
-      <JsonLd data={[breadcrumb("Free this week", "/free"), list]} />
+      <JsonLd data={[breadcrumb("Free certifications this week", "/free-certifications"), list]} />
       <FreeThisWeek />
     </Shell>
   );

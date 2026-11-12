@@ -12,6 +12,8 @@ export type FreeItem = {
   mark: string; // Logo.tsx name
   kind: FreeKind;
   value: string; // the headline benefit, short
+  stub: string; // big number on the coupon stub
+  stubLabel: string; // what the number means
   who: string;
   india: "Yes" | "Check eligibility";
   deadline: string | null; // ISO date (inclusive, IST) or null = ongoing
@@ -32,6 +34,8 @@ export const freeItems: FreeItem[] = [
     mark: "microsoft",
     kind: "Voucher",
     value: "100% off AB-100, AB-900 or AB-620",
+    stub: "100%",
+    stubLabel: "off a Microsoft exam",
     who: "Winners of the Microsoft AI Agent Skills Sweepstakes (July 2026). Check your inbox and spam for an email from MindHub Pro by Pearson VUE.",
     india: "Yes",
     deadline: "2026-11-30",
@@ -47,6 +51,8 @@ export const freeItems: FreeItem[] = [
     mark: "unrealengine",
     kind: "Hackathon",
     value: "$25 Claude API credits, $30 fal, $50 Cursor and Grok Bot, Tripo, Meshy and more",
+    stub: "$25",
+    stubLabel: "Claude API credits + more",
     who: "Anyone 18+ with an Epic Games account who joins the jam and builds with Unreal Engine or UEFN. Grants up to $50,000 and a Best Student Project prize.",
     india: "Yes",
     deadline: "2026-11-15",
@@ -63,6 +69,8 @@ export const freeItems: FreeItem[] = [
     mark: "github",
     kind: "Students",
     value: "Copilot Student, no card needed",
+    stub: "Free",
+    stubLabel: "Copilot for students",
     who: "Verified students on GitHub Education. GitHub rechecks eligibility every month.",
     india: "Yes",
     deadline: null,
@@ -78,6 +86,8 @@ export const freeItems: FreeItem[] = [
     mark: "azure",
     kind: "Students",
     value: "$100 Azure credit for 12 months, no card",
+    stub: "$100",
+    stubLabel: "Azure credit",
     who: "Full-time university students. Renew every year while you're a student. One account per person.",
     india: "Yes",
     deadline: null,
@@ -93,6 +103,8 @@ export const freeItems: FreeItem[] = [
     mark: "gcp",
     kind: "Credits",
     value: "$300 credit for 90 days, plus an always-on free tier",
+    stub: "$300",
+    stubLabel: "Google Cloud credit",
     who: "New customers who never paid for Google Cloud, Maps Platform or Firebase. Not usable for Gemini API in AI Studio.",
     india: "Yes",
     deadline: null,

@@ -2,6 +2,7 @@ import { Shell, Sheet, Num, ServiceStack, WorkShowcase, StatTrio, LogoCards, FAQ
 import { StackCloud, WorldCards, ThumbGrid } from "@/components/home";
 import { Hero, Hello, IntroBento, Flow } from "@/components/hero";
 import { Connect, PassionBanner } from "@/components/connect";
+import { StartHere, NewsletterBand } from "@/components/StartHere";
 import type { Metadata } from "next";
 import { site, work } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
@@ -21,6 +22,7 @@ export default async function Home() {
     <Shell>
       <JsonLd data={[profilePage(), faqPage(HOME_FAQ)]} />
       <Hero />
+      <StartHere />
       <Hello />
       <IntroBento />
 
@@ -101,6 +103,8 @@ export default async function Home() {
 
       <PassionBanner />
       <Connect />
+
+      <NewsletterBand />
 
       {/* faq */}
       <section className="px-4 py-28">

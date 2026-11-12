@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/speaking", destination: "/training", permanent: true },
       { source: "/mentor", destination: "/training", permanent: true },
+      { source: "/free", destination: "/free-certifications", permanent: true },
     ];
   },
   partialPrefetching: true,
