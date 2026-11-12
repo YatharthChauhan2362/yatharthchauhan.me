@@ -33,6 +33,10 @@ export const site = {
     whatsappChat: "https://wa.me/919724823602?text=" + encodeURIComponent("Hi Yatharth, I saw your personal brand page and want to know more."),
     telegram: "https://t.me/yatricloud",
     certified: "https://certification.yatricloud.com",
+    /* Yatri Cloud offers (Diwali AWS offer script, output/video-scripts/diwali-aws-exam-offer.md) */
+    awsExamCall: "https://www.yatricloud.com/schedule/40min",
+    atsResume: "https://www.yatricloud.com/schedule/ats-resume",
+    reviews: "https://www.yatricloud.com/reviews",
   },
   /* mark = Logo.tsx name; stat only where a real number exists */
   socials: [

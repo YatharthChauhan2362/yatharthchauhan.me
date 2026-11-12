@@ -42,53 +42,41 @@ function DeadlineText({ item, now }: { item: FreeItem; now: number | null }) {
   );
 }
 
-/* A coupon: tear-off stub with the value, then the offer. Steps open on demand. */
+/* A coupon card: big logo, big value, title, deadline. Everything else opens on demand. */
 function Coupon({ item, now, i }: { item: FreeItem; now: number | null; i: number }) {
   const [open, setOpen] = useState(false);
   return (
     <motion.article layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.45, ease: EASE, delay: Math.min(i, 6) * 0.05 }}
-      className="mark-host group relative grid overflow-hidden rounded-[22px] bg-white ring-1 ring-black/[0.06] sm:grid-cols-[190px_1fr]">
-      {/* stub */}
-      <div className="relative flex items-center gap-4 bg-[var(--soft)] px-6 py-5 sm:flex-col sm:items-start sm:justify-center sm:gap-1 sm:py-8">
-        <p className="display text-[44px] leading-none tracking-tight transition-colors duration-500 group-hover:text-[var(--accent)] sm:text-[52px]">{item.stub}</p>
-        <p className="text-[12px] leading-snug text-[var(--muted)]">{item.stubLabel}</p>
-        {/* perforation: notches + dashed edge */}
-        <span aria-hidden className="absolute -bottom-3 -right-3 hidden h-6 w-6 rounded-full bg-[var(--bg)] sm:block" />
-        <span aria-hidden className="absolute -right-3 -top-3 hidden h-6 w-6 rounded-full bg-[var(--bg)] sm:block" />
-        <span aria-hidden className="absolute inset-y-4 right-0 hidden border-r-2 border-dashed border-black/10 sm:block" />
+      className="mark-host group flex flex-col rounded-[28px] bg-white p-7 ring-1 ring-black/[0.06] transition-shadow duration-500 hover:shadow-[0_30px_60px_-35px_rgba(0,0,0,0.3)]">
+      <div className="flex items-start justify-between gap-4">
+        <span className="grid h-16 w-16 place-items-center rounded-[20px] bg-[var(--soft)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105"><Mark name={item.mark} size={34} /></span>
+        <span className="pt-1 text-[13px]"><DeadlineText item={item} now={now} /></span>
       </div>
-      <div className="px-6 py-5 sm:py-6">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
-          <span className="flex items-center gap-2 text-[var(--muted)]"><Mark name={item.mark} size={16} /> {item.vendor}</span>
-          <span className="text-black/15">/</span>
-          <DeadlineText item={item} now={now} />
-          {item.india === "Yes" && <><span className="text-black/15">/</span><span className="text-[var(--muted)]">Open in India</span></>}
-        </div>
-        <h2 className="mt-2 text-[22px] font-semibold leading-tight tracking-tight">{item.title}</h2>
-        <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--muted)]">{item.who}</p>
-        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] font-medium">
-          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex items-center gap-2">
-            How to claim
-            <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.25 }} className="text-[18px] leading-none text-[var(--accent)]" aria-hidden>+</motion.span>
-          </button>
-          <a href={item.link} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[var(--accent)]">
-            {item.linkLabel} <span className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden>↗</span>
-          </a>
-          <span className="text-[12px] font-normal text-[var(--muted)]">Checked {fmtDate(item.checked)}</span>
-        </div>
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.ol initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }} className="overflow-hidden">
-              <div className="space-y-2 pt-4">
-                {item.steps.map((st, k) => (
-                  <li key={k} className="flex gap-3 text-[14px] leading-snug"><span className="w-4 shrink-0 tabular-nums text-[var(--accent)]">{k + 1}</span>{st}</li>
-                ))}
-                {item.note && <li className="pl-7 text-[13px] text-[var(--muted)]">{item.note}</li>}
-              </div>
-            </motion.ol>
-          )}
-        </AnimatePresence>
+      <p className="display mt-8 text-[56px] leading-none tracking-tight">{item.stub}</p>
+      <p className="mt-2 text-[13px] text-[var(--muted)]">{item.stubLabel}</p>
+      <h2 className="mt-6 text-[19px] font-semibold leading-snug tracking-tight">{item.title}</h2>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }} className="overflow-hidden">
+            <div className="pt-4 text-[14px] leading-relaxed">
+              <p className="text-[var(--muted)]">{item.who}</p>
+              <ol className="mt-4 space-y-2">
+                {item.steps.map((st, k) => <li key={k} className="flex gap-3"><span className="w-4 shrink-0 tabular-nums text-[var(--accent)]">{k + 1}</span>{st}</li>)}
+              </ol>
+              {item.note && <p className="mt-3 text-[13px] text-[var(--muted)]">{item.note}</p>}
+              <p className="mt-4 text-[12px] text-[var(--muted)]">{item.india === "Yes" ? "Open in India · " : ""}Checked {fmtDate(item.checked)}</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <div className="mt-auto flex items-center justify-between gap-3 pt-7">
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex items-center gap-2 text-[14px] font-medium">
+          {open ? "Close" : "How to claim"}
+          <motion.span animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.25 }} className="text-[18px] leading-none text-[var(--accent)]" aria-hidden>+</motion.span>
+        </button>
+        <a href={item.link} target="_blank" rel="noreferrer" aria-label={`${item.linkLabel} (official page)`}
+          className="grid h-11 w-11 place-items-center rounded-full bg-[#0b0b0b] text-white transition-transform duration-300 hover:-rotate-45">→</a>
       </div>
     </motion.article>
   );
@@ -185,7 +173,7 @@ export function FreeThisWeek() {
             );
           })}
         </div>
-        <motion.div layout className="grid gap-2.5">
+        <motion.div layout className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {shown.map((x, i) => <Coupon key={x.id} item={x} now={now} i={i} />)}
           </AnimatePresence>
