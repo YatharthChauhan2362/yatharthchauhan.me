@@ -73,11 +73,12 @@ export function Nav() {
     <>
       {/* corner meta, scrolls away with the page */}
       <div className="absolute inset-x-0 top-0 z-30 hidden items-start justify-between px-8 pt-7 md:flex">
-        <div className="relative isolate text-[11px] leading-4">
+        <div className="relative isolate text-[14px] leading-tight">
           <Frost className="-inset-x-6 -inset-y-4" />
-          Bengaluru, India
-          <br />
-          <span className="text-[var(--muted)]"><Clock /> / IST</span>
+          <span>
+            <span className="block font-medium">Bengaluru, India</span>
+            <span className="block tabular-nums text-[var(--muted)]"><Clock /> IST</span>
+          </span>
         </div>
         <div className="relative isolate flex gap-1.5">
           <Frost className="-inset-x-6 -inset-y-4" />

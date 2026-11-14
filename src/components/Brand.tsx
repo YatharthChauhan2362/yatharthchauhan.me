@@ -2,7 +2,7 @@ import Image from "next/image";
 
 /*
   Brand mark = Yatharth's photo in a circle (same crop as src/app/icon.png).
-  Regenerate both from public/img/yatharth.png if the photo changes.
+  Regenerate both from public/img/yatharth.png if the photo changes (now the white studio portrait, 2026-11-14; favicon icon.png kept as before).
 */
 export function BrandMark({ size = 28, ring = "white" }: { size?: number; ring?: "white" | "dark" }) {
   return (

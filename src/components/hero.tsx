@@ -87,8 +87,6 @@ export function Frost({ className = "-inset-x-8 -inset-y-6" }: { className?: str
   return <div aria-hidden className={`absolute -z-10 bg-white/60 backdrop-blur-[10px] ${className}`} style={FROST} />;
 }
 
-const FILL_MASK = "linear-gradient(to right, #000 38%, rgba(0,0,0,0.5) 47%, transparent 56%)";
-const FILL_LIGHT = { maskImage: FILL_MASK, WebkitMaskImage: FILL_MASK } as const;
 
 const FROST_MASK = "radial-gradient(ellipse 50% 50% at 50% 50%, #000 45%, transparent 100%)";
 const FROST = { maskImage: FROST_MASK, WebkitMaskImage: FROST_MASK } as const;
@@ -140,7 +138,7 @@ export function Hero() {
           {[
             <span key="a" className="inline-flex items-center justify-center gap-[0.14em]">Hi, I&apos;m Yatharth<Wave /></span>,
             <span key="b">{["AI", "engineer", "&"].map((w) => (
-              <span key={w} className="cursor-default text-[#b9b9b9] transition-colors duration-300 hover:text-[#0b0b0b]">{w} </span>
+              <span key={w} className="cursor-default text-[#8f8f8f] transition-colors duration-300 hover:text-[#0b0b0b]">{w} </span>
             ))}<span className="cursor-default transition-colors duration-300 hover:text-[#2b6bff]">founder</span></span>,
           ].map((line, i) => (
             <span key={i} className="block overflow-hidden pb-[0.04em]">
@@ -158,10 +156,7 @@ export function Hero() {
       {/* portrait: large, overlapped by the headline, bottom fades into the sheet */}
       <motion.div style={{ y: photoY, ...PHOTO_MASK }} className="relative z-20 -mt-4 aspect-square w-full md:absolute md:bottom-0 md:left-1/2 md:mt-0 md:aspect-auto md:h-[73%] md:w-[min(calc(115*var(--vw)),900px)] md:-translate-x-1/2"
         initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, ease: EASE, delay: 0.25 }}>
-        <Image src="/img/yatharth-cutout.png" alt="Yatharth Chauhan" fill priority sizes="900px" className="object-contain object-bottom [filter:brightness(1.04)_contrast(1.05)_saturate(1.02)]" />
-        {/* fill light: same image, brighter, only on the shadowed left side of the face */}
-        <Image src="/img/yatharth-cutout.png" alt="" aria-hidden fill sizes="900px" style={FILL_LIGHT}
-          className="pointer-events-none object-contain object-bottom [filter:brightness(1.22)_contrast(1.02)_saturate(0.98)]" />
+        <Image src="/img/yatharth-cutout.png" alt="Yatharth Chauhan" fill priority sizes="900px" className="object-contain object-bottom [filter:contrast(1.03)]" />
       </motion.div>
 
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="absolute bottom-24 left-6 z-30 isolate hidden items-center gap-3 md:left-10 md:flex">
@@ -173,13 +168,14 @@ export function Hero() {
         </div>
         <p className="max-w-[200px] text-[12px] leading-snug">
           <span className="font-semibold">Helped <Num>10,000+</Num> engineers</span> get certified through Yatri Cloud
+          <span className="mt-1 block text-[var(--muted)]"><Num>26K+</Num> on LinkedIn · <Num>{fmt(yt.subs)}</Num> on YouTube</span>
         </p>
       </motion.div>
 
       {/* right: one line + CTA */}
-      <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8 }} className="absolute bottom-[22%] right-6 z-30 isolate hidden max-w-[250px] md:right-10 md:block">
+      <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8 }} className="absolute bottom-[34%] right-6 z-30 isolate hidden max-w-[290px] md:right-10 md:block">
         <Frost />
-        <p className="text-[13px] leading-relaxed text-[var(--muted)]">I build AI products, run three companies and teach cloud to <Num>26K+</Num> engineers.</p>
+        <p className="text-[17px] leading-snug tracking-tight text-[#2a2a2a]">I build AI products, run three companies and teach cloud to <Num>26K+</Num> engineers.</p>
         <div className="mt-5"><Button href={site.links.book}>Book a call</Button></div>
       </motion.div>
 
