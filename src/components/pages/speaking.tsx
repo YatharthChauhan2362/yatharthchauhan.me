@@ -10,9 +10,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion, useInView, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, motion, useInView, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { EASE, useScrollProgress } from "@/components/motion";
+import { EASE, useNarrow, useScrollProgress } from "@/components/motion";
 import { Mark } from "@/components/Logo";
 import { Arrow, In, Num } from "@/components/sections";
 import { site, stats } from "@/lib/site";
@@ -394,7 +394,7 @@ function SessionCard({ s, i, n, p }: { s: (typeof SESSIONS)[number]; i: number; 
   const dim = useTransform(p, [start, Math.min(1, start + 1 / n)], [0, i === n - 1 ? 0 : 0.12]);
   const big = /^\d/.test(s.size);
   return (
-    <div className="sticky h-[min(calc(78*var(--svh)),640px)]" style={{ top: `calc(96px + ${i * 22}px)` }}>
+    <div className="md:sticky md:h-[min(calc(78*var(--svh)),640px)]" style={{ top: `calc(96px + ${i * 22}px)` }}>
       <motion.article style={{ scale }} className="relative grid h-full origin-top overflow-hidden rounded-[32px] bg-white shadow-[0_-10px_40px_-20px_rgba(0,0,0,0.25)] ring-1 ring-black/[0.06] md:grid-cols-[1.15fr_1fr]">
         <div className="relative min-h-[200px]">
           <Image src={s.img} alt={s.title} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-cover" />
@@ -425,13 +425,16 @@ function SessionCard({ s, i, n, p }: { s: (typeof SESSIONS)[number]; i: number; 
 
 export function SessionStack() {
   const ref = useRef<HTMLDivElement>(null);
-  const p = useScrollProgress(ref, ["start start", "end end"]);
+  const scroll = useScrollProgress(ref, ["start start", "end end"]);
+  /* phones: plain stacked cards, no pinning, no shrink or dim */
+  const still = useMotionValue(0);
+  const p = useNarrow() ? still : scroll;
   return (
     <section className="mx-2 mt-2 md:mx-3">
       <div className="sheet px-4 pb-10 pt-20 md:px-10 md:pt-28">
         <div className="mx-auto max-w-[1240px]">
           <In><h2 className={`${H2} max-w-[16ch]`}>Rooms I&apos;ve spoken in</h2></In>
-          <div ref={ref} className="relative mt-12 space-y-[calc(16*var(--svh))] pb-[calc(6*var(--svh))]">
+          <div ref={ref} className="relative mt-12 space-y-3 md:space-y-[calc(16*var(--svh))] md:pb-[calc(6*var(--svh))]">
             {SESSIONS.map((s, i) => <SessionCard key={s.title} s={s} i={i} n={SESSIONS.length} p={p} />)}
           </div>
         </div>

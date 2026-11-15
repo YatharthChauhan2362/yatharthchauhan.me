@@ -8,7 +8,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useTransform } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { EASE, useScrollProgress } from "../motion";
+import { EASE, useScrollProgress, useStoryProgress } from "../motion";
 import { Mark } from "../Logo";
 import { Button, In, Num } from "../sections";
 import { site, stats } from "@/lib/site";
@@ -393,15 +393,16 @@ function LowPosts() {
 
 export function Feed() {
   const ref = useRef<HTMLElement>(null);
-  const scrollYProgress = useScrollProgress(ref, ["start start", "end end"]);
   const [active, setActive] = useState(0);
   const steps = TOP.length + 1;
+  /* desktop: pinned, scroll steps the posts. Phones: not pinned, posts step by themselves */
+  const scrollYProgress = useStoryProgress(ref, ["start start", "end end"], steps * 2600);
   useMotionValueEvent(scrollYProgress, "change", (v) => setActive(Math.min(steps - 1, Math.max(0, Math.floor(v * steps * 0.999)))));
   const max = TOP[0].reach;
   const post = TOP[active];
   return (
-    <section ref={ref} className="relative mx-2 h-[calc(480*var(--vh))] md:mx-3">
-      <div className="sheet sticky top-2 flex h-[calc(calc(100*var(--svh))-16px)] items-center overflow-hidden">
+    <section ref={ref} className="relative mx-2 md:mx-3 md:h-[calc(480*var(--vh))]">
+      <div className="sheet flex items-center overflow-hidden py-16 md:sticky md:top-2 md:h-[calc(calc(100*var(--svh))-16px)] md:py-0">
         <div className="mx-auto grid w-full max-w-[1200px] items-center gap-6 px-5 md:grid-cols-[380px_1fr] md:gap-16 md:px-12">
           {/* iPhone mockup (devices.css, MIT): the screen flips to the next post on every scroll step */}
           <PhoneMock active={active} />

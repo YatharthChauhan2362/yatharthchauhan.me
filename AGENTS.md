@@ -73,6 +73,7 @@ Read this before changing anything. It records decisions Yatharth made over many
 - Fluid headings cap by height too: `text-[clamp(2.2rem,min(calc(4.4*var(--vw)),calc(7.04*var(--vh))),3.8rem)]`.
 - Pointer-follow effects use `localPoint(e, el)` from `src/components/motion.tsx`, never `e.clientX - rect.left`.
 - Test at 1512x760 (laptop) as well as 1440 and 390.
+- Phones (< 768px) never pin a scroll scene (decided 2026-11-15): a pinned section must be `md:`-only. Story scenes use `useStoryProgress` (src/components/motion.tsx), which is scroll progress on desktop and plays by itself while on screen on phones; stacked sticky cards just stack on phones (`useNarrow`). Check with a sticky-lock scan at 390x844: no section may hold the page.
 
 ## Checks before reporting done
 - `npx tsc --noEmit` and `npm run lint` clean.

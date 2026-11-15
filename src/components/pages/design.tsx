@@ -9,7 +9,7 @@
 import Image from "next/image";
 import { motion, useInView, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { EASE, localPoint, useScrollProgress } from "@/components/motion";
+import { EASE, localPoint, useNarrow, useScrollProgress } from "@/components/motion";
 import { Mark, LABELS } from "@/components/Logo";
 import { Arrow, Button, FAQ, In } from "@/components/sections";
 import { site } from "@/lib/site";
@@ -625,7 +625,7 @@ const SERVICES = [
 function ServiceCard({ s, i, n, progress }: { s: (typeof SERVICES)[number]; i: number; n: number; progress: MotionValue<number> }) {
   const scale = useTransform(progress, [i / n, 1], [1, 1 - (n - 1 - i) * 0.04]);
   return (
-    <div className="sticky pb-6" style={{ top: `${96 + i * 22}px` }}>
+    <div className="pb-3 md:sticky md:pb-6" style={{ top: `${96 + i * 22}px` }}>
       <motion.div style={{ scale }} className="grid origin-top md:h-[440px] overflow-hidden rounded-[36px] bg-white shadow-[0_-20px_60px_-40px_rgba(0,0,0,0.35)] ring-1 ring-black/[0.06] md:grid-cols-[1fr_1.1fr]">
         <div className="flex flex-col justify-between gap-10 p-7 md:p-10">
           <div className="flex items-start justify-between gap-4">
@@ -648,7 +648,10 @@ function ServiceCard({ s, i, n, progress }: { s: (typeof SERVICES)[number]; i: n
 
 export function ServiceDeck() {
   const ref = useRef<HTMLDivElement>(null);
-  const scrollYProgress = useScrollProgress(ref, ["start start", "end end"]);
+  const scroll = useScrollProgress(ref, ["start start", "end end"]);
+  /* phones: cards simply stack, no pinning or shrink */
+  const still = useMotionValue(0);
+  const scrollYProgress = useNarrow() ? still : scroll;
   return (
     <section className="mx-auto max-w-[1180px] px-4 pt-28 md:px-6">
       <div className="mb-12 grid gap-4 md:grid-cols-2 md:items-end">

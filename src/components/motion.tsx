@@ -9,6 +9,7 @@ import Lenis from "lenis";
 import {
   cancelFrame,
   frame,
+  animate,
   motion,
   useAnimationFrame,
   useInView,
@@ -20,7 +21,7 @@ import {
   useVelocity,
 } from "motion/react";
 import { wrap } from "motion-utils";
-import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -198,4 +199,37 @@ export function useScrollProgress(ref: RefObject<HTMLElement | null>, offset: re
     };
   }, [ref, p, key]);
   return p;
+}
+
+/* ---------- phones: no scroll-locked scenes ----------
+   Pinned scroll scenes feel stuck on a phone (you swipe and the page does not move). On
+   screens under 768px, scenes either stop pinning (stack normally) or play by themselves. */
+const NARROW = "(max-width: 767px)";
+const subNarrow = (cb: () => void) => {
+  const m = window.matchMedia(NARROW);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
+export function useNarrow() {
+  return useSyncExternalStore(subNarrow, () => window.matchMedia(NARROW).matches, () => false);
+}
+
+/* Scroll progress (0 to 1) on desktop. On phones, a progress that plays from 0 to 1 by
+   itself over `ms` and loops while the element is on screen, so story scenes still tell
+   their story without pinning. Reduced motion on phones holds at the end state. */
+export function useStoryProgress(ref: RefObject<HTMLElement | null>, offset: readonly [string, string], ms: number, pauseMs = 1200) {
+  const scroll = useScrollProgress(ref, offset);
+  const timed = useMotionValue(0);
+  const narrow = useNarrow();
+  const reduce = useReducedMotion();
+  const seen = useInView(ref, { amount: 0.3 });
+  useEffect(() => {
+    if (!narrow) return;
+    if (reduce) { timed.set(1); return; }
+    if (!seen) return;
+    timed.set(0);
+    const c = animate(timed, 1, { duration: ms / 1000, ease: "linear", repeat: Infinity, repeatDelay: pauseMs / 1000 });
+    return () => c.stop();
+  }, [narrow, reduce, seen, ms, pauseMs, timed]);
+  return narrow ? timed : scroll;
 }

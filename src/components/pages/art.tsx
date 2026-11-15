@@ -20,7 +20,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { EASE, useScrollProgress } from "@/components/motion";
+import { EASE, useScrollProgress, useStoryProgress } from "@/components/motion";
 import { Button, In, Num } from "@/components/sections";
 import { createPortal } from "react-dom";
 import { artInstagram, artSrc, artworks, bestFirst, featured, process, type Artwork } from "@/lib/art";
@@ -187,7 +187,7 @@ export function ArtHero() {
   const tBlur = useTransform(p, [0.35, 0.7], [0, 12]);
   const filter = useMotionTemplate`blur(${tBlur}px)`;
   return (
-    <section ref={ref} className="relative h-[calc(175*var(--svh))] [--hs:0.62] md:[--hs:1]"
+    <section ref={ref} className="relative h-[calc(100*var(--svh))] [--hs:0.62] md:h-[calc(175*var(--svh))] md:[--hs:1]"
       onPointerMove={(e) => {
         if (reduce || e.pointerType !== "mouse") return;
         mx.set(e.clientX / window.innerWidth - 0.5);
@@ -312,7 +312,8 @@ export function Spotlight() {
 /* ---------- process: three saves of one sketch, wiped by scroll ---------- */
 export function ProcessScrub() {
   const ref = useRef<HTMLElement>(null);
-  const p = useScrollProgress(ref, ["start start", "end end"]);
+  /* desktop: pinned scrub. Phones: not pinned, the three saves wipe by themselves */
+  const p = useStoryProgress(ref, ["start start", "end end"], 6000, 1800);
   const w2 = useTransform(p, [0.12, 0.42], [100, 0]);
   const w3 = useTransform(p, [0.58, 0.88], [100, 0]);
   const clip2 = useMotionTemplate`inset(0 ${w2}% 0 0)`;
@@ -329,8 +330,8 @@ export function ProcessScrub() {
   const lines = [[l2, o2], [l3, o3]] as const;
 
   return (
-    <section ref={ref} className="relative h-[calc(280*var(--svh))]">
-      <div className="sheet sticky top-2 mx-2 mt-2 grid h-[calc(calc(100*var(--svh))-16px)] content-center items-center gap-8 overflow-hidden bg-white px-6 md:mx-3 md:grid-cols-[1fr_1fr] md:gap-16 md:px-16">
+    <section ref={ref} className="relative md:h-[calc(280*var(--svh))]">
+      <div className="sheet mx-2 mt-2 grid py-16 content-center md:sticky md:top-2 md:h-[calc(calc(100*var(--svh))-16px)] md:py-0 items-center gap-8 overflow-hidden bg-white px-6 md:mx-3 md:grid-cols-[1fr_1fr] md:gap-16 md:px-16">
         <div className="md:pl-6">
           <h2 className={H2}>One portrait, three saves</h2>
           <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-[var(--muted)]">
