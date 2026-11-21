@@ -12,8 +12,9 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          // Only this site and webxela.com (the founder section on /about-us shows it live) may frame it.
+          // X-Frame-Options has no allow-list, so frame-ancestors alone controls framing.
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://www.webxela.com https://webxela.com" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
         ],
       },
