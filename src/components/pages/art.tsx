@@ -23,7 +23,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { EASE, useScrollProgress, useStoryProgress } from "@/components/motion";
 import { Button, In, Num } from "@/components/sections";
 import { createPortal } from "react-dom";
-import { artInstagram, artSrc, artworks, bestFirst, featured, process, type Artwork } from "@/lib/art";
+import { artSrc, artworks, bestFirst, featured, process, type Artwork } from "@/lib/art";
 
 const H2 = "display text-[clamp(2.2rem,min(calc(4.4*var(--vw)),calc(7.04*var(--vh))),3.8rem)]";
 const WALL = "radial-gradient(120% 75% at 50% -12%, #ffffff 0%, #f5f4f0 55%, #ecebe6 100%)";
@@ -431,7 +431,7 @@ export function ArtIndex() {
   );
 }
 
-/* ---------- close: a fanned stack, then Instagram ---------- */
+/* ---------- close: a fanned stack, then the contact pop-up ---------- */
 const FAN = [
   { slug: "lion", r: -12, x: -120 },
   { slug: "father", r: 0, x: 0 },
@@ -460,9 +460,9 @@ export function ArtClose() {
         })}
       </div>
       <In className="mt-14">
-        <h2 className={`${H2} mx-auto max-w-[16ch]`}>More sketches on Instagram</h2>
+        <h2 className={`${H2} mx-auto max-w-[16ch]`}>Like a piece? Let&rsquo;s talk</h2>
         <div className="mt-8 flex justify-center">
-          <Button href={artInstagram}>Follow @art_yc_</Button>
+          <Button href="#contact">Send me a message</Button>
         </div>
       </In>
     </section>

@@ -46,7 +46,6 @@ export const process = [
 ];
 
 export const artSrc = (slug: string) => `/art/${slug}.jpg`;
-export const artInstagram = "https://www.instagram.com/ycart.studio/";
 
 /* Best first: the pieces Yatharth picked to lead the page. */
 export const featured = ["cat", "hanuman", "ganesha", "unique-girl", "creative-girl-face", "lion", "mahadev", "jay-mataji", "abstract-girl-face", "creative"];
