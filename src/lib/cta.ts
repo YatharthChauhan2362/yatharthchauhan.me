@@ -92,6 +92,13 @@ export const stickyCtas: Record<string, StickyCtaConfig> = {
     href: "#contact-speak",
     side: { mark: "whatsapp", href: wa("Hi Yatharth, I saw your gallery and want to invite you to an event."), label: `Chat on WhatsApp, ${site.phone}` },
   },
+  work: {
+    lead: "Need something built?",
+    rest: "Tell me what you have in mind",
+    cta: "Tell me about it",
+    href: "#contact-project",
+    side: { mark: "whatsapp", href: wa("Hi Yatharth, I saw your work and want to talk about a project."), label: `Chat on WhatsApp, ${site.phone}` },
+  },
   art: {
     lead: "Like a piece?",
     rest: "Tell me which one",

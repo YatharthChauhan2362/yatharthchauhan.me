@@ -1,10 +1,11 @@
-import { Shell, Sheet, Num, ServiceStack, WorkShowcase, StatTrio, LogoCards, FAQ, TextLink, In } from "@/components/sections";
+import { Shell, Sheet, Num, ServiceStack, StatTrio, LogoCards, FAQ, TextLink, In } from "@/components/sections";
 import { StackCloud, WorldCards, MoreDoors, ThumbGrid } from "@/components/home";
 import { Hero, Hello, IntroBento, Flow } from "@/components/hero";
 import { Connect, PassionBanner } from "@/components/connect";
 import { StartHere } from "@/components/StartHere";
 import type { Metadata } from "next";
-import { site, work } from "@/lib/site";
+import { site } from "@/lib/site";
+import { WorkStage } from "@/components/WorkStage";
 import { JsonLd } from "@/components/JsonLd";
 import { profilePage, faqPage } from "@/lib/seo";
 import { HOME_FAQ } from "@/lib/faq";
@@ -53,8 +54,7 @@ export default async function Home() {
       {/* work */}
       <Sheet className="mt-2 px-6 py-20 md:px-12">
         <h2 className="display mb-0 text-center text-[clamp(1.5rem,min(calc(2.2*var(--vw)),calc(3.52*var(--vh))),2rem)] font-medium">Featured work</h2>
-        <WorkShowcase items={work} />
-        <div className="text-center"><TextLink href="/business">All work</TextLink></div>
+        <WorkStage />
       </Sheet>
 
       {/* worlds */}

@@ -12,7 +12,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Counter, EASE, localPoint, useScrollProgress } from "@/components/motion";
 import { Mark, LABELS } from "@/components/Logo";
 import { Arrow, Button, In } from "@/components/sections";
-import { site, ventures, work } from "@/lib/site";
+import { site, ventures, liveWork as work } from "@/lib/site";
 import { FlowStory } from "../FlowStory";
 
 const H2 = "display text-[clamp(2.2rem,min(calc(4.4*var(--vw)),calc(7.04*var(--vh))),3.8rem)]";
@@ -28,7 +28,6 @@ function Tick({ className = "h-3 w-3" }: { className?: string }) {
 /* ================= HERO: headline + project card stack ================= */
 /* hero: one browser window, project tabs on top, screenshots crossfade with a slow drift */
 const SHOTS = work.filter((w) => w.img).slice(0, 3);
-const HOST: Record<string, string> = { FetchTails: "fetchtails.com", "Yatri School": "school.yatricloud.com", "Yatri Draw": "draw.yatricloud.com" };
 function CaseStack() {
   const [top, setTop] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -48,7 +47,7 @@ function CaseStack() {
             <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><rect x="2.5" y="5.5" width="7" height="5" rx="1" /><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" /></svg>
             <AnimatePresence mode="wait" initial={false}>
               <motion.span key={w.name} className="truncate" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.2 }}>
-                {HOST[w.name] ?? w.href.replace("https://", "")}
+                {w.href.replace(/^https:\/\/(www\.)?/, "")}
               </motion.span>
             </AnimatePresence>
           </span>
@@ -519,7 +518,7 @@ export function WorkIndex() {
         {work.map((w, i) => (
           <a key={w.name} href={w.href} target="_blank" rel="noreferrer" onMouseEnter={() => setHover(i)}
             className="group grid grid-cols-[2rem_1fr_auto] items-center gap-4 border-t border-black/[0.08] py-6 last:border-b md:grid-cols-[3rem_1.2fr_1fr_1fr_auto]">
-            <span className="text-[12px] tabular-nums text-[var(--muted)]">0{i + 1}</span>
+            <span className="text-[12px] tabular-nums text-[var(--muted)]">{String(i + 1).padStart(2, "0")}</span>
             <span className="display text-[clamp(1.6rem,min(calc(3*var(--vw)),calc(4.8*var(--vh))),2.6rem)] transition-transform duration-500 group-hover:translate-x-2">{w.name}</span>
             <span className="hidden text-[13px] text-[var(--muted)] md:block">{w.kind}</span>
             <span className="hidden text-[13px] md:block">{w.client}</span>

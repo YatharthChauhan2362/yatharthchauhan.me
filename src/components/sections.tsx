@@ -7,7 +7,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, motion, useTransform, type MotionValue } from "motion/react";
 import { useRef, useState, type ReactNode } from "react";
 import { Counter, Marquee, EASE, useScrollProgress } from "./motion";
 import { Mark } from "./Logo";
@@ -32,7 +32,7 @@ export function Shell({ world = "home", children }: { world?: string; children: 
 
 export function Sheet({ children, className = "", id }: { children: ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={`sheet relative mx-2 my-2 overflow-hidden md:mx-3 ${className}`}>
+    <section id={id} className={`sheet relative mx-2 my-2 overflow-clip md:mx-3 ${className}`}>
       {children}
     </section>
   );
@@ -234,43 +234,6 @@ export function LogoCards({ items }: { items: { mark: string; label: string }[] 
           </div>
         </In>
       ))}
-    </div>
-  );
-}
-
-/* ---------- sticky image + list (featured works) ---------- */
-export function WorkShowcase({ items }: { items: { name: string; kind: string; href: string; img?: string }[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const scrollYProgress = useScrollProgress(ref, ["start center", "end center"]);
-  const [active, setActive] = useState(0);
-  useMotionValueEvent(scrollYProgress, "change", (v) => setActive(Math.max(0, Math.min(items.length - 1, Math.floor(v * items.length)))));
-  const cur = items[active];
-  return (
-    <div ref={ref} className="grid gap-10 md:grid-cols-2">
-      <div className="top-28 hidden h-[calc(70*var(--vh))] md:sticky md:block">
-        <div className="relative h-full overflow-hidden rounded-[28px] bg-[var(--soft)]">
-          <AnimatePresence mode="popLayout">
-            <motion.div key={active} className="absolute inset-0" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease: EASE }}>
-              {cur.img ? (
-                <Image src={cur.img} alt={cur.name} fill sizes="50vw" className="object-cover object-top" />
-              ) : (
-                <div className="dots grid h-full place-items-center">
-                  <p className="display text-6xl text-black/15">{cur.name}</p>
-                </div>
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </div>
-      <div className="flex flex-col justify-center py-[calc(10*var(--vh))] md:py-[calc(20*var(--vh))]">
-        {items.map((w, i) => (
-          <a key={w.name} href={w.href} target="_blank" rel="noreferrer" onMouseEnter={() => setActive(i)} className="block">
-            <span className={`display block text-center text-[clamp(2.4rem,min(calc(4.6*var(--vw)),calc(7.36*var(--vh))),4.2rem)] transition-colors duration-500 ${i === active ? "text-[var(--ink)]" : "text-black/20"}`}>
-              {w.name}
-            </span>
-          </a>
-        ))}
-      </div>
     </div>
   );
 }

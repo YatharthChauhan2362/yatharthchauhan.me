@@ -37,6 +37,7 @@
 [data-world="speaking"] { --accent: #e6a100; }
 [data-world="art"] { --accent: #b4532a; }
 [data-world="free"] { --accent: #0d9488; } /* teal: free stuff */ /* sienna, pencil and wood */
+[data-world="work"] { --accent: #2b6bff; } /* blue, like the shared number gradient */
 [data-world="gallery"] { --accent: #c026d3; } /* fuchsia, like the event lights in the photos */
 @keyframes gal-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 @keyframes gal-right { from { transform: translateX(-100%); } to { transform: translateX(0); } }

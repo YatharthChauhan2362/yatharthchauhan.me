@@ -133,15 +133,49 @@ export const credentials = [
   "Ex-Gold Microsoft Learn Student Ambassador",
 ];
 
-export const work = [
-  { name: "FetchTails", kind: "Pet care app + website", client: "YTP Pvt Ltd", href: "https://fetchtails.com", img: "/img/fetchtails.jpg" },
-  { name: "Yatri School", kind: "Learning platform", client: "Yatri Cloud", href: "https://school.yatricloud.com", img: "/img/yatri-school-dashboard.jpg" },
-  { name: "Yatri Draw", kind: "Diagramming tool", client: "Yatri Cloud", href: "https://draw.yatricloud.com", img: "/img/yatri-draw.jpg" },
-  { name: "LetMe", kind: "Property lettings, UK", client: "Dorset", href: "https://letme.com", img: "/img/site-letme.jpg" },
-  { name: "Career Space", kind: "Careers website", client: "Career Space", href: "https://careerspace.co.in", img: "/img/site-careerspace.jpg" },
-  { name: "DSE MBA (HRD)", kind: "Department portal", client: "Delhi School of Economics", href: "https://dsembahrd.in", img: "/img/site-dsembahrd.jpg" },
-  { name: "PrintAlliance", kind: "Print network, US", client: "PrintAlliance", href: "https://printalliance.net", img: "/img/site-printalliance.jpg" },
+/*
+  Work, live sites first, then private builds (no public link; demos on request).
+  img / phone: desktop (1440x900) and phone (390x844) screenshots of the live site, Playwright, 2026-12-05.
+  cover: mockup for /work cards (browser + phone on the brand tint). Private builds use their
+  architecture diagrams (work/bmdigital-advantagehq-ai-engineer/pdf-images).
+  featured: shown on the home stage, in this order, with `line` (from the product's own site or Yatharth's notes).
+*/
+export type WorkGroup = "Products" | "Client sites" | "Private builds";
+export type Work = {
+  name: string; kind: string; client: string; group: WorkGroup; tint: string; cover: string;
+  href?: string; img?: string; phone?: string; featured?: boolean; line?: string;
+};
+const shot = (k: string, phone = true) => ({ img: `/img/work-shot/${k}.jpg`, cover: `/img/work-cover/${k}.jpg`, ...(phone ? { phone: `/img/work-shot/${k}-m.jpg` } : {}) });
+export const work: Work[] = [
+  { name: "Okodo", kind: "Business email on your own domain", client: "Webxela", group: "Products", tint: "#f2c94c", href: "https://okodo.webxela.com", ...shot("okodo"), featured: true,
+    line: "Mailboxes and shared inboxes on your own domain, plus a new sign-up address for every tool with its code ready to copy." },
+  { name: "Meetora", kind: "Booking pages and calendar sync", client: "Webxela", group: "Products", tint: "#e8603c", href: "https://meetora.webxela.com", ...shot("meetora"), featured: true,
+    line: "People pick a free time from your link. The meeting lands in both calendars, on your own server." },
+  { name: "Nishaan", kind: "Trademark watch for law firms", client: "Yatri Cloud", group: "Products", tint: "#2b5bd7", href: "https://nishaan.yatricloud.com", ...shot("nishaan"), featured: true,
+    line: "Reads the weekly trademark journal, flags clashes with their deadlines and drafts the paperwork for a lawyer to check." },
+  { name: "Yatri Studio", kind: "AI video editing agent", client: "Yatri Cloud", group: "Products", tint: "#ff4d8d", href: "https://studio.yatricloud.com", ...shot("studio"), featured: true,
+    line: "Copies the edit of a reel you like onto your own clips after you approve the plan. Your videos never leave your machine." },
+  { name: "Yatri Playbook", kind: "Guides from a screen recording", client: "Yatri Cloud", group: "Products", tint: "#1f6bff", href: "https://playbook.yatricloud.com", ...shot("playbook"), featured: true,
+    line: "Record a task once and get a step-by-step guide with screenshots, ready to share as a link, slides or PDF." },
+  { name: "Yatri Cloud", kind: "Training site with AI study help", client: "Yatri Cloud", group: "Products", tint: "#1f6bff", href: "https://www.yatricloud.com", ...shot("yatricloud") },
+  { name: "FetchTails", kind: "Pet care app + website", client: "YTP Pvt Ltd", group: "Client sites", tint: "#ff8a00", href: "https://fetchtails.com", ...shot("fetchtails"), featured: true,
+    line: "Pet care app and website for consultations, grooming, training, walking, daycare and boarding." },
+  { name: "Yatri School", kind: "Learning platform", client: "Yatri Cloud", group: "Products", tint: "#1f6bff", href: "https://school.yatricloud.com", ...shot("school") },
+  { name: "Yatri Draw", kind: "Diagramming tool", client: "Yatri Cloud", group: "Products", tint: "#6965db", href: "https://draw.yatricloud.com", ...shot("draw", false) },
+  { name: "Yatri Chat", kind: "Private AI chat", client: "Yatri Cloud", group: "Products", tint: "#1f6bff", href: "https://chat.yatricloud.com", ...shot("chat") },
+  { name: "Free cloud offers", kind: "Offers tracker from official pages", client: "Yatri Cloud", group: "Products", tint: "#1f6bff", href: "https://www.yatricloud.com/free", ...shot("free") },
+  { name: "LetMe", kind: "Property lettings, UK", client: "Dorset", group: "Client sites", tint: "#f5a300", href: "https://letme.com", ...shot("letme") },
+  { name: "Career Space", kind: "Careers website", client: "Career Space", group: "Client sites", tint: "#2a3a8c", href: "https://careerspace.co.in", ...shot("careerspace") },
+  { name: "DSE MBA (HRD)", kind: "Department portal", client: "Delhi School of Economics", group: "Client sites", tint: "#8b1a1a", href: "https://dsembahrd.in", ...shot("dse") },
+  { name: "PrintAlliance", kind: "Print network, US", client: "PrintAlliance", group: "Client sites", tint: "#e3262f", href: "https://printalliance.net", ...shot("printalliance") },
+  { name: "Creator reel pipeline", kind: "n8n and Claude Code, client work", client: "Client", group: "Private builds", tint: "#5b6bff", cover: "/img/work-cover/reels.jpg" },
+  { name: "Yatri Leads", kind: "Lead finder and inbox", client: "Yatri Cloud", group: "Private builds", tint: "#5b6bff", cover: "/img/work-cover/leads.jpg" },
+  { name: "Content research agent", kind: "Drafts posts from official pages", client: "Yatri Cloud", group: "Private builds", tint: "#5b6bff", cover: "/img/work-cover/content-agent.jpg" },
+  { name: "Resume maker", kind: "Tailors a resume to a job", client: "Yatri Cloud", group: "Private builds", tint: "#5b6bff", cover: "/img/work-cover/resume.jpg" },
+  { name: "Question generator", kind: "Practice questions from exam guides", client: "Yatri Cloud", group: "Private builds", tint: "#5b6bff", cover: "/img/work-cover/question-gen.jpg" },
 ];
+export const featuredWork = work.filter((w) => w.featured);
+export const liveWork = work.filter((w): w is Work & { href: string } => Boolean(w.href));
 
 /*
   Testimonials: paste real reviews here (name, role, quote). Sections render a

@@ -140,6 +140,7 @@ export function Footer() {
                 </li>
               ))}
               <li><Link href="/free-certifications" className="text-black/70 transition-colors hover:text-black">Free this week</Link></li>
+              <li><Link href="/work" className="text-black/70 transition-colors hover:text-black">Work</Link></li>
               <li><Link href="/gallery" className="text-black/70 transition-colors hover:text-black">Gallery</Link></li>
               <li><Link href="/art" className="text-black/70 transition-colors hover:text-black">Art</Link></li>
               <li><Link href="/privacy" className="text-black/70 transition-colors hover:text-black">Privacy</Link></li>

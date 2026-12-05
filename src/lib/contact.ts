@@ -51,6 +51,7 @@ export const WORLD_TOPICS: Record<string, Topic[]> = {
   tools: ["Certification prep", "Interview prep", "Training for my team", "Something else"],
   gallery: ["Invite me to speak", "Corporate event", "Sponsorship", "Something else"],
   art: ["Something else"],
+  work: ["A project", "Consulting", "Something else"],
 };
 
 /* pop-up copy per topic */
