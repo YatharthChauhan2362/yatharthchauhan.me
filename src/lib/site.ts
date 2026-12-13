@@ -163,7 +163,6 @@ export const work: Work[] = [
   { name: "Yatri School", kind: "Learning platform", client: "Yatri Cloud", group: "Products", tint: "#1f6bff", href: "https://school.yatricloud.com", ...shot("school") },
   { name: "Yatri Draw", kind: "Diagramming tool", client: "Yatri Cloud", group: "Products", tint: "#6965db", href: "https://draw.yatricloud.com", ...shot("draw", false) },
   { name: "Yatri Chat", kind: "Private AI chat", client: "Yatri Cloud", group: "Products", tint: "#1f6bff", href: "https://chat.yatricloud.com", ...shot("chat") },
-  { name: "Free cloud offers", kind: "Offers tracker from official pages", client: "Yatri Cloud", group: "Products", tint: "#1f6bff", href: "https://www.yatricloud.com/free", ...shot("free") },
   { name: "LetMe", kind: "Property lettings, UK", client: "Dorset", group: "Client sites", tint: "#f5a300", href: "https://letme.com", ...shot("letme") },
   { name: "Talavishiraaj Groups", kind: "Engineering, AI and research firm", client: "Talavishiraaj Groups", group: "Client sites", tint: "#b8862b", href: "https://talavishiraajgroups.com", ...shot("talavishiraaj") },
   { name: "SSV Classes", kind: "Coaching class website and app", client: "Shree Siddhivinayak Classes", group: "Client sites", tint: "#2b5bd7", href: "https://siddhivinayakclasses.org", ...shot("siddhivinayak") },
