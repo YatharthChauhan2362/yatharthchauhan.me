@@ -4,14 +4,14 @@ Last updated: 12 November 2026. Source: https://www.yatharthchauhan.me
 
 ## Summary
 
-Yatharth Chauhan is an AI engineer at Ascendion in Bengaluru, India, and the founder of three companies: Yatri Cloud, UImitra and Webxela. He builds agentic AI systems and cloud infrastructure, runs corporate training on cloud and AI, and teaches 26K+ followers on LinkedIn and 12.8K+ subscribers on YouTube. He studied Computer Engineering (B.Tech) at CHARUSAT.
+Yatharth Chauhan is an AI engineer in Bengaluru, Karnataka, India, and the founder of three companies: Yatri Cloud, UImitra and Webxela. He builds agentic AI systems and cloud infrastructure, runs corporate training on cloud and AI, and teaches 26K+ followers on LinkedIn and 13K+ subscribers on YouTube. He studied Computer Engineering (B.Tech) at CHARUSAT.
 
 ## Work
 
-- Software engineer, AI, at Ascendion (2025 to now). Works on AAVA, a multi-agent pipeline that cut ticket triage from about 45 minutes to under 3 minutes.
+- AI engineer on enterprise multi-agent systems (2025 to now). Works on a ticket-to-code agent pipeline that cut ticket triage from about 45 minutes to under 3 minutes.
 - Founder of Yatri Cloud, a cloud certification platform: discounted exam vouchers, practice tests, training and 17 learner communities. 10,000+ engineers certified. Accepted into Anthropic's Claude for Startups in 2026.
 - Founder of UImitra, a design and growth studio: brand, UI/UX, websites, SaaS and AI integration for small teams.
-- Founder and principal architect of Webxela, an engineering company for AI, web, SaaS, mobile and cloud.
+- Founder and principal architect of Webxela Technologies, an AI and IT engineering company that ships AI to production for clients; co-founder Anurag Mishra. Makers of Okodo (business email on your own domain) and Meetora (booking pages on your own server).
 
 ## Skills
 
@@ -32,7 +32,7 @@ AWS Community Builder; Claude Certified Architect (Professional); Claude Develop
 
 - Teaching: 1M+ learners in cloud, AI, DevOps and startups; 250+ stages (talks, workshops and training sessions). Figures from Yatharth, Nov 2026.
 - LinkedIn: 2.13M+ impressions and 562,764 members reached in the 365 days to 17 Oct 2026; 26K+ followers; best post 164,118 impressions.
-- YouTube (Yatri Cloud channel): 12.8K+ subscribers, 936,014 views, 194 videos; 565,984 views and 6,386 new subscribers in the last 12 months.
+- YouTube (Yatri Cloud channel): 13K+ subscribers, 1M+ views (1,040,730), 199 videos; 565,984 views and 6,386 new subscribers in the last 12 months.
 
 ## Services
 

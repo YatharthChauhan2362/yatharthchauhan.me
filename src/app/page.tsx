@@ -105,7 +105,7 @@ export default async function Home() {
             items={[
               { mark: "aws", label: "AWS Community Builder" },
               { mark: "claude", label: "Claude Certified Architect" },
-              { mark: "microsoft", label: "21 Microsoft certifications" },
+              { mark: "microsoft", label: "27 Azure certifications" },
               { mark: "anthropic", label: "Claude for Startups, 2026" },
             ]}
           />

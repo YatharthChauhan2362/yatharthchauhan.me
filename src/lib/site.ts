@@ -40,7 +40,7 @@ export const site = {
   /* mark = Logo.tsx name; stat only where a real number exists */
   socials: [
     { label: "LinkedIn", mark: "linkedin", handle: "yatharth-chauhan", href: "https://linkedin.com/in/yatharth-chauhan", stat: "26K+ followers", cta: "Follow" },
-    { label: "YouTube", mark: "youtube", handle: "@yatricloud", href: "https://www.youtube.com/@yatricloud?sub_confirmation=1", stat: "12.8K+ subscribers", cta: "Subscribe" },
+    { label: "YouTube", mark: "youtube", handle: "@yatricloud", href: "https://www.youtube.com/@yatricloud?sub_confirmation=1", stat: "13K+ subscribers", cta: "Subscribe" },
     { label: "Udemy", mark: "udemy", handle: "Yatharth Chauhan", href: "https://www.udemy.com/user/yatharth-chauhan-8/", stat: "Practice tests", cta: "View courses" },
     { label: "WhatsApp", mark: "whatsapp", handle: "Yatri Cloud channel", href: "https://whatsapp.com/channel/0029VakdAHIFHWq60yHA1Q0s", stat: "Free voucher alerts", cta: "Join" },
     { label: "GitHub", mark: "github", handle: "YatharthChauhan2362", href: "https://github.com/YatharthChauhan2362", stat: "Code and projects", cta: "Follow" },
@@ -63,13 +63,13 @@ export const stats = {
   linkedinFollowers: 26000,
   linkedinImpressions: 2.13, // million, last 365 days
   topPost: 164118,
-  ytSubs: 12700,
-  ytViews: 936014,
-  ytVideos: 194,
+  ytSubs: 13000,
+  ytViews: 1040730, // live API, 2026-12-14
+  ytVideos: 199,
   ytViews365: 565984,
   ytSubs365: 6386,
   credentials: 70,
-  microsoftCerts: 21,
+  microsoftCerts: 27, // 27x Azure, confirmed by Yatharth 2026-12-14
   claudeCerts: 4,
   yatriCertified: 10000, // Yatri Cloud site claim
   communities: 17,
@@ -106,9 +106,9 @@ export const ventures = [
     logo: "/img/logo-webxela-white.svg",
     icon: "/img/webxela-icon.svg", // Webxela's own site icon (webxela.com/icon.svg): white X on blue
     role: "Founder & principal architect",
-    line: "Engineering company for AI, web, SaaS, mobile and cloud. Makers of XelaCore, an autonomous workflow engine.",
+    line: "AI and IT engineering company that ships AI to production for clients. Makers of Okodo and Meetora.",
     tags: ["AI", "SaaS", "Cloud"],
-    note: "Gujarat and Bengaluru",
+    note: "Bengaluru and Gujarat",
     color: "#3dffa8",
   },
 ];
@@ -165,6 +165,8 @@ export const work: Work[] = [
   { name: "Yatri Chat", kind: "Private AI chat", client: "Yatri Cloud", group: "Products", tint: "#1f6bff", href: "https://chat.yatricloud.com", ...shot("chat") },
   { name: "Free cloud offers", kind: "Offers tracker from official pages", client: "Yatri Cloud", group: "Products", tint: "#1f6bff", href: "https://www.yatricloud.com/free", ...shot("free") },
   { name: "LetMe", kind: "Property lettings, UK", client: "Dorset", group: "Client sites", tint: "#f5a300", href: "https://letme.com", ...shot("letme") },
+  { name: "Talavishiraaj Groups", kind: "Engineering, AI and research firm", client: "Talavishiraaj Groups", group: "Client sites", tint: "#b8862b", href: "https://talavishiraajgroups.com", ...shot("talavishiraaj") },
+  { name: "SSV Classes", kind: "Coaching class website and app", client: "Shree Siddhivinayak Classes", group: "Client sites", tint: "#2b5bd7", href: "https://siddhivinayakclasses.org", ...shot("siddhivinayak") },
   { name: "Career Space", kind: "Careers website", client: "Career Space", group: "Client sites", tint: "#2a3a8c", href: "https://careerspace.co.in", ...shot("careerspace") },
   { name: "DSE MBA (HRD)", kind: "Department portal", client: "Delhi School of Economics", group: "Client sites", tint: "#8b1a1a", href: "https://dsembahrd.in", ...shot("dse") },
   { name: "PrintAlliance", kind: "Print network, US", client: "PrintAlliance", group: "Client sites", tint: "#e3262f", href: "https://printalliance.net", ...shot("printalliance") },

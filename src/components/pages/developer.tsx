@@ -65,7 +65,7 @@ function Code({ toks, upto }: { toks: Tok[]; upto: number }) {
 }
 
 const SRC = [
-  "# simplified sketch of the AAVA triage graph",
+  "# simplified sketch of the ticket triage graph",
   "from langgraph.graph import StateGraph, END",
   "",
   'agents = ["router", "retriever", "analyst", "coder", "reviewer"]',
@@ -117,7 +117,7 @@ function Caret({ dark = false }: { dark?: boolean }) {
 }
 
 const TREE: { n: string; d: number; dir?: boolean; on?: boolean; m?: string }[] = [
-  { n: "aava", d: 0, dir: true },
+  { n: "pipeline", d: 0, dir: true },
   { n: "graph.py", d: 1, on: true, m: "python" },
   { n: "agents", d: 1, dir: true },
   { n: "knowledge_graph", d: 1, dir: true },
@@ -133,7 +133,7 @@ const TABS = [{ n: "graph.py", m: "python", on: true }, { n: "main.tf", m: "terr
 /* ---------------- the terminal ---------------- */
 type Line = { k: "in" | "out" | "ok" | "err"; t: string };
 const JUMPS: Record<string, { id: string; say: string }> = {
-  aava: { id: "aava", say: "opening the AAVA case study" },
+  triage: { id: "pipeline", say: "opening the agent pipeline case study" },
   stack: { id: "stack", say: "opening the stack" },
   log: { id: "log", say: "opening git log" },
   certs: { id: "certs", say: "opening certifications" },
@@ -142,7 +142,7 @@ const JUMPS: Record<string, { id: string; say: string }> = {
 };
 const HELP: Line[] = [
   { k: "out", t: "commands:" },
-  { k: "out", t: "  aava    five agent triage pipeline" },
+  { k: "out", t: "  triage  five agent triage pipeline" },
   { k: "out", t: "  stack   what I ship with" },
   { k: "out", t: "  log     career as a git log" },
   { k: "out", t: "  certs   70 credentials" },
@@ -151,7 +151,7 @@ const HELP: Line[] = [
   { k: "out", t: "  whoami  who is this" },
   { k: "out", t: "  clear   clean the screen" },
 ];
-const WHOAMI = "Yatharth Chauhan. Software engineer, AI at Ascendion. AWS Community Builder.";
+const WHOAMI = "Yatharth Chauhan. AI engineer, founder of Yatri Cloud. AWS Community Builder.";
 const PROMPT = "yatharth@dev ~ $";
 
 function respond(cmd: string): Line[] {
@@ -280,7 +280,7 @@ function IdeWindow({ reduce, typed: { row, col, done }, fill = false }: { reduce
               ))}
             </div>
             <p className="pointer-events-none absolute inset-x-0 text-center text-[11.5px] text-black/40">
-              aava <span className="text-black/25">/</span> <span className="text-black/65">graph.py</span>
+              pipeline <span className="text-black/25">/</span> <span className="text-black/65">graph.py</span>
             </p>
             <span className="ml-auto hidden items-center gap-1.5 text-[11px] text-black/40 sm:flex">
               <svg viewBox="0 0 16 16" className="h-3 w-3 text-[var(--accent)]" aria-hidden><path d="M5 3v6.5M5 9.5a2 2 0 1 0 0 3.5 2 2 0 0 0 0-3.5zm0 0c0-2 6-1.5 6-4.5m0 0a1.8 1.8 0 1 0 0-.1z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
@@ -381,7 +381,7 @@ function HeroHead() {
         ))}
       </h1>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="md:pb-3">
-        <p className="max-w-xs text-[14px] leading-relaxed text-[var(--muted)]">Software engineer on enterprise AI at Ascendion. 70 credentials. The terminal below works.</p>
+        <p className="max-w-xs text-[14px] leading-relaxed text-[var(--muted)]">AI engineer on enterprise multi-agent systems. 70 credentials. The terminal below works.</p>
         <div className="mt-5 flex items-center gap-2">
           {["claude", "langchain", "aws", "azure", "kubernetes", "terraform"].map((m) => (
             <span key={m} className="bubble grid h-9 w-9 place-items-center"><Mark name={m} size={16} /></span>
@@ -525,7 +525,7 @@ export function DevHero() {
   );
 }
 
-/* ---------------- AAVA: agent graph lit by scroll ---------------- */
+/* ---------------- agent pipeline: graph lit by scroll ---------------- */
 const W = 760;
 const HH = 470;
 const NODES = [
@@ -578,11 +578,11 @@ export function Aava() {
   const done = step === STEPS.length - 1;
 
   return (
-    <section id="aava" ref={ref} className="relative py-20 md:py-28">
+    <section id="pipeline" ref={ref} className="relative py-20 md:py-28">
       <div className="flex items-center">
         <div className="mx-auto grid w-full max-w-[1240px] items-center gap-6 px-4 md:grid-cols-[320px_1fr] md:gap-12 md:px-10">
           <div className="order-2 md:order-1">
-            <h2 className="display text-[clamp(1.7rem,min(calc(3*var(--vw)),calc(4.8*var(--vh))),2.6rem)]">AAVA, the agent pipeline I work on at Ascendion</h2>
+            <h2 className="display text-[clamp(1.7rem,min(calc(3*var(--vw)),calc(4.8*var(--vh))),2.6rem)]">The ticket-to-code agent pipeline I work on</h2>
             <div className="relative mt-6 min-h-[150px] md:mt-10">
               <AnimatePresence mode="wait">
                 <motion.div key={step} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35, ease: EASE }}>
@@ -594,7 +594,7 @@ export function Aava() {
             </div>
             {/* time bars */}
             <div className="mt-4 space-y-2">
-              {[{ l: "By hand", v: 45, t: "~45 min" }, { l: "AAVA", v: 3, t: "<3 min" }].map((b, i) => (
+              {[{ l: "By hand", v: 45, t: "~45 min" }, { l: "Agents", v: 3, t: "<3 min" }].map((b, i) => (
                 <div key={b.l} className="grid grid-cols-[60px_1fr_56px] items-center gap-3 text-[11px]">
                   <span className="text-[var(--muted)]">{b.l}</span>
                   <span className="h-2 overflow-hidden rounded-full bg-black/[0.06]">
@@ -865,7 +865,7 @@ export function MobileApps() {
 
 /* ---------------- GIT LOG + decorative heatmap ---------------- */
 const COMMITS = [
-  { lane: 0, msg: "Software engineer, AI at Ascendion", meta: "2025 to now · Bengaluru", tag: "HEAD -> main" },
+  { lane: 0, msg: "AI engineer, enterprise multi-agent systems", meta: "2025 to now · Bengaluru", tag: "HEAD -> main" },
   { lane: 1, msg: "Founded Yatri Cloud, cloud certification platform", meta: "founder", tag: "yatri-cloud" },
   { lane: 1, msg: "Founded UImitra, design and growth studio", meta: "founder", tag: "ui-mitra" },
   { lane: 1, msg: "Founded Webxela, engineering company", meta: "founder", tag: "webxela" },
@@ -945,14 +945,14 @@ export function Certs() {
           <H2>70 credentials, one square each</H2>
           <div className="mt-10 grid max-w-[420px] grid-cols-10 gap-1.5">
             {Array.from({ length: 70 }).map((_, i) => (
-              <motion.span key={i} className={`aspect-square rounded-[5px] ${i < 21 ? "bg-[#00a4ef]" : i < 25 ? "bg-[#d97757]" : "bg-black/[0.12]"}`}
+              <motion.span key={i} className={`aspect-square rounded-[5px] ${i < 27 ? "bg-[#00a4ef]" : i < 31 ? "bg-[#d97757]" : "bg-black/[0.12]"}`}
                 initial={{ opacity: 0, scale: 0.4 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.012, duration: 0.3 }} />
             ))}
           </div>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[12px]">
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px] bg-[#00a4ef]" /> 21 Microsoft</span>
+            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px] bg-[#00a4ef]" /> 27 Azure</span>
             <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px] bg-[#d97757]" /> 4 Claude</span>
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px] bg-black/[0.12]" /> 45 more</span>
+            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px] bg-black/[0.12]" /> 39 more</span>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2">

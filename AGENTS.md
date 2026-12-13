@@ -31,6 +31,11 @@ Read this before changing anything. It records decisions Yatharth made over many
 - Em dashes or en dashes in copy. No "not X but Y", no hype words.
 - Invented facts, numbers, clients, testimonials or prices. If data is missing, show no number.
 
+## Identity rules (decided 2026-12-14, see /Volumes/Yatri Cloud/Social Media/CLAUDE.md)
+- Employer is hidden everywhere: no company name, logo, schema `worksFor`, or its product name (the ticket-to-code agent pipeline on /developer stays unnamed; terminal command `triage`, section id `pipeline`). Lead with Founder, Yatri Cloud.
+- 27 Azure certifications (`stats.microsoftCerts`), 70+ credentials, 1M+ YouTube views (live), 10,000+ engineers certified.
+- Location: Bengaluru, Karnataka, India first, then Gujarat. Never the city Bharuch.
+
 ## Copy
 - Run every piece of copy through the humanizer skill (github.com/blader/humanizer).
 - Rounded numbers end with "+" (970K+, 12.8K+, 2.13M+). Exact numbers stay exact.

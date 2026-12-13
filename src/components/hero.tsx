@@ -147,7 +147,7 @@ export function Hero() {
           ))}
           {/* invisible copy of line 2, so the notes can sit on the exact words without being clipped by the reveal */}
           <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 hidden pb-[0.04em] text-transparent min-[1500px]:block [@media(min-width:1280px)_and_(pointer:fine)]:block">
-            <span className="relative">AI<HeroNote side="left" logo="/img/logo-ascendion.webp" name="Ascendion" /></span> engineer &amp;{" "}
+            <span className="relative">AI<HeroNote side="left" logo="/logos/ai/claude.svg" name="Claude certified" /></span> engineer &amp;{" "}
             <span className="relative">founder<HeroNote side="right" logo="/img/logo-yatricloud.png" name="Yatri Cloud" /></span>
           </span>
         </h1>
@@ -215,7 +215,7 @@ export function Hero() {
 const ACHIEVEMENTS = [
   "AWS Community Builder",
   "Claude Certified Architect",
-  "21 Microsoft certifications",
+  "27 Azure certifications",
   "Claude for Startups, 2026",
   "2.13M+ LinkedIn impressions",
 ];
@@ -303,7 +303,6 @@ function Chip({ children }: { children: React.ReactNode }) {
 /* From Yatharth's LinkedIn experience (Nov 2026). Highlights paraphrase his own descriptions. */
 type Exp = { role: string; org: string; when: string; line: string; mark?: string; img?: string; mono?: string; dark?: boolean };
 const EXPERIENCE: Exp[] = [
-  { role: "AI Engineer", org: "Ascendion", when: "2025 to now", line: "Multi-agent LangGraph pipelines that turn tickets into tested, committed code.", img: "/img/logo-ascendion.webp" },
   { role: "Founder", org: "Yatri Cloud", when: "2024 to now", line: "10,000+ developers certified. 17 tech communities.", img: "/img/logo-yatricloud.png" },
   { role: "Gold Student Ambassador", org: "Ex-Microsoft", when: "2023 to 2025", line: "Azure bootcamps and Cloud Skills Challenges for 2,000+ learners.", mark: "microsoft" },
   { role: "DevOps Engineer", org: "Ex-Webelight Solutions", when: "2024", line: "CI/CD, Docker, Prometheus and Grafana for client apps on AWS.", img: "/img/logo-webelight.png" },

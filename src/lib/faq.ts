@@ -17,7 +17,7 @@ export const BRAND_FAQ: QA[] = [
 
 /* Home page. The first two answers define who he is in one line each, for search and AI. */
 export const HOME_FAQ: QA[] = [
-  { q: "Who is Yatharth Chauhan?", a: "I'm an AI engineer at Ascendion in Bengaluru and the founder of Yatri Cloud, UImitra and Webxela. I build AI agents and cloud systems, train engineering teams, and teach cloud and AI to 26K+ people on LinkedIn and YouTube." },
+  { q: "Who is Yatharth Chauhan?", a: "I'm an AI engineer in Bengaluru and the founder of Yatri Cloud, UImitra and Webxela. I build AI agents and cloud systems, train engineering teams, and teach cloud and AI to 26K+ people on LinkedIn and YouTube." },
   { q: "What is Yatri Cloud?", a: "A cloud certification platform I founded. It offers discounted exam vouchers, practice tests, training and 17 learner communities, and has helped 10,000+ engineers get certified." },
   { q: "Do you work with early-stage startups?", a: "Yes. Most projects start with an MVP or an AI feature on top of an existing product." },
   { q: "Can you train my team?", a: "Yes. I run corporate training and workshops on AWS, Azure and AI engineering." },

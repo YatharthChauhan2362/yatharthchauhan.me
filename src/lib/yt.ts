@@ -38,7 +38,7 @@ const clean = (t: string) => t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{
 
 function fallback(): YTData {
   const v = snapshotVideos.map((x) => ({ id: x.id, title: x.title, views: x.views, likes: x.likes, date: x.date, short: false }));
-  return { live: false, subs: 12700, views: 936014, videoCount: 194, top: v.filter((x) => x.views >= MIN_VIEWS), latest: [], updated: "snapshot" };
+  return { live: false, subs: 13000, views: 1040730, videoCount: 199, top: v.filter((x) => x.views >= MIN_VIEWS), latest: [], updated: "snapshot" };
 }
 
 async function get<T>(path: string, key: string): Promise<T> {

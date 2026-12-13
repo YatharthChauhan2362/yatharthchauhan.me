@@ -10,7 +10,7 @@ import type { QA } from "./faq";
 
 const U = site.url;
 /* Bump on each release; used for dateModified and the sitemap. */
-export const SITE_UPDATED = "2026-11-12";
+export const SITE_UPDATED = "2026-12-14";
 export const PERSON_ID = `${U}/#person`;
 export const SITE_ID = `${U}/#website`;
 export const abs = (path: string) => (path.startsWith("http") ? path : `${U}${path === "/" ? "" : path}`);
@@ -36,9 +36,8 @@ export function personGraph() {
         url: U,
         image: abs("/img/yatharth.png"),
         email: `mailto:${site.email}`,
-        jobTitle: "AI engineer",
+        jobTitle: "Founder, Yatri Cloud",
         description: site.description,
-        worksFor: { "@type": "Organization", name: "Ascendion", url: "https://ascendion.com" },
         alumniOf: { "@type": "CollegeOrUniversity", name: "CHARUSAT (Charotar University of Science and Technology)" },
         address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
         knowsAbout: ["Artificial intelligence", "Agentic AI", "Large language models", "Claude", "AWS", "Microsoft Azure", "Google Cloud", "Kubernetes", "DevOps", "Terraform", "Cloud certification", "UX design", "Personal branding", "LinkedIn growth", "YouTube", "iOS and Android app development", "IT consulting", "Cloud management", "SaaS development", "Technical training", "Public speaking", "Corporate events", "Interview preparation", "Brand marketing", "Content marketing", "Blogging"],

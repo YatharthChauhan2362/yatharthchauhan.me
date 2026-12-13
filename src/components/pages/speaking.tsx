@@ -250,7 +250,7 @@ function Triage() {
           </div>
         </div>
       ))}
-      <p className="text-[12px] text-[var(--muted)]">Ticket triage time, AAVA pipeline</p>
+      <p className="text-[12px] text-[var(--muted)]">Ticket triage time, agent pipeline</p>
     </div>
   );
 }
