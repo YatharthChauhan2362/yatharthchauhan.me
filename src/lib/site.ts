@@ -59,6 +59,8 @@ export const worlds = [
   { href: "/training", short: "Training", label: "Training & speaking", color: "#ffc83d", world: "speaking" },
 ] as const;
 
+import { totals365 } from "./youtube";
+
 export const stats = {
   linkedinFollowers: 26000,
   linkedinImpressions: 2.13, // million, last 365 days
@@ -66,8 +68,8 @@ export const stats = {
   ytSubs: 13000,
   ytViews: 1040730, // live API, 2026-12-14
   ytVideos: 199,
-  ytViews365: 565984,
-  ytSubs365: 6386,
+  ytViews365: totals365.views, // from src/lib/youtube.ts (npm run sync:youtube)
+  ytSubs365: totals365.subs,
   credentials: 71, // 70 + SAP Certified Joule Studio Developer (C_JSD), confirmed by Yatharth 2026-12-22
   microsoftCerts: 27, // 27x Azure, confirmed by Yatharth 2026-12-14
   claudeCerts: 4,

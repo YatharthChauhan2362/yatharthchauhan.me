@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { EASE, Marquee, localPoint, useScrollProgress } from "./motion";
 import { Mark, LABELS } from "./Logo";
 import { Button, In, Num } from "./sections";
-import { site } from "@/lib/site";
+import { site, stats } from "@/lib/site";
 import { useYT, fmt } from "./YTProvider";
 import { monthly } from "@/lib/youtube";
 
@@ -488,9 +488,9 @@ export function IntroBento() {
 
         <Card label="YouTube, last 12 months" className="md:col-span-3">
           <a href={site.links.youtube} target="_blank" rel="noreferrer" className="mt-3 flex items-baseline gap-2">
-            <span className="text-[34px] font-semibold leading-none tracking-tight">566K+</span>
+            <span className="text-[34px] font-semibold leading-none tracking-tight">{fmt(stats.ytViews365)}</span>
             <span className="text-[13px] text-[var(--muted)]">views</span>
-            <span className="ml-auto flex items-center gap-1 text-[12px] text-[#2b6bff]"><Mark name="youtube" size={12} /> +6,386 subs</span>
+            <span className="ml-auto flex items-center gap-1 text-[12px] text-[#2b6bff]"><Mark name="youtube" size={12} /> +{stats.ytSubs365.toLocaleString("en-IN")} subs</span>
           </a>
           <YouTubeBars />
         </Card>
