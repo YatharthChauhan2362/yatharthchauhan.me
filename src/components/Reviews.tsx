@@ -12,10 +12,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { EASE } from "./motion";
 import { In } from "./sections";
 import type { Review } from "@/lib/reviews";
-import { site } from "@/lib/site";
 
-const FLAG: Record<string, string> = { India: "🇮🇳", Canada: "🇨🇦", "South Africa": "🇿🇦", "United Kingdom": "🇬🇧", "United States": "🇺🇸" };
-const initials = (n: string) => n.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
 export function Reviews({ title = "Testimonials", items: reviews }: { title?: string; items: Review[] }) {
   const reduce = useReducedMotion();
@@ -36,7 +33,6 @@ export function Reviews({ title = "Testimonials", items: reviews }: { title?: st
 
   const r = reviews[order[k]];
   const next = useMemo(() => [1, 2, 3].map((d) => reviews[order[(k + d) % order.length]]), [k, order, reviews]);
-  const five = reviews.filter((x) => x.rating === 5).length;
 
   return (
     <section className="mx-auto max-w-[1240px] px-4 py-20 md:px-6 md:py-28"
@@ -44,10 +40,7 @@ export function Reviews({ title = "Testimonials", items: reviews }: { title?: st
       onFocusCapture={() => setHold(true)} onBlurCapture={() => setHold(false)}>
       <In className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <h2 className="display text-[clamp(2.2rem,min(calc(4.4*var(--vw)),calc(7.04*var(--vh))),3.8rem)] leading-[1]">{title}</h2>
-        <p className="max-w-sm text-[15px] text-[var(--muted)]">
-          <span className="mr-1 tracking-[0.1em] text-[#f5b301]" aria-hidden>★★★★★</span>{five} five-star reviews from people I worked with. More on <a href={site.links.reviews} target="_blank" rel="noreferrer" className="underline underline-offset-4">Yatri Cloud</a>.
-          {" "}<Link href="/review" className="underline underline-offset-4">Leave a review</Link>
-        </p>
+        <Link href="/review" className="text-[15px] underline underline-offset-4">Leave a review</Link>
       </In>
       <div className="grid gap-3 md:grid-cols-[1.6fr_1fr]">
         <div className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[32px] bg-white p-7 ring-1 ring-black/[0.06] md:p-10">
@@ -56,10 +49,9 @@ export function Reviews({ title = "Testimonials", items: reviews }: { title?: st
             <motion.figure key={r.name + r.date} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.5, ease: EASE }} className="relative flex h-full flex-col justify-between gap-8">
               <blockquote className="text-[clamp(1.2rem,min(calc(2*var(--vw)),calc(3.2*var(--vh))),1.6rem)] font-medium leading-snug tracking-tight">{r.text}</blockquote>
               <figcaption className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-[#0b0b0b] text-[13px] font-semibold text-white">{initials(r.name)}</span>
                 <span>
                   <span className="block text-[15px] font-semibold">{r.name}</span>
-                  <span className="flex items-center gap-2 text-[13px] text-[var(--muted)]">{r.country && <>{FLAG[r.country] ?? ""} {r.country} </>}<span className="tracking-[0.1em] text-[#f5b301]" aria-label={`${r.rating} out of 5`}>{"★".repeat(r.rating)}</span></span>
+                  <span className="flex items-center gap-2 text-[13px] text-[var(--muted)]"><span className="tracking-[0.1em] text-[#f5b301]" aria-label={`${r.rating} out of 5`}>{"★".repeat(r.rating)}</span></span>
                 </span>
               </figcaption>
             </motion.figure>
@@ -81,7 +73,7 @@ export function Reviews({ title = "Testimonials", items: reviews }: { title?: st
                 initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.45, ease: EASE }}
                 className="rounded-[22px] bg-[var(--soft)] p-5 text-left ring-1 ring-black/[0.04] transition-colors hover:bg-white">
                 <span className="line-clamp-2 block text-[14px] leading-relaxed">{x.text}</span>
-                <span className="mt-2 flex items-center gap-1.5 text-[12px] text-[var(--muted)]"><span className="text-[#f5b301]" aria-hidden>{"★".repeat(x.rating)}</span>{x.name}{x.country && <> · {FLAG[x.country] ?? ""} {x.country}</>}</span>
+                <span className="mt-2 flex items-center gap-1.5 text-[12px] text-[var(--muted)]"><span className="text-[#f5b301]" aria-hidden>{"★".repeat(x.rating)}</span>{x.name}</span>
               </motion.button>
             ))}
           </AnimatePresence>

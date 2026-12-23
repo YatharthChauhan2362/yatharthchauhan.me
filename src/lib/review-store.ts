@@ -12,11 +12,10 @@ export type StoredReview = {
   display_name: string;
   rating: number;
   body: string;
-  worked_with: string;
   created_at: string;
 };
 
-export type NewReview = Omit<StoredReview, "created_at"> & { email: string; consent_version: string };
+export type NewReview = Omit<StoredReview, "created_at"> & { consent_version: string };
 
 const base = () => {
   const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -48,7 +47,7 @@ export async function approvedReviews(): Promise<StoredReview[]> {
   cacheLife("minutes");
   try {
     const { url, key } = base();
-    const r = await fetch(`${url}?status=eq.approved&select=display_name,rating,body,worked_with,created_at&order=created_at.desc&limit=50`, {
+    const r = await fetch(`${url}?status=eq.approved&select=display_name,rating,body,created_at&order=created_at.desc&limit=50`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
     });
     if (!r.ok) throw new Error(`supabase read ${r.status}`);
