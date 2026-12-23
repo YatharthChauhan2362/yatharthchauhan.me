@@ -5,13 +5,12 @@
 import Link from "next/link";
 import { In, Num } from "./sections";
 import { Mark } from "./Logo";
-import { freeItems } from "@/lib/free";
 import { site } from "@/lib/site";
 
 /* Start here: one white sheet, three equal columns split by hairlines. Each leads with a real
    proof number (shared gradient), then the offer and a text link. Hover lifts the column. */
 const PANELS = [
-  { n: "10,000+", unit: "engineers certified through Yatri Cloud", title: "Free certifications this week", line: `${freeItems.length} free vouchers and credits, each checked on the official page.`, cta: "See the list", href: "/free-certifications", ext: false },
+  { n: "10,000+", unit: "engineers certified through Yatri Cloud", title: "Discounted certifications", line: "Exam vouchers at a discount, practice tests and training on Yatri Cloud.", cta: "See the offers", href: site.links.certified, ext: true },
   { n: "164K+", unit: "impressions on one LinkedIn post", title: "Grow your personal brand", line: "A free 30 minute call on your LinkedIn, YouTube, Instagram and X.", cta: "Book a free call", href: site.links.brandCall, ext: true },
   { n: "500+", unit: "students at one Azure AI Day talk", title: "Train your team", line: "Corporate training and workshops on AWS, Azure and AI engineering.", cta: "Plan a training", href: "/training", ext: false },
 ];
