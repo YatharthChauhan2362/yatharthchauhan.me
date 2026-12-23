@@ -70,12 +70,13 @@ const WORLD_IMG: Record<string, string> = {
 /* Editorial index: one big row per world. Hovering a row slides it, shows its colour,
    and a small preview card follows the cursor. Plain rows on touch screens. */
 export function WorldCards() {
-  const { top } = useYT();
+  const { latest, top } = useYT();
   const [on, setOn] = useState<number | null>(null);
   const x = useSpring(0, { stiffness: 350, damping: 32 });
   const y = useSpring(0, { stiffness: 350, damping: 32 });
   const ref = useRef<HTMLDivElement>(null);
-  const img = (href: string) => (href === "/youtube" && top[0] ? `https://i.ytimg.com/vi/${top[0].id}/hqdefault.jpg` : WORLD_IMG[href]);
+  const cover = (latest[0] ?? top[0]);
+  const img = (href: string) => (href === "/youtube" && cover ? `https://i.ytimg.com/vi/${cover.id}/hqdefault.jpg` : WORLD_IMG[href]);
   return (
     <div ref={ref} className="relative" onPointerLeave={() => setOn(null)}
       onPointerMove={(e) => {
@@ -130,7 +131,8 @@ export function WorldCards() {
 
 /* Real thumbnails, small and tidy */
 export function ThumbGrid({ count = 6 }: { count?: number }) {
-  const { top: videos } = useYT();
+  const { latest, top } = useYT();
+  const videos = latest.length ? latest : top; // newest uploads first, most viewed only as a fallback
   return (
     <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
       {videos.slice(0, count).map((v, i) => (
