@@ -139,13 +139,6 @@ export function Nav() {
                       </motion.li>
                     );
                   })}
-                  <motion.li className="col-span-full" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 + MENU.length * 0.03, duration: 0.35 }}>
-                    <Link href="/free-certifications" onClick={() => setOpen(false)}
-                      className={`group flex items-center justify-between rounded-[14px] py-3 pl-4 pr-3 transition-colors ${path === "/free-certifications" ? "bg-[#0b0b0b] text-white ring-1 ring-inset ring-black" : "bg-white/60 text-[#0b0b0b] ring-1 ring-inset ring-black/[0.06] hover:bg-white"}`}>
-                      <span className="text-[16px] font-medium tracking-tight">Free this week</span>
-                      <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${path === "/free-certifications" ? "bg-white text-black" : "bg-[#0d9488] text-white"}`}>Vouchers and credits</span>
-                    </Link>
-                  </motion.li>
                   <motion.li className="col-span-full grid gap-1.5 sm:grid-cols-2 md:grid-cols-3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 + MENU.length * 0.03, duration: 0.35 }}>
                     <Link href="/art" onClick={() => setOpen(false)}
                       className={`group flex items-center justify-between h-full rounded-[14px] py-2.5 pl-4 pr-2.5 transition-colors ${path === "/art" ? "bg-[#0b0b0b] text-white ring-1 ring-inset ring-black" : "bg-white/60 text-[#0b0b0b] ring-1 ring-inset ring-black/[0.06] hover:bg-white"}`}>

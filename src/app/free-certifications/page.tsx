@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Shell } from "@/components/sections";
 import { FreeThisWeek } from "@/components/pages/free";
 import { JsonLd } from "@/components/JsonLd";
@@ -36,6 +37,7 @@ const list = {
 };
 
 export default function Free() {
+  notFound(); // hidden for now: remove this line to show the page again
   return (
     <Shell world="free">
       <JsonLd data={[breadcrumb("Free certifications this week", "/free-certifications"), list]} />
