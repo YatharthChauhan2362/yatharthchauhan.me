@@ -108,6 +108,10 @@ export default async function Home() {
               { mark: "microsoft", label: `${stats.microsoftCerts} Azure certifications` },
               { mark: "sap", label: "SAP Certified Joule Studio Developer" },
               { mark: "anthropic", label: "Claude for Startups, 2026" },
+              { mark: "gcp", label: "Google Cloud certified" },
+              { mark: "oracle", label: "Oracle certified" },
+              { mark: "salesforce", label: "Salesforce certified" },
+              { mark: "redis", label: "Redis Cloud Operator" },
             ]}
           />
         </div>
