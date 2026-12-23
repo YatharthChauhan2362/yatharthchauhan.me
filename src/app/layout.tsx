@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
-  keywords: ["Yatharth Chauhan", "AI engineer", "Yatri Cloud", "UImitra", "Webxela", "AWS Community Builder", "Claude Certified Architect", "cloud certification", "corporate trainer", "personal branding", "LinkedIn growth", "Bengaluru"],
+  keywords: ["Yatharth Chauhan", "AI engineer", "Yatri Cloud", "UImitra", "Webxela", "AWS Community Builder", "Claude Certified Architect", "SAP Joule Studio Developer", "cloud certification", "corporate trainer", "personal branding", "LinkedIn growth", "Bengaluru"],
   openGraph: { title: site.name, description: site.description, url: site.url, siteName: site.name, type: "profile", locale: "en_IN" },
   twitter: { card: "summary_large_image", title: site.name, description: site.description, creator: "@YatharthStories" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },

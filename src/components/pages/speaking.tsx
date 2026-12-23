@@ -176,6 +176,7 @@ const CREDS = [
   { m: "aws", t: "AWS Community Builder" },
   { m: "microsoft", t: "Ex-Gold Microsoft Learn Student Ambassador" },
   { m: "claude", t: `${stats.claudeCerts} Claude certifications` },
+  { m: "sap", t: "SAP Certified Joule Studio Developer" },
   { m: "anthropic", t: "Claude for Startups 2026" },
   { m: "github", t: "GitHub Developer Program" },
 ];

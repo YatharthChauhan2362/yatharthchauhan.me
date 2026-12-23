@@ -216,6 +216,7 @@ const ACHIEVEMENTS = [
   "AWS Community Builder",
   "Claude Certified Architect",
   "27 Azure certifications",
+  "SAP Certified Joule Studio Developer",
   "Claude for Startups, 2026",
   "2.13M+ LinkedIn impressions",
 ];

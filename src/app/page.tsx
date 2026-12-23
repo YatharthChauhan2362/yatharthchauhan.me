@@ -4,7 +4,7 @@ import { Hero, Hello, IntroBento, Flow } from "@/components/hero";
 import { Connect, PassionBanner } from "@/components/connect";
 import { StartHere } from "@/components/StartHere";
 import type { Metadata } from "next";
-import { site } from "@/lib/site";
+import { site, stats } from "@/lib/site";
 import { WorkStage } from "@/components/WorkStage";
 import { JsonLd } from "@/components/JsonLd";
 import { profilePage, faqPage } from "@/lib/seo";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 import { getYouTube } from "@/lib/yt";
 import { fmt } from "@/lib/format";
-import { Reviews } from "@/components/Reviews";
+import { ReviewsSection } from "@/components/ReviewsSection";
 import { Countries } from "@/components/Countries";
 
 export default async function Home() {
@@ -47,7 +47,7 @@ export default async function Home() {
         <section className="sheet px-6 py-16">
           <h2 className="display mb-0 text-center text-[clamp(1.5rem,min(calc(2.2*var(--vw)),calc(3.52*var(--vh))),2rem)] font-medium">My stack</h2>
           <StackCloud />
-          <p className="label mx-auto max-w-[340px] text-center leading-relaxed">70 credentials across AWS, Azure, Claude, GitHub and Google.</p>
+          <p className="label mx-auto max-w-[340px] text-center leading-relaxed">{stats.credentials} credentials across AWS, Azure, Claude, SAP, GitHub and Google.</p>
         </section>
       </div>
 
@@ -96,7 +96,7 @@ export default async function Home() {
           items={[
             { value: 2.13, decimals: 2, suffix: "M", label: "LinkedIn impressions in 12 months" },
             { value: 10000, suffix: "+", label: "Learners certified through Yatri Cloud" },
-            { value: 70, label: "Certifications earned" },
+            { value: stats.credentials, label: "Certifications earned" },
           ]}
         />
         <div className="mt-24">
@@ -105,14 +105,15 @@ export default async function Home() {
             items={[
               { mark: "aws", label: "AWS Community Builder" },
               { mark: "claude", label: "Claude Certified Architect" },
-              { mark: "microsoft", label: "27 Azure certifications" },
+              { mark: "microsoft", label: `${stats.microsoftCerts} Azure certifications` },
+              { mark: "sap", label: "SAP Certified Joule Studio Developer" },
               { mark: "anthropic", label: "Claude for Startups, 2026" },
             ]}
           />
         </div>
       </Sheet>
 
-      <Reviews />
+      <ReviewsSection />
       <Countries />
       <PassionBanner />
       <Connect socials={false} />

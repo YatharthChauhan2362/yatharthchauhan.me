@@ -24,9 +24,9 @@ Yatharth Chauhan is an AI engineer in Bengaluru, Karnataka, India, and the found
 - Design: Figma, Framer, Canva, Adobe Photoshop, Illustrator, XD, After Effects, Premiere Pro; Google UX Design certified
 - Creative AI: Higgsfield, Google Flow, Midjourney, Nano Banana, Kling, Runway, Sora
 
-## Credentials (70 in total)
+## Credentials (71 in total)
 
-AWS Community Builder; Claude Certified Architect (Professional); Claude Developer (Foundations); AWS Generative AI Developer (Professional); Microsoft AZ-305, AZ-400, SC-100, AZ-500, AZ-700, AI-102, DP-100, DP-203 (21 Microsoft certifications); GitHub Agentic AI Developer; Redis Cloud Operator; Neo4j Certified Professional; Google UX Design; former Gold Microsoft Learn Student Ambassador.
+AWS Community Builder; Claude Certified Architect (Professional); Claude Developer (Foundations); AWS Generative AI Developer (Professional); SAP Certified Joule Studio Developer (C_JSD); Microsoft AZ-305, AZ-400, SC-100, AZ-500, AZ-700, AI-102, DP-100, DP-203 (27 Microsoft certifications); GitHub Agentic AI Developer; Redis Cloud Operator; Neo4j Certified Professional; Google UX Design; former Gold Microsoft Learn Student Ambassador.
 
 ## Numbers (with dates)
 

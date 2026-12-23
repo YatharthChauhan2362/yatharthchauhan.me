@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMeta("Privacy notice", "What personal data
 
 const ROWS = [
   { what: "Contact form", data: "Your name, email address, the topic you pick, your message, and the page you sent it from.", why: "To read and reply to your message.", keep: "Until your request is handled, then deleted within 12 months, or sooner if you ask." },
+  { what: "Review form", data: "Your rating, your review, your name, your email address, how we worked together, and your consent.", why: "To publish your review with your first name and surname initial, and to confirm it is you. Your email is never shown.", keep: "Until a review is removed on your request, then deleted. Declined or unpublished reviews are deleted within 12 months." },
   { what: "Free Certs This Week signup", data: "Your email address.", why: "To send the weekly email you asked for.", keep: "Until you unsubscribe or withdraw consent, then deleted." },
   { what: "Spam and abuse protection", data: "Your IP address and, for the thank-you email, your email address, held only in server memory.", why: "To limit how many messages one address can send and avoid repeat emails.", keep: "At most 24 hours, never written to storage." },
   { what: "Site statistics", data: "Anonymous page views and performance figures from Vercel Analytics and Speed Insights. No cookies, no personal profile.", why: "To see which pages work and keep the site fast.", keep: "As set by Vercel; it cannot identify you." },

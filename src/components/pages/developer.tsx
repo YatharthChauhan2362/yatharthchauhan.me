@@ -12,7 +12,7 @@ import { EASE, useScrollProgress } from "../motion";
 import { Mark, LABELS } from "../Logo";
 import Image from "next/image";
 import { In } from "../sections";
-import { site } from "@/lib/site";
+import { site, stats } from "@/lib/site";
 import { AppFilms } from "./design-work";
 
 const MONO = "font-[ui-monospace,SFMono-Regular,Menlo,monospace]";
@@ -145,7 +145,7 @@ const HELP: Line[] = [
   { k: "out", t: "  triage  five agent triage pipeline" },
   { k: "out", t: "  stack   what I ship with" },
   { k: "out", t: "  log     career as a git log" },
-  { k: "out", t: "  certs   70 credentials" },
+  { k: "out", t: `  certs   ${stats.credentials} credentials` },
   { k: "out", t: "  tests   practice test courses" },
   { k: "out", t: "  hire    mentorship and training" },
   { k: "out", t: "  whoami  who is this" },
@@ -381,7 +381,7 @@ function HeroHead() {
         ))}
       </h1>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="md:pb-3">
-        <p className="max-w-xs text-[14px] leading-relaxed text-[var(--muted)]">AI engineer on enterprise multi-agent systems. 70 credentials. The terminal below works.</p>
+        <p className="max-w-xs text-[14px] leading-relaxed text-[var(--muted)]">AI engineer on enterprise multi-agent systems. {stats.credentials} credentials. The terminal below works.</p>
         <div className="mt-5 flex items-center gap-2">
           {["claude", "langchain", "aws", "azure", "kubernetes", "terraform"].map((m) => (
             <span key={m} className="bubble grid h-9 w-9 place-items-center"><Mark name={m} size={16} /></span>
@@ -929,12 +929,14 @@ export function GitLog() {
 const NAMED = [
   { m: "claude", t: "Claude Certified Architect", s: "Professional" },
   { m: "aws", t: "Generative AI Developer", s: "AWS Professional" },
+  { m: "sap", t: "Joule Studio Developer", s: "SAP Certified" },
   { m: "azure", t: "AZ-305", s: "Solutions Architect Expert" },
   { m: "azuredevops", t: "AZ-400", s: "DevOps Engineer Expert" },
   { m: "microsoft", t: "SC-100", s: "Cybersecurity Architect" },
   { m: "github", t: "Agentic AI Developer", s: "GitHub" },
   { m: "redis", t: "Redis Cloud Operator", s: "Redis" },
   { m: "neo4j", t: "Neo4j Certified", s: "Professional" },
+  { m: "azure", t: "AI-102", s: "Azure AI Engineer" },
 ];
 
 export function Certs() {
@@ -942,17 +944,17 @@ export function Certs() {
     <section id="certs" className="sheet mx-2 overflow-hidden px-4 py-24 md:mx-3 md:px-10">
       <div className="mx-auto grid max-w-[1180px] gap-14 md:grid-cols-[1fr_1.15fr] md:items-center">
         <div>
-          <H2>70 credentials, one square each</H2>
+          <H2>{stats.credentials} credentials, one square each</H2>
           <div className="mt-10 grid max-w-[420px] grid-cols-10 gap-1.5">
-            {Array.from({ length: 70 }).map((_, i) => (
-              <motion.span key={i} className={`aspect-square rounded-[5px] ${i < 27 ? "bg-[#00a4ef]" : i < 31 ? "bg-[#d97757]" : "bg-black/[0.12]"}`}
+            {Array.from({ length: stats.credentials }).map((_, i) => (
+              <motion.span key={i} className={`aspect-square rounded-[5px] ${i < stats.microsoftCerts ? "bg-[#00a4ef]" : i < stats.microsoftCerts + stats.claudeCerts ? "bg-[#d97757]" : "bg-black/[0.12]"}`}
                 initial={{ opacity: 0, scale: 0.4 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.012, duration: 0.3 }} />
             ))}
           </div>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[12px]">
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px] bg-[#00a4ef]" /> 27 Azure</span>
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px] bg-[#d97757]" /> 4 Claude</span>
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px] bg-black/[0.12]" /> 39 more</span>
+            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px] bg-[#00a4ef]" /> {stats.microsoftCerts} Azure</span>
+            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px] bg-[#d97757]" /> {stats.claudeCerts} Claude</span>
+            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px] bg-black/[0.12]" /> {stats.credentials - stats.microsoftCerts - stats.claudeCerts} more</span>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2">

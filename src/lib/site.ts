@@ -68,7 +68,7 @@ export const stats = {
   ytVideos: 199,
   ytViews365: 565984,
   ytSubs365: 6386,
-  credentials: 70,
+  credentials: 71, // 70 + SAP Certified Joule Studio Developer (C_JSD), confirmed by Yatharth 2026-12-22
   microsoftCerts: 27, // 27x Azure, confirmed by Yatharth 2026-12-14
   claudeCerts: 4,
   yatriCertified: 10000, // Yatri Cloud site claim
@@ -118,6 +118,7 @@ export const credentials = [
   "Claude Certified Architect · Professional",
   "Claude Developer · Foundations",
   "AWS Generative AI Developer · Professional",
+  "SAP Certified · Joule Studio Developer",
   "AZ-305 Solutions Architect Expert",
   "AZ-400 DevOps Engineer Expert",
   "SC-100 Cybersecurity Architect",

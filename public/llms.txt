@@ -1,6 +1,6 @@
 # Yatharth Chauhan
 
-> AI engineer in Bengaluru, Karnataka, India, and founder of Yatri Cloud, UImitra and Webxela. He builds AI agents and cloud systems, trains engineering teams, and teaches cloud and AI to 26K+ people on LinkedIn and YouTube. 1M+ learners and 250+ stages (talks, workshops and training sessions). Instructor on Udemy. AWS Community Builder, Claude Certified Architect, 27 Azure certifications, 70 credentials.
+> AI engineer in Bengaluru, Karnataka, India, and founder of Yatri Cloud, UImitra and Webxela. He builds AI agents and cloud systems, trains engineering teams, and teaches cloud and AI to 26K+ people on LinkedIn and YouTube. 1M+ learners and 250+ stages (talks, workshops and training sessions). Instructor on Udemy. AWS Community Builder, Claude Certified Architect, 27 Azure certifications, SAP Certified Joule Studio Developer, 71 credentials.
 
 Site: https://www.yatharthchauhan.me
 Contact: contact@yatharthchauhan.me · WhatsApp +91 97248 23602 · https://topmate.io/yatharthchauhan
@@ -8,7 +8,7 @@ Contact: contact@yatharthchauhan.me · WhatsApp +91 97248 23602 · https://topma
 ## Pages
 
 - [Home](https://www.yatharthchauhan.me): who he is, what he does, featured work, common questions
-- [Developer](https://www.yatharthchauhan.me/developer): AI engineering, cloud, DevOps, the AI tools he uses, iOS and Android apps, 70 credentials
+- [Developer](https://www.yatharthchauhan.me/developer): AI engineering, cloud, DevOps, the AI tools he uses, iOS and Android apps, 71 credentials
 - [For founders](https://www.yatharthchauhan.me/business): MVPs, SaaS and AI products built through Webxela and UImitra
 - [Personal brand](https://www.yatharthchauhan.me/personal-brand): LinkedIn, YouTube, Instagram and X growth; free 30 minute call; monthly plans (price shared on the call)
 - [Training and speaking](https://www.yatharthchauhan.me/training): corporate training, workshops, talks, 1:1 mentoring, certification coaching; invite form for speaking, training, corporate events and sponsorship

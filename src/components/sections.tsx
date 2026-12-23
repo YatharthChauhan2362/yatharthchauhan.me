@@ -225,9 +225,9 @@ export function StatTrio({ items }: { items: { value: number; suffix?: string; d
 /* ---------- logo cards (awards style) ---------- */
 export function LogoCards({ items }: { items: { mark: string; label: string }[] }) {
   return (
-    <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+    <div className="flex flex-wrap justify-center gap-2">
       {items.map((c, i) => (
-        <In key={c.label} delay={(i % 4) * 0.05}>
+        <In key={c.label} delay={(i % 5) * 0.05} className="w-[calc(50%-4px)] md:w-[calc(20%-8px)]">
           <div className="flex aspect-[4/3] flex-col items-center justify-center gap-5 rounded-2xl bg-white p-4 text-center shadow-[0_20px_40px_-30px_rgba(0,0,0,0.3)] ring-1 ring-black/[0.04] transition-transform duration-500 hover:-translate-y-1">
             <Mark name={c.mark} size={44} />
             <p className="label max-w-[160px] leading-snug">{c.label}</p>
